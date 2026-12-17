@@ -108,7 +108,20 @@ button{background:#2b3547;color:var(--fg);border:1px solid #456;border-radius:8p
 #fbar .mat{flex:1;font-size:13px;line-height:1.4}
 #fgo{font-size:17px!important;font-weight:bold;padding:12px 22px!important;background:linear-gradient(#ff9a2a,#c24a00)!important;border:2px solid #ffcf6a!important;color:#fff!important;text-shadow:0 1px 2px #000;box-shadow:0 0 14px #f808}
 @media(min-width:780px){#fg .fb{grid-template-columns:240px 1fr 260px}#fg .fb .cL{order:1}#fg .fb .cC{order:2}#fg .fb .cR{order:3}#fl{flex-direction:column;overflow:visible}#fl .fi{width:auto;display:flex;align-items:center;gap:6px;text-align:left}#fl .fi small{display:inline}#fcv{height:360px}}
-@media(max-width:779px){#fg .fb .cC{order:1}#fg .fb .cR{order:2}#fg .fb .cL{order:3}}
+@media(max-width:779px){
+#fg .fh{padding:6px 8px;padding-top:calc(6px + env(safe-area-inset-top,0px));gap:5px}#fg .fh b{font-size:17px}#fg .fh button{padding:5px 8px;font-size:12px}
+#fg .fb{gap:6px;padding:6px 6px 84px;grid-template-columns:minmax(0,1fr)}#fg .pn{min-width:0}#fi2{min-width:0}#fg .pn{padding:6px;border-width:1px}#fg .pn h4{margin:0 0 4px;font-size:12px}
+#fg .fb .cC{order:1;position:relative;padding:0;overflow:hidden}#fg .fb .cL{order:2}#fg .fb .cR{order:3}
+#fcv{height:min(34vh,230px);border-radius:10px}
+#fsay{position:absolute;left:6px;right:6px;bottom:6px;margin:0!important;font-size:12px;padding:5px 8px;background:#000c;border-left-width:3px}
+#fl .fi{width:62px;padding:4px 2px}#fl .fi img{width:26px;height:30px}#fl .fi small{font-size:9px}
+#fi2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px}
+#fi2>h4{display:none}#fi2>div:not(.row){grid-column:1/-1;margin:0!important}#fi2>div:not(.row) b{font-size:14px!important}
+#fi2 .row{flex-direction:column;justify-content:center;gap:1px;border:0;background:#0006;border-radius:6px;padding:4px 6px;font-size:12px;min-width:0}
+#fi2 .row span:first-child{font-size:10px;color:#c9b48f}#fi2 .row span:last-child{word-break:keep-all}
+#fi2>small{grid-column:1/-1}
+#fbar{padding:8px 10px;padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}#fbar .mat{font-size:12px}#fgo{font-size:15px!important;padding:11px 16px!important}
+}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tp"><button onclick="tc()">💬<small>채팅</small></button><button onclick="op(1)">🎒<small>가방</small></button><button onclick="op(2)">🛒<small>상점</small></button><button onclick="op(4)">📜<small>퀘스트</small></button><button onclick="op(5)">🏅<small>칭호</small></button><button onclick="op(6)">🔨<small>대장간</small></button></div><div id="et"></div>
@@ -123,8 +136,8 @@ button{background:#2b3547;color:var(--fg);border:1px solid #456;border-radius:8p
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="8" placeholder="닉네임 (최대 8자)"><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=11 */
-(function(){var MY=11;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=12 */
+(function(){var MY=12;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 Promise.all(names.filter(function(x){return x!==me}).map(function(nm){return fetch(dir+nm+'?probe='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/JGV=(\d+)/);return{nm:nm,v:m?+m[1]:0}}).catch(function(){return{nm:nm,v:0}})}))
