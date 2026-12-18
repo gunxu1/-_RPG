@@ -181,8 +181,8 @@ button{background:#2b3547;color:var(--fg);border:1px solid #456;border-radius:8p
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="8" placeholder="닉네임 (최대 8자)"><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=15 */
-(function(){var MY=15;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=16 */
+(function(){var MY=16;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 Promise.all(names.filter(function(x){return x!==me}).map(function(nm){return fetch(dir+nm+'?probe='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/JGV=(\d+)/);return{nm:nm,v:m?+m[1]:0}}).catch(function(){return{nm:nm,v:0}})}))
@@ -915,11 +915,18 @@ function svUI(){return'<div style="border:1px solid #4a7;border-radius:8px;paddi
    서버 쪽 코드 표 예시: {code:'XXXX', reward:{gold:1000}, active:true, start:'2027-01-01', end:'2027-01-31', perAccount:1}
    유효성·기간·계정별 중복 사용은 서버가 판정하고, 이 게임은 서버가 승인한 보상만 지급합니다. */
 let CODE_API=null;
+/* 서버 없이 쓰는 코드 목록: 코드 글자 대신 SHA-256 해시만 저장. start/end는 'YYYY-MM-DD' 또는 null */
+const LOCAL_CODES=[{h:'e7ef512e9065cf8c57bc4df66a3eedd147e6055d3da891bd43a6f08c665e5bc4',reward:{gold:5000},start:null,end:null}];
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pidGet(){if(!P.pid){P.pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);save()}return P.pid}
 let codeBusy=0;
 async function redeem(){if(codeBusy)return;const el=$('cdi'),msg=$('cdm');const c=String(el&&el.value||'').trim().toUpperCase().replace(/[^0-9A-Z가-힣_-]/g,'').slice(0,32);P.codes=P.codes||{used:[],log:[]};
 if(!c){msg.textContent='코드를 입력하세요.';return}if(P.codes.used.includes(c)){msg.textContent='❌ 이미 사용한 코드입니다.';return}
-if(!CODE_API){msg.innerHTML='🛠 코드 서버가 아직 준비되지 않았습니다.<br>향후 업데이트에서 관리자가 코드를 등록하면 여기서 보상을 받을 수 있어요.';return}
+if(!CODE_API){codeBusy=1;try{let hh='';try{hh=await sha(c)}catch(e){msg.textContent='⚠️ 이 브라우저에서는 코드를 확인할 수 없어요.';codeBusy=0;return}
+const L=LOCAL_CODES.find(x=>x.h===hh);if(!L){msg.textContent='❌ 잘못된 코드입니다.';codeBusy=0;return}if(P.codes.used.includes(hh)||P.codes.used.includes(c)){msg.textContent='❌ 이미 사용한 코드입니다.';codeBusy=0;return}
+const td=todayStr();if(L.start&&td<L.start){msg.textContent='⏳ 아직 사용할 수 없는 코드입니다 ('+L.start+'부터).';codeBusy=0;return}if(L.end&&td>L.end){msg.textContent='⌛ 사용 기간이 지난 코드입니다.';codeBusy=0;return}
+const rw=L.reward,R={gold:rw.gold||0,st:rw.st||0,pot:rw.pot||0,pot2:rw.pot2||0};P.gold+=R.gold;P.st+=R.st;P.pot=Math.min(99,P.pot+R.pot);P.pot2=Math.min(99,(P.pot2||0)+R.pot2);P.codes.used.push(hh);P.codes.log.unshift({c:'코드',r:R,at:Date.now()});P.codes.log=P.codes.log.slice(0,30);save();
+const t=[R.gold&&'💰'+R.gold.toLocaleString(),R.st&&'💎'+R.st,R.pot&&'🧪'+R.pot,R.pot2&&'⚗️'+R.pot2].filter(Boolean).join(' · ');ren();setTimeout(()=>{const m=$('cdm');if(m)m.textContent='🎁 보상 지급 완료! '+t},0);toast('🎁 코드 보상: '+t,'#ffd34d');snd(784,.3,'triangle',.08)}finally{codeBusy=0}return}
 codeBusy=1;msg.textContent='⏳ 확인 중...';try{const r=await fetch(CODE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,player:pidGet(),nick:P.nick||''})});const j=await r.json();
 if(!j||!j.ok){const E={invalid:'❌ 잘못된 코드입니다.',used:'❌ 이미 사용한 코드입니다.',expired:'⌛ 사용 기간이 지난 코드입니다.',inactive:'⛔ 현재 사용할 수 없는 코드입니다.',limit:'❌ 사용 가능 횟수를 모두 소진한 코드입니다.'};msg.textContent=E[j&&j.error]||'❌ 코드를 사용할 수 없습니다.';if(j&&j.error=='used'&&!P.codes.used.includes(c)){P.codes.used.push(c);save()}}
 else{const rw=j.reward||{},cl=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));const R={gold:cl(rw.gold,1e7),st:cl(rw.st,1e5),pot:cl(rw.pot,99),pot2:cl(rw.pot2,99)};P.gold+=R.gold;P.st+=R.st;P.pot=Math.min(99,P.pot+R.pot);P.pot2=Math.min(99,(P.pot2||0)+R.pot2);P.codes.used.push(c);P.codes.log.unshift({c,r:R,at:Date.now()});P.codes.log=P.codes.log.slice(0,30);save();
