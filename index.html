@@ -255,8 +255,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="8" placeholder="닉네임 (최대 8자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=71 */
-(function(){var MY=71;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=72 */
+(function(){var MY=72;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -482,7 +482,7 @@ function healTarget(t,amt){const sk=CURSK;if(sk)amt*=skMul(sk);if(t!==P)return 0
 function castSlot(i){if(!started||ui)return;const id=P.sk.slots[i];if(!id){op(1);BT='skill';ren();return}castSkill(id)}
 function castSkill(id){if(P.dead)return false;const k=SKM[id];if(!k||!skOwned().includes(id)||!P.sk.slots.includes(id))return false;if((SKCD[id]||0)>0)return false;if(P.mp<k.mp){fx.push({k:'t',x:P.x,y:P.y-50,s:'마나 부족',c:'#7aa2ff',t:.8});snd(200,.1,'square',.04);return false}
 P.mp-=k.mp;SKCD[id]=k.cd;P.anim={k:k.an,t:0,T:k.T,tool:k.tool?CLS[P.cls||'mage'].tool:null,id};CURSK=id;try{SKF[id]()}finally{CURSK=null}skUI();return true}
-/* v60: 스킬 강화 — 레벨당 피해·회복 +6%, 최대 +10 */var CURSK=null;const SKLMAX=10,skLv=id=>Math.max(0,Math.min(SKLMAX,(P.skl||{})[id]|0)),skMul=id=>1+.06*skLv(id),skCost=L=>Math.round(100*Math.pow(1.6,L));
+/* v60: 스킬 강화 — 레벨당 피해·회복 +6%, 최대 +10 */var CURSK=null;const SKLMAX=10,skLv=id=>Math.max(0,Math.min(SKLMAX,(P.skl||{})[id]|0)),skMul=id=>1+.06*skLv(id),skCost=L=>Math.round(100*Math.pow(1.6,L)),SKR=[1,.95,.9,.8,.7,.6,.5,.4,.3,.2],skPN=L=>L>=8?3:1;/* v72: 스킬 강화도 실패 있음 · +5부터 실패하면 1단계 하락(보호권으로 막기) */
 const SKF={
 u_burst(){P.scd=0;doSkill()},
 p1(){healTarget(P,MHP()*.35);for(let i=0;i<40;i++){const a=rnd(0,6.283),r=rnd(10,70);SFX.push({k:'spk',x:P.x+Math.cos(a)*r,y:P.y+Math.sin(a)*r*.6,vy:-rnd(40,110),t:rnd(.8,1.4),c:i%3?'#ffe066':'#fff'})}SFX.push({k:'ring',x:P.x,y:P.y,r:20,R:150,t:.8,T:.8,c:'#ffd34d',w:8},{k:'cross',x:P.x,y:P.y-70,t:1.1,T:1.1});snd(660,.4,'sine',.09);snd(880,.5,'sine',.07)},
@@ -1245,20 +1245,23 @@ function fHide(){F.open=0;$('fg').style.display='none';cancelAnimationFrame(F.ra
 function fSkRen(){const own=skOwned().slice().sort((a,b)=>(SKM[a].cls=='boss')-(SKM[b].cls=='boss')||(SKM[a].lv||0)-(SKM[b].lv||0));if(!F.sk||!own.includes(F.sk))F.sk=(P.sk.slots.find(x=>x&&own.includes(x)))||own[0]||null;
  document.querySelector('#fg .cL h4').textContent='✨ 보유 스킬';
  $('fl').innerHTML=own.map(id=>{const k=SKM[id],L=skLv(id),eq=P.sk.slots.includes(id);return'<div class="fi'+(id===F.sk?' on':'')+'" style="border-color:'+(k.cls=='boss'?'#ffd700':L>=SKLMAX?'#ff9ee6':'#6a5acd')+'" onclick="if(!F.busy){F.sk=\''+id+'\';snd(330,.1,\'triangle\',.05);fRen()}">'+(eq?'<span class=tg>장착</span>':'')+'<span style="font-size:26px;line-height:1.2">'+k.i+'</span><small>'+k.n+'</small><small><b style="color:#ffcf6a">+'+L+'</b></small></div>'}).join('')||'<small>스킬이 없습니다</small>';
- $('fmat').innerHTML='💎 강화석 <b>'+P.st.toLocaleString()+'</b>개<br><small style="color:#cbb">스킬 강화는 실패하지 않아요</small>';const pb=$('fprot');pb.style.display='none';
+ $('fmat').innerHTML='💎 강화석 <b>'+P.st.toLocaleString()+'</b>개 &nbsp; 🛡️ 보호권 <b>'+(P.prot||0)+'</b>장<br><small style="color:#cbb">+5부터 실패하면 1단계 하락 · 보호권으로 막을 수 있어요</small>';{const pb=$('fprot'),L0=F.sk?skLv(F.sk):0,nd=skPN(L0);pb.style.display='';if(!((P.prot||0)>=nd)||L0<5)F.skP=0;pb.className=F.skP?'on':'';pb.disabled=!!F.busy||L0<5||!((P.prot||0)>=nd);pb.innerHTML=L0<5?'🛡️ 보호권<br><small>+5부터</small>':(F.skP?'🛡️ 보호권 '+nd+'장<br><b>사용 ON</b>':'🛡️ 보호권 '+nd+'장<br>사용 OFF');pb.onclick=()=>{if(F.busy)return;F.skP=!F.skP;snd(F.skP?660:330,.08,'triangle',.06);fRen()}}
  const go=$('fgo'),id=F.sk;if(!id){$('fi2').innerHTML='<h4>✨ 스킬 강화</h4><small>스킬을 먼저 배워 주세요.</small>';go.disabled=true;go.textContent='스킬 없음';return}
  const k=SKM[id],L=skLv(id),c=L<SKLMAX?skCost(L):0,pct=n=>'+'+Math.round(n*6)+'%';
  $('fi2').innerHTML='<h4>✨ 스킬 강화</h4><div style="text-align:center;margin:4px 0 8px"><div style="font-size:40px">'+k.i+'</div><b style="font-size:16px">'+k.n+'</b> <b style="color:#ffcf6a">+'+L+'</b></div>'+
  '<div class=row><span>강화 단계</span><span>+'+L+' / '+SKLMAX+'</span></div><div class=row><span>피해·회복 증가</span><span>'+pct(L)+(L<SKLMAX?' → <span style="color:#8f8">'+pct(L+1)+'</span>':'')+'</span></div>'+
- (L<SKLMAX?'<div class=row><span>필요 강화석</span><span style="color:'+(P.st>=c?'#fff':'#f66')+'">'+c.toLocaleString()+'개 (보유 '+P.st.toLocaleString()+')</span></div><div class=row><span>성공 확률</span><span style="color:#8f8">100%</span></div>':'<div class=row><span>상태</span><span style="color:#ff9ee6">최대 강화</span></div>')+
- '<div style="margin-top:8px;font-size:11px;color:#bba;line-height:1.5">'+esc(k.d)+'<br>단계별 비용: '+Array.from({length:SKLMAX},(_,q)=>(q==L?'<b style="color:#ffcf6a">':'')+skCost(q).toLocaleString()+(q==L?'</b>':'')).join(' → ')+'</div>';
- go.disabled=!!(F.busy||L>=SKLMAX||P.st<c);go.textContent=F.busy?'⏳ 작업 중...':L>=SKLMAX?'최대 강화':'✨ 스킬 강화 (💎'+c.toLocaleString()+')'}
+ (L<SKLMAX?'<div class=row><span>필요 강화석</span><span style="color:'+(P.st>=c?'#fff':'#f66')+'">'+c.toLocaleString()+'개 (보유 '+P.st.toLocaleString()+')</span></div><div class=row><span>성공 확률</span><span style="color:'+(SKR[L]>=.8?'#8f8':SKR[L]>=.5?'#ffd34d':'#f88')+'">'+Math.round(SKR[L]*100)+'%</span></div><div class=row><span>실패 시</span><span>'+(L<5?'+'+L+' 유지 (강화석만 소모)':(F.skP&&(P.prot||0)>=skPN(L)?'<span style="color:#7df">🛡️ +'+L+' 유지 (보호권 '+skPN(L)+'장)</span>':'<span style="color:#f88">+'+L+' → +'+(L-1)+' 하락</span>'))+'</span></div>':'<div class=row><span>상태</span><span style="color:#ff9ee6">최대 강화</span></div>')+
+ '<div style="margin-top:8px;font-size:11px;color:#bba;line-height:1.5">'+esc(k.d)+'<br>단계별 비용·확률: '+Array.from({length:SKLMAX},(_,q)=>(q==L?'<b style="color:#ffcf6a">':'')+skCost(q).toLocaleString()+'('+Math.round(SKR[q]*100)+'%)'+(q==L?'</b>':'')).join(' → ')+'</div>';
+ go.disabled=!!(F.busy||L>=SKLMAX||P.st<c);go.textContent=F.busy?'⏳ 작업 중...':L>=SKLMAX?'최대 강화':'✨ 스킬 강화 '+Math.round(SKR[L]*100)+'% (💎'+c.toLocaleString()+')'}
 function fSkUp(){if(F.busy)return;const id=F.sk;if(!id||!skOwned().includes(id))return;const L=skLv(id);if(L>=SKLMAX){fSay(["이 기술은 더 다듬을 곳이 없구먼. 완벽해!"]);return}const c=skCost(L);if(P.st<c){fSay(["강화석이 모자라네. "+c.toLocaleString()+"개는 있어야 해."]);snd(150,.2,'square',.05);return}
- F.busy=1;P.st-=c;P.skl=P.skl||{};P.skl[id]=L+1;P.tt.skx=Math.max(P.tt.skx||0,L+1);save();F.flash=.8;
+ F.busy=1;P.st-=c;P.skl=P.skl||{};const okR=Math.random()<SKR[L];
+ if(!okR){const useP=L>=5&&F.skP&&(P.prot||0)>=skPN(L);let msg;if(L<5){msg='💔 스킬 강화 실패… +'+L+' 유지'}else if(useP){P.prot-=skPN(L);P.tt.pu=(P.tt.pu||0)+skPN(L);msg='🛡️ 스킬 강화 실패 · 보호권으로 +'+L+' 유지'}else{P.skl[id]=L-1;msg='💔 스킬 강화 실패! +'+L+' → +'+(L-1)+' 하락'}
+  save();snd(150,.35,'sawtooth',.1);setTimeout(()=>snd(90,.5,'sawtooth',.1),200);if(!useP&&L>=5)F.drop=1.4;fSay(useP?["휴, 보호권 덕에 기술은 무사하구먼."]:L>=5?["아이고… 감각이 흐트러졌군. 한 단계 내려갔네.","기술이 손에서 미끄러졌어. 다시 다듬어 보세나."]:["이번엔 실패했구먼. 다시 해 보세나."]);toast(msg+' (💎-'+c+')',useP?'#8cf':'#ffb3b3');log('스킬 강화 실패: '+SKM[id].n+' '+msg,'#f88');setTimeout(()=>{F.busy=0;fRen()},600);fRen();skUI&&skUI();return}
+ P.skl[id]=L+1;P.tt.skx=Math.max(P.tt.skx||0,L+1);save();F.flash=.8;
  const ax=(()=>{const cv2=$('fcv');return cv2?cv2.width/2:0})();for(let q=0;q<90;q++){const an=rnd(0,6.283),v=rnd(120,420);F.parts&&F.parts.push({x:ax,y:(($('fcv')||{}).height||200)*.55,vx:Math.cos(an)*v,vy:Math.sin(an)*v-80,l:rnd(.6,1.3),c:['#c9a6ff','#ffd700','#fff','#7df'][q%4]})}
  [523,659,784,1047].forEach((f,q)=>setTimeout(()=>snd(f,.2,'triangle',.08),q*80));fSay(L+1>=SKLMAX?["오오… 기술이 완성됐네! 이제 자네 손에서 전설이 될 걸세."]:L+1>=7?["기술이 한층 날카로워졌군. 이제 제법 무섭겠어."]:["좋아, 기술의 감각이 한 단계 올라갔네!","망치 소리처럼 손끝이 맑아졌지? 한 단계 성장했네.","훌륭해! 이 정도면 사냥이 한결 편해질 걸세."]);
  toast('✨ '+SKM[id].i+' '+SKM[id].n+' +'+(L+1)+' 강화! (피해 +'+(L+1)*6+'%)','#c9a6ff');log('스킬 강화: '+SKM[id].n+' +'+(L+1)+' (💎-'+c+')','#c9a6ff');setTimeout(()=>{F.busy=0;fRen();tck()},600);fRen();skUI&&skUI()}
-function fRen(){if(!F.open)return;if(F.tab=='sk'){fSkRen();return}{const h=document.querySelector('#fg .cL h4');if(h)h.textContent='⚔️ 보유 장비';$('fprot').style.display=''}if(!fValid())F.it=null;const i=F.it;
+function fRen(){if(!F.open)return;if(F.tab=='sk'){fSkRen();return}{const h=document.querySelector('#fg .cL h4');if(h)h.textContent='⚔️ 보유 장비';$('fprot').style.display='';$('fprot').onclick=fProt}if(!fValid())F.it=null;const i=F.it;
 $('fl').innerHTML=fAll().map(({it,eq})=>'<div class="fi'+(it===i?' on':'')+(it.g==6?' myth':it.g>=7?' hg'+it.g:'')+'" style="border-color:'+GC[it.g]+'" onclick="fPick(fAll()['+fAll().findIndex(x=>x.it===it)+'].it)">'+(eq?'<span class=tg>장착</span>':'')+'<img src="'+icon(it.t,it.g)+'"><small style="color:'+GC[it.g]+'">'+G[it.g]+'</small><small>'+it.t+(it.e?' <b style="color:#ffcf6a">+'+it.e+'</b>':'')+'</small></div>').join('')||'<small>장비가 없습니다</small>';
 $('fmat').innerHTML='💰 <b>'+P.gold.toLocaleString()+'</b>g &nbsp; 💎 강화석 <b>'+P.st+'</b>개<br>🛡️ 강화보호권 <b>'+(P.prot||0)+'</b>개 <button onclick="fBuyP(1)" style="font-size:11px;padding:2px 6px">+1 (💎15)</button> <button onclick="fBuyP(10)" style="font-size:11px;padding:2px 6px">+10 (💎150)</button>';{const need=F.it?PRN(F.it.e):1;if(!(P.prot>=need))F.useP=0;const b=$('fprot');b.className=F.useP?'on':'';b.disabled=!!F.busy||!(P.prot>=need);b.innerHTML=(F.useP?'🛡️ 보호권 '+need+'장<br><b>사용 ON</b>':'🛡️ 보호권 '+need+'장<br>사용 OFF');}
 const go=$('fgo');
@@ -1664,7 +1667,7 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-19',v:'v71',t:'🆕 대규모 업데이트',pages:[
+{day:'2026-12-19',v:'v72',t:'🆕 대규모 업데이트',pages:[
  {h:'⚔️ 던전 · 뽑기 · 강화',items:[
  ['🏰','던전 대개편','독립 던전 창 · 로비 입구 · 14단계'],
  ['👹','신규 보스 5종','ⅩⅢ 공허의 집행자 · ⅩⅣ 영원의 종결자 (극악 난이도)'],
@@ -1676,7 +1679,7 @@ const NOTES=[
  ['🤖','자동 판매','정한 등급 이하 뽑기 장비 자동 판매'],
  ['🔄','스탯 초기화 · 한 번에 찍기 · 💥치명','포인트 다시 배분 · 한 번에 찍기 · 치명타 스탯(최대 +2%)'],
  ['💎','강화석 개편','높은 사냥터일수록 많이 · 상점 50g · 보호권을 강화석 15개로도 구매'],
- ['✨','스킬 강화','대장간 ✨스킬 탭 · 강화석으로 +10까지 (피해 최대 +60%)'],
+ ['✨','스킬 강화','대장간 ✨스킬 탭 · +10까지 (피해 최대 +60%) · 확률 100%→20% · +5부터 실패 시 하락'],
  ['⚔️','스킬 대폭 상향','직업 스킬 피해 ↑ · 동작 개선 · 보스 스킬 후반일수록 강력 + 획득 연출']]},
  {h:'🌍 성장 · 커뮤니티 · 편의',items:[
  ['🗺️','사냥터 확장','10구역 · 최대 레벨 200 · 사냥터 난이도 소폭 ↓'],
