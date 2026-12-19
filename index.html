@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=94 */
-(function(){var MY=94;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=96 */
+(function(){var MY=96;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -414,7 +414,7 @@ function rl(){$('lg').innerHTML=logs.slice(-5).map(l=>'<div style="color:'+l[1]+
 function spawn(d){const z=d.z,b=d.b,W=zwd(z),sp=z>=0&&z<NZ?spawnPt(z,b):null;return{d,x:sp?sp.x:b?zlo(z)+W*.8:zlo(z)+rnd(150,W-50),y:sp?sp.y:b?500:rnd(80,920),hp:d.hp*4,mhp:d.hp*4,r:b?40:16,boss:b,at:0,warn:0,st:4,dead:0,rt:0,wx:0,wy:0,wt:0,hit:0,ap:0}}
 function mig(){if(P.gv>=2)return;const f=i=>{if(i&&i.g>=2)i.g++;return i};P.inv.forEach(f);f(P.w);f(P.a);if(P.top>=2)P.top++;P.hist=(P.hist||[]).map(x=>String(x).replace('종건급','중간급'));let r=0;for(let k=0;k<(P.lc||0);k++)r+=LP[k];P.gold+=r;P.lc=0;delete P.ac;delete P.tr;P.gv=2;save()}
 function mig3(){if(P.gv>=3)return;const f=i=>{if(i&&Number.isInteger(i.g)&&i.g>=6)i.g++};(P.inv||[]).forEach(f);f(P.w);f(P.a);f(P.h);f(P.f);if((P.top||0)>=6)P.top++;if(P.fr){if(P.fr.best)f(P.fr.best);(P.fr.log||[]).forEach(f)}P.gv=3;save()}
-function init(){const sv=load();P=Object.assign(def(),sv||{});if(!P.uid||!/^[a-z0-9]{6,16}$/.test(P.uid))P.uid=(Math.random().toString(36).slice(2,8)+Date.now().toString(36)).slice(0,14);if(!sv){P.gold=500;P.day=new Date().toISOString().slice(0,10);P.gv=3;save()}else{mig();mig3()}tinit();skInit();qday();P.x=SAFE*.45;P.y=500;for(let z=0;z<NZ;z++){D.filter(d=>d.z==z).forEach(d=>{for(let i=0;i<32;i++)Ms.push(spawn(d))});Ms.push(spawn(B.find(b=>b.z==z)))}Ms.push(...DUMS);
+function init(){const sv=load();P=Object.assign(def(),sv||{});if(!P.uid||!/^[a-z0-9]{6,16}$/.test(P.uid))P.uid=(Math.random().toString(36).slice(2,8)+Date.now().toString(36)).slice(0,14);if(!sv){P.gold=500;P.day=new Date().toISOString().slice(0,10);P.gv=3;save()}else{mig();mig3()}tinit();skInit();qday();P.x=SAFE*.45;P.y=500;P.dead=0;P.slow=0;/* v96: 파티 던전에서 쓰러진 채 저장된 경우 로비에서 못 움직이던 문제 */for(let z=0;z<NZ;z++){D.filter(d=>d.z==z).forEach(d=>{for(let i=0;i<32;i++)Ms.push(spawn(d))});Ms.push(spawn(B.find(b=>b.z==z)))}Ms.push(...DUMS);
 const t=new Date().toISOString().slice(0,10);if(P.day!==t){P.day=t;P.gold+=100;P.st+=1;log('일일 보상: 100골드, 강화석 1개','#fd0')}
 P.hp=Math.min(P.hp,MHP())||MHP();rs();admLoad();if(P.mcb){MC.block=1;setTimeout(()=>{$('mcban').style.display='block'},500)}requestAnimationFrame(loop)}
 function rs(){cv.width=innerWidth;cv.height=innerHeight}addEventListener('resize',rs);
@@ -424,7 +424,7 @@ function addItem(i){P.ic=(P.ic||0)+1;if(i.g>=7)P.tt.lg++;P.q.i++;P.top=Math.max(
 if(P.inv.length>=30+(P.bx||0)){P.gold+=val(i);log('가방이 가득 차서 자동 판매: '+nm(i),'#aaa');return}
 P.inv.push(i);if(i.g>=4)ann((P.nick||'?')+' 님이 '+(i.g==6?'✧신화✧ ':'')+nm(i)+' 획득!');log('획득: '+nm(i),GC[i.g]);if(!gq)itemFx(i.g);if(i.g==6){big={s:'✧ 신화급 강림 ✧',c:'#2fffc8',t:3.2};toast('✧ 신화급 장비 획득! '+nm(i)+' ✧','#2fffc8')}else if(i.g>=5)big={s:G[i.g]+' 획득!',c:GC[i.g],t:2.5}}
 function kill(m){qk(m);P.tt.nk++;P.tt.nkb=Math.max(P.tt.nkb,P.tt.nk);if(m.d.z==6)P.tt.ab++;if(m.boss){P.tt.nb++;if(P.hp<=MHP()*.05)P.tt.lb=1;if(m.ft&&(P.tt.lpu||0)<m.ft)P.tt.np=1}m.ft=0;m.dead=1;m.rt=m.dg?1e9:m.boss?60:8;const d=m.d;mcKill();const rw=MC.block?0:1;P.xp+=rw*Math.round(d.xp*1.5*(xb>0?2:1));P.gold+=rw*Math.max(1,Math.round(d.g*ZG[d.z]*GOLDM));P.kc[d.n]=(P.kc[d.n]||0)+1;P.cb=Date.now()-P.lk<5000?P.cb+1:1;P.lk=Date.now();if(P.cb>=3){P.gold+=rw*Math.min(P.cb,5);fx.push({k:'t',x:P.x,y:P.y-40,s:P.cb+'연속!',c:'#fa0',t:.8})}
-if(rw){const E=(SDR[d.z]!=null?SDR[d.z]:.36)*(m.boss&&!m.dg?5:1)*2/* v85: 강화석 2배 */,n=(!m.boss&&!m.dg&&d.z===4)?2/* v87: 화산 지대 일반 몬스터는 2개 고정 (3개 안 나옴) */:Math.min(10,Math.floor(E)+(Math.random()<E%1?1:0))/* v92: 몬스터 한 마리당 최대 10개 */;if(n>0){P.st+=n;log('강화석 +'+n,'#8cf')}}
+if(rw){const E=(SDR[d.z]!=null?SDR[d.z]:.36)*(m.boss&&!m.dg?5:1)*2/* v85: 강화석 2배 */,n=(!m.boss&&!m.dg&&d.z===4)?2/* v87: 화산 지대 일반 몬스터는 2개 고정 (3개 안 나옴) */:Math.min(10,Math.floor(E)+(Math.random()<E%1?1:0))/* v92: 몬스터 한 마리당 최대 10개 */;if(n>0){P.st+=n;P.q.s=(P.q.s||0)+n;log('강화석 +'+n,'#8cf')}}
 chk();
 if(m.boss&&!m.dg&&!P.bk.includes(d.n)){P.bk.push(d.n);log('보스 처치: '+d.n,'#fd0');ann((P.nick||'?')+' 님이 '+d.n+' 처치!');if(P.bk.length>=NZ)big={s:'모든 사냥터를 정복했다!',c:'#fd0',t:5}}
 while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3;P.hp=MHP();burst(P.x,P.y,'#ff0',60,400);fx.push({k:'r',x:P.x,y:P.y,r:120,c:'#ff0',t:.8,T:.8,w:8},{k:'r',x:P.x,y:P.y,r:200,c:'#fff',t:1,T:1,w:4});fl={c:'#ff0',t:.3};[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.15,'triangle',.08),i*90));log('레벨 업! Lv '+P.lv+' (포인트 +3)','#ff0')}}
@@ -571,7 +571,7 @@ let HZC=null;
 function hurtP(a){if(P.dead)return;if(HZC&&HZC.z!==pz())return;if(HZC&&HZC.pct>0)a=MHP()*HZC.pct+DEF()*.5;/* v93: ⅩⅢ~ⅩⅤ는 최대 체력 비례 피해 */if(P.shd>0)a*=.5;const d=Math.max(1,Math.round(a-DEF()*.5));P.hp-=d;burst(P.x,P.y,'#f44',10,200);shake=Math.max(shake,.12);snd(90,.12,'square',.08);fx.push({k:'t',x:P.x,y:P.y-20,s:'-'+d,c:'#f55',t:.7});
 if(P.hp<=0&&DG&&DG.pt){P.hp=0;P.dead=1;ptSend({k:'dd',id:DG.pt.id});big={s:'👻 쓰러졌습니다 · 파티원을 관전합니다',c:'#b9a7ff',t:3};log('쓰러졌습니다. 남은 파티원이 모두 쓰러지기 전까지 관전합니다','#b9a7ff');return}
 if(P.hp<=0){if(DG){P.tt.nb=0;P.tt.nk=0;dgEnd(0,'사망');P.hp=MHP();big={s:'던전 실패 · 골드 손실 없음',c:'#b9a7ff',t:2.5};save();return}P.tt.nb=0;P.tt.nk=0;const ls=Math.floor(Math.max(0,P.gold)*.5);P.gold=Math.max(0,P.gold-ls);P.x=SAFE*.45;P.y=500;P.hp=MHP();save();log('쓰러졌습니다. 안전 지대로 복귀 (골드 50% 손실: -'+ls.toLocaleString()+'g)','#f88');big={s:'사망! -'+ls.toLocaleString()+'골드',c:'#f44',t:2.5}}}
-function upd(dt){skUpd(dt);if(!DG&&HZ.length)hzUpd(dt);if(P.lv>=MAXLV){P.lv=MAXLV;P.xp=0}P.pcd=Math.max(0,(P.pcd||0)-dt);P.pcd2=Math.max(0,(P.pcd2||0)-dt);let dx=0,dy=0;
+function upd(dt){skUpd(dt);if(!DG&&HZ.length)hzUpd(dt);if(P.lv>=MAXLV){P.lv=MAXLV;P.xp=0}P.pcd=Math.max(0,(P.pcd||0)-dt);P.pcd2=Math.max(0,(P.pcd2||0)-dt);if(!DG&&P.dead){P.dead=0;if(!(P.hp>0))P.hp=MHP()}if(!Number.isFinite(P.x)||!Number.isFinite(P.y)){P.x=SAFE*.45;P.y=500}let dx=0,dy=0;
 if(keys.a||keys.arrowleft)dx--;if(keys.d||keys.arrowright)dx++;if(keys.w||keys.arrowup)dy--;if(keys.s||keys.arrowdown)dy++;
 dx+=joy.x;dy+=joy.y;if(P.dead){dx=0;dy=0}const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}
 if(l>.1){P.fx=dx/(Math.min(l,1)||1);P.fy=dy/(Math.min(l,1)||1)}
@@ -1207,23 +1207,28 @@ let goBusy=0;async function go(){if(started||goBusy)return;const nv=$('ni').valu
 [262,392,523,784,1047].forEach((q,i)=>setTimeout(()=>snd(q,.5,'triangle',.09),i*90));setTimeout(()=>snd(65,1,'sawtooth',.12),80);
 setTimeout(()=>{$('ld').style.display='none';ldon=0;started=1;big={s:'⚔️ 모험 시작 ⚔️',c:'#ffd34d',t:2};fl={c:'#ffd34d',t:.4};burst(P.x,P.y,'#ffd34d',80,420);fx.push({k:'r',x:P.x,y:P.y,r:160,c:'#ffd34d',t:.9,T:.9,w:10});f.style.opacity=0;setTimeout(tck,900);setTimeout(()=>noticeShow(()=>{if(!P.cls)clsShow()}),700)},500)}
 const SL=t=>({갑옷:'a',투구:'h',신발:'f'})[t]||'w',SPD=()=>P.f?Math.min(.5,iv(P.f)/600):0;
-const Q=[
-{id:'d1',n:'몬스터 30마리 처치',d:1,w:()=>P.q.k,m:30,xp:80,g:40},
-{id:'d2',n:'보스 1마리 처치',d:1,w:()=>P.q.b,m:1,xp:300,g:120},
-{id:'d3',n:'아이템 5개 획득',d:1,w:()=>P.q.i,m:5,xp:100,g:30},
-{id:'d4',n:'지역 2곳 방문',d:1,w:()=>P.q.z.length,m:2,xp:60,g:20},
-{id:'n1',n:'몬스터 200마리 처치',w:()=>tk(),m:200,xp:400,g:150},
-{id:'n2',n:'몬스터 1,000마리 처치',w:()=>tk(),m:1000,xp:3000,g:600},
-{id:'n3',n:'보스 5마리 처치',w:()=>P.bc||0,m:5,xp:1500,g:400},
-{id:'n4',n:'보스 30마리 처치',w:()=>P.bc||0,m:30,xp:10000,g:2000},
-{id:'n5',n:'아이템 100개 획득',w:()=>P.ic||0,m:100,xp:1500,g:500},
-{id:'n6',n:'지역 4곳 탐험',w:()=>P.zv.length,m:4,xp:1200,g:400},
-{id:'n7',n:'모든 지역(10곳) 탐험',w:()=>P.zv.length,m:10,xp:8000,g:1500},
-{id:'n8',n:'레벨 15 달성',w:()=>P.lv,m:15,xp:2000,g:500}];
+/* v95: 퀘스트 개편 — 일일 퀘스트는 내 사냥터 수준(입장 가능한 최고 구역)에 맞춰 목표·보상 결정, 일반 퀘스트는 단계형(완료하면 다음 단계) */
+const QK=[30,40,50,60,80,100,120,150,180,200];
+const qTier=()=>Math.max(0,Math.min(NZ-1,zmax()));
+function gpk(z){const L=D.filter(d=>d.z===z);return Math.max(1,Math.round(L.reduce((a,d)=>a+d.g*ZG[z]*GOLDM,0)/(L.length||1)))}
+const qxp=f=>P.lv>=MAXLV?0:Math.round(need(P.lv)*f);
+function QD(){const t=P.q.t??qTier(),g=gpk(t),L=[
+ {id:'d1',n:'몬스터 '+QK[t]+'마리 처치',w:()=>P.q.k,m:QK[t],xf:.1,g:g*QK[t]*.6},
+ {id:'d2',n:'필드 보스 '+(t<3?1:t<7?2:3)+'마리 처치',w:()=>P.q.b,m:t<3?1:t<7?2:3,xf:.15,g:g*45*(t<3?1:t<7?2:3)},
+ {id:'d3',n:'아이템 '+(5+t*2)+'개 획득',w:()=>P.q.i,m:5+t*2,xf:.05,g:g*20},
+ P.lv>=5?{id:'d4',n:'던전 단계 '+(t<4?3:t<8?6:10)+'번 돌파',w:()=>P.q.dg||0,m:t<4?3:t<8?6:10,xf:.12,g:g*40,st:10+t*6}:{id:'d4',n:'지역 2곳 방문',w:()=>P.q.z.length,m:2,xf:.08,g:g*10},
+ {id:'d5',n:'사냥으로 강화석 '+Math.max(5,Math.round(Math.min(10,SDR[t]*2)*QK[t]*.8))+'개 모으기',w:()=>P.q.s||0,m:Math.max(5,Math.round(Math.min(10,SDR[t]*2)*QK[t]*.8)),xf:.05,g:g*10,st:Math.max(3,Math.round(Math.min(10,SDR[t]*2)*QK[t]*.3))}];
+ L.forEach(q=>{q.d=1;q.g=Math.round(q.g)});return L}
+const QC=[['kill','몬스터 {m}마리 처치 (누적)',()=>tk(),[200,1000,5000,20000,50000,150000,400000]],['boss','필드 보스 {m}마리 처치 (누적)',()=>P.bc||0,[5,30,100,300,1000,3000]],['item','아이템 {m}개 획득 (누적)',()=>P.ic||0,[100,500,2000,8000,20000]],['zone','지역 {m}곳 탐험',()=>P.zv.length,[4,10]],['lv','레벨 {m} 달성',()=>P.lv,[15,30,50,75,100,125,150,175,200]],['dgmax','던전 {r}단계 돌파',()=>P.tt.dmax||0,[3,6,9,12,13,14,15]],['dgclr','던전 단계 {m}번 돌파 (누적)',()=>P.tt.dg||0,[10,50,200,1000,3000]]];
+function QN(){const t=qTier(),g=gpk(t),out=[];for(const [c,nm,w,S] of QC){let i=0;while(i<S.length&&P.q.c[c+i])i++;if(i>=S.length){out.push({id:c+'_done',n:nm.replace('{m}',S[S.length-1].toLocaleString()).replace('{r}',ROM[S[S.length-1]-1]||'')+' — 모두 완료 🎉',w:()=>1,m:1,xf:0,g:0,done:1});continue}
+ const dg=c=='dgmax'||c=='dgclr';out.push({id:c+i,n:nm.replace('{m}',S[i].toLocaleString()).replace('{r}',ROM[S[i]-1]||S[i])+' · '+(i+1)+'/'+S.length+'단계',w,m:S[i],xf:.25+.1*i,g:Math.round(g*(120+80*i)*(dg?1.5:1)),st:Math.round((10+t*4)*(i+1)*(dg?2:1))})}return out}
+function qMig(){if(P.q.mg)return;const M={n1:'kill0',n2:'kill1',n3:'boss0',n4:'boss1',n5:'item0',n6:'zone0',n7:'zone1',n8:'lv0'};for(const k in M)if(P.q.c[k])P.q.c[M[k]]=1;P.q.mg=1}
+
 function qk(m){P.q.k++;if(m.boss){P.q.b++;P.bc=(P.bc||0)+1}}
-function qday(){const t=new Date().toISOString().slice(0,10);if(P.q.d!==t){P.q.d=t;P.q.k=P.q.b=P.q.i=0;P.q.z=[];Q.filter(q=>q.d).forEach(q=>delete P.q.c[q.id]);if(started)log('일일 퀘스트가 초기화되었습니다','#8cf')}}
-function claimQ(id){const q=Q.find(x=>x.id==id);if(!q||P.q.c[id]||q.w()<q.m)return;P.q.c[id]=1;P.gold+=q.g;P.xp+=q.xp;while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3;P.hp=MHP()}log('퀘스트 완료: '+q.n+' (+'+q.xp+'xp, +'+q.g+'g)','#fd0');save();ren()}
-function qui(){const row=q=>{const p=Math.min(q.w(),q.m),c=P.q.c[q.id],ok=p>=q.m;return'<div style="border:1px solid '+(c?'#345':ok?'#fd0':'#567')+';border-radius:8px;padding:8px;margin:6px 0;opacity:'+(c?.55:1)+'"><div>'+q.n+'</div><div style="background:#000a;height:8px;border-radius:4px;margin:6px 0"><div style="background:'+(ok?'#fd0':'#4a7')+';height:8px;border-radius:4px;width:'+(p/q.m*100)+'%"></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:12px">'+p.toLocaleString()+' / '+q.m.toLocaleString()+' · '+q.xp+'xp '+q.g+'g</span><button style="min-height:36px;min-width:64px" onclick="claimQ(\''+q.id+'\')"'+(c||!ok?' disabled':'')+'>'+(c?'완료':'수령')+'</button></div></div>'};return'<p>📅 일일 퀘스트 (매일 초기화)</p>'+Q.filter(q=>q.d).map(row).join('')+'<p>📜 일반 퀘스트</p>'+Q.filter(q=>!q.d).map(row).join('')}
+function qday(){qMig();const t=new Date().toISOString().slice(0,10);if(P.q.t===undefined)P.q.t=qTier();if(P.q.d!==t){P.q.d=t;P.q.k=P.q.b=P.q.i=0;P.q.dg=0;P.q.s=0;P.q.t=qTier();P.q.z=[];['d1','d2','d3','d4','d5'].forEach(id=>delete P.q.c[id]);if(started)log('일일 퀘스트가 초기화되었습니다','#8cf')}}
+function claimQ(id){const q=QD().concat(QN()).find(x=>x.id==id);if(!q||q.done||P.q.c[id]||q.w()<q.m)return;P.q.c[id]=1;const xp=qxp(q.xf),g=P.lv>=MAXLV?q.g*2:q.g;q.xp=xp;q.g=g;P.gold+=g;P.xp+=xp;if(q.st)P.st+=q.st;while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3;P.hp=MHP()}log('퀘스트 완료: '+q.n+' (+'+q.xp.toLocaleString()+'xp, +'+q.g.toLocaleString()+'g'+(q.st?', 💎+'+q.st:'')+')','#fd0');toast('📜 퀘스트 완료! +'+q.g.toLocaleString()+'g'+(q.xp?' · +'+q.xp.toLocaleString()+'xp':'')+(q.st?' · 💎+'+q.st:''),'#ffd34d');save();ren()}
+function qui(){const row=q=>{const p=Math.min(q.w(),q.m),c=P.q.c[q.id]||q.done,ok=p>=q.m,xp=qxp(q.xf),g=P.lv>=MAXLV?q.g*2:q.g;return'<div style="border:1px solid '+(c?'#345':ok?'#fd0':'#567')+';border-radius:8px;padding:8px;margin:6px 0;opacity:'+(c?.55:1)+'"><div>'+q.n+'</div>'+(q.done?'':'<div style="background:#000a;height:8px;border-radius:4px;margin:6px 0"><div style="background:'+(ok?'#fd0':'#4a7')+';height:8px;border-radius:4px;width:'+(p/q.m*100)+'%"></div></div><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span style="font-size:12px">'+p.toLocaleString()+' / '+q.m.toLocaleString()+' · <span style="color:#ffd34d">'+g.toLocaleString()+'g</span>'+(xp?' · <span style="color:#9cf">'+xp.toLocaleString()+'xp</span>':'')+(q.st?' · 💎'+q.st:'')+'</span><button style="min-height:36px;min-width:64px" onclick="claimQ(\''+q.id+'\')"'+(c||!ok?' disabled':'')+'>'+(c?'완료':'수령')+'</button></div>')+'</div>'};const t=P.q.t??qTier();
+ return'<p>📅 일일 퀘스트 <small style="color:#aab">(매일 초기화 · 오늘 기준: '+ZN[t]+' 수준)</small></p>'+QD().map(row).join('')+'<p>📜 일반 퀘스트 <small style="color:#aab">(완료하면 다음 단계가 열려요 · 보상은 지금 레벨에 맞춰 지급)</small></p>'+QN().map(row).join('')+(P.lv>=MAXLV?'<p style="font-size:11px;color:#aab">만렙이라 경험치 대신 골드를 2배로 드려요.</p>':'')}
 const LP=[5000,15000,40000,100000,250000,600000,1500000,4000000,10000000,30000000];
 /* 뽑기 확률 (합계 1,000,000 = 100%) */const GP=[438409,300000,150000,80000,20000,8000,3000,500,90,1],GPD=[44000,30000,15000,8000,2000,800,400,180,19,1],PC1=250,PC10=2250,ZG=[1,.9,.8,.7,.6,.5,.45,.4,.35,.3],EC=e=>Math.round(60*Math.pow(e+1,1.7)),SV=[1,3,8,25,90,400,900,2000,15000,150000],FST=e=>5+3*e+Math.floor(e*e*.8),/* v50: 구역별 강화석 드롭 (1마리당 평균 0.3 → 10개) */SDR=Array.from({length:10},(_,z)=>+(.3*Math.pow(10/.3,z/9)).toFixed(2)),FGC=e=>Math.max(5,Math.round(EC(e)*.2));
 function rint(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
@@ -1760,7 +1765,7 @@ function bskHide(){const e=$('bskv');if(e){e.style.display='none';clearTimeout(e
 function bskRoll(n){const r=BRATE[n-1];if(!r||!SKM['b'+n])return;if(rint(1000000)>=Math.round(r*10000))return;const id='b'+n,k=SKM[id];P.bsk=P.bsk||[];if(P.bsk.includes(id)){const b=DST[n-1]*2;P.st+=b;toast('🎲 '+k.i+' '+k.n+' 중복! 강화석 +'+b,'#b9a7ff');log('보스 스킬 중복 획득 → 강화석 +'+b,'#b9a7ff');return}
  P.bsk.push(id);skAuto(1);bskShow(n,k,r);toast('🎉 '+r+'% 확률을 뚫었다! 보스 스킬 「'+k.n+'」 획득 (가방 → ✨스킬)','#ffd700');log('보스 고유 스킬 획득: '+k.n,'#ffd700');ann((P.nick||'?')+' 님이 '+DS[n-1].n+'의 고유 스킬 「'+k.n+'」을(를) 획득! ('+r+'%)');[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>snd(f,.3,'triangle',.1),i*100));save()}
 /* ---------- 단계 보상 (혼자·파티 공통) ---------- */
-function dgReward(n){const g=DGG[n-1],x=Math.round(need(Math.min(P.lv,149))*(.15+n*.05));P.tt.dg++;if(n>(P.tt.dmax||0))P.tt.dmax=n;P.gold+=g;P.xp+=x;const sn=DST[n-1];P.st+=sn;dgsClear(n);P.dtr=P.dtr||{};P.dtr[n]=(P.dtr[n]||0)+1;if(typeof DG!=='undefined'&&DG&&DG.pt){P.tt.pc=(P.tt.pc||0)+1;if(n>(P.tt.pmax||0))P.tt.pmax=n;if(DG.pt.mem&&DG.pt.mem.length>=4&&n>(P.tt.p4max||0))P.tt.p4max=n}
+function dgReward(n){const g=DGG[n-1],x=Math.round(need(Math.min(P.lv,149))*(.15+n*.05));P.tt.dg++;if(n>(P.tt.dmax||0))P.tt.dmax=n;P.gold+=g;P.xp+=x;const sn=DST[n-1];P.st+=sn;dgsClear(n);P.q.dg=(P.q.dg||0)+1;P.dtr=P.dtr||{};P.dtr[n]=(P.dtr[n]||0)+1;if(typeof DG!=='undefined'&&DG&&DG.pt){P.tt.pc=(P.tt.pc||0)+1;if(n>(P.tt.pmax||0))P.tt.pmax=n;if(DG.pt.mem&&DG.pt.mem.length>=4&&n>(P.tt.p4max||0))P.tt.p4max=n}
  while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3;log('레벨 업! Lv '+P.lv+' (포인트 +3)','#ff0')}
  log(ROM[n-1]+'단계 돌파! +'+g+'g, +'+x+'xp, 💎+'+sn+', 전리품: '+DS[n-1].tr,'#ffd700');toast('🏆 '+ROM[n-1]+'단계 돌파! 💰'+g+' · 💎'+sn+' · 🎖 '+DS[n-1].tr,'#ffd34d');burst(P.x,P.y,'#ffd700',60,400);[392,523,659,784].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.08),i*90));bskRoll(n);save();tck()}
 /* ===================== 파티 던전 ===================== */
@@ -1932,6 +1937,7 @@ const NOTES=[
  ['🏡','로비 확장','로비가 아래로 넓어지고 🏆 명예의 전당은 로비 아래쪽으로 이동'],
  ['🌋','강화석 조정','화산 지대 일반 몬스터 2개 고정 · 몬스터 한 마리당 최대 10개']]},
  {h:'⚖️ 밸런스 · 상점',items:[
+ ['📜','퀘스트 개편','일일 퀘스트는 내 사냥터 수준에 맞는 목표·보상 · 일반 퀘스트는 단계형(완료하면 다음 단계) · 보상은 지금 레벨에 맞춰 지급'],
  ['💰','던전 보상 상향','Ⅸ단계 1.8배 · Ⅹ~Ⅻ단계 2배 · ⅩⅢ 15만g·💎3,000 · ⅩⅣ 25만g·💎5,000 · ⅩⅤ 50만g·💎10,000'],
  ['☠️','던전 ⅩⅢ~ⅩⅤ 재설계','ⅩⅢ 3페이즈 · ⅩⅣ 4페이즈 · 신규 최종 보스 ⅩⅤ 종언의 신 5페이즈 · 최대 체력 비례 피해 · 모든 유저 도전 기록 집계'],
  ['🎲','보스 고유 스킬 상향','기존 대비 1.3배(Ⅰ단계) ~ 3.5배(Ⅻ단계) · 높은 단계일수록 강력'],
