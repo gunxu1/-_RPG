@@ -244,7 +244,7 @@ button{touch-action:manipulation}
 @media(max-height:620px){.ntb{padding:10px}.ntb h2{font-size:18px}.ntd{margin:2px 0 6px}.nti{padding:4px 8px;margin:3px 0;font-size:13px}.ntf{margin-top:6px}.ntf button{padding:10px}}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="tp"><button onclick="tc()">💬<small>채팅</small></button><button onclick="op(1)">🎒<small>가방</small></button><button onclick="op(2)">🛒<small>상점</small></button><button onclick="op(4)">📜<small>퀘스트</small></button><button onclick="op(5)">🏅<small>칭호</small></button><button onclick="op(6)">🔨<small>대장간</small></button><button id="trbtn" style="display:none" onclick="trOpen()">🤝<small>거래소</small></button><button onclick="op(7)">⚙️<small>설정</small></button></div><div id="et" onclick="plOpen()" title="접속자 목록"></div><div id="pl" onclick="if(event.target===this)plClose()"><div class="plb" id="plb"></div></div><div id="dgm" onclick="if(event.target===this)dgClose()"><div class="plb" id="dgmb"></div></div>
+<div id="tp"><button onclick="tc()">💬<small>채팅</small></button><button onclick="op(1)">🎒<small>가방</small></button><button onclick="op(2)">🛒<small>상점</small></button><button onclick="op(4)">📜<small>퀘스트</small></button><button onclick="op(5)">🏅<small>칭호</small></button><button onclick="op(6)">🔨<small>대장간</small></button><button id="trbtn" onclick="trOpen()">🤝<small>거래소</small></button><button onclick="op(7)">⚙️<small>설정</small></button></div><div id="et" onclick="plOpen()" title="접속자 목록"></div><div id="pl" onclick="if(event.target===this)plClose()"><div class="plb" id="plb"></div></div><div id="dgm" onclick="if(event.target===this)dgClose()"><div class="plb" id="dgmb"></div></div>
 <div id="cb"><div id="chh"><div style="color:#888">채팅 기록이 여기에 표시돼요</div></div><input id="ci" maxlength="60" placeholder="채팅" onkeydown="if(event.key==='Enter')sendc()"><button onclick="sendc()">전송</button></div>
 <div id="lg"></div><button id="tpb" onclick="tpOpen()"></button><button id="homb" onclick="goHome()">🏠 로비</button><div id="tpm" onclick="if(event.target===this)tpClose()"><div class="tpw"></div></div><button id="dgb" onclick="dgOpen()">🏰 종결의 던전 입장</button><div id="mc"><div class="mcb"></div></div><button id="mcban" onclick="mcStart('다시 확인')">🤖 자동사냥 확인이 필요해요 · 눌러서 확인<br><small>확인 전까지 사냥 보상(경험치·골드·강화석)이 멈춰요</small></button><div id="hof" onclick="lbTab=HOF.i;op(8)"></div><div id="toast"></div><div id="cls"></div><div id="ntc"></div><div id="cfm"></div>
 <div id="fg"><div class="fh"><b>🔨 대장간</b><button onclick="F.tab='forge';fRen()">⚔️ 장비</button><button onclick="F.tab='log';fRen()">기록</button><button onclick="op(0)">닫기 ✕</button></div>
@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=118 */
-(function(){var MY=118;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=121 */
+(function(){var MY=121;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2109,7 +2109,19 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-20',v:'v105',rev:2,lab:' 12월 20일',t:'🆕 12월 20일 업데이트',pages:[
+{day:'2026-12-20',v:'v121',lab:'',t:'🆕 12월 20일 업데이트',pages:[
+ {h:'🤝 거래소 오픈',items:[
+ ['🤝','거래소','오른쪽 메뉴 🤝 거래소 · 150레벨 이상 · 레벨 차이 ±10 이내끼리 거래해요'],
+ ['🔁','물물교환','코인 거래 없이 아이템 1개 / 강화석(최대 500개)을 서로 바꿔요 · 강화석끼리 교환 ✕ · 아이템 등급 차이 ±2까지'],
+ ['🚪','거래방','방 제목(15자) · 📌 선제시(방장이 먼저 내놓기, 방 목록에 표시) 또는 🪙 동전 던지기로 먼저 제시할 사람 결정 · ⚡ 빠른 매칭'],
+ ['💬','반응','👍 따봉 · 👎 역따봉 · 🙏 더 줘 · 🎯 원해요(부위·등급) 말풍선으로 의사 표현 (채팅과 따로)'],
+ ['✅','서로 동의','두 사람이 모두 동의해야 교환돼요 · 제시를 바꾸면 동의가 다시 초기화'],
+ ['🔐','안전 정산','교환 중 연결이 끊겨도 다시 접속하면 마저 처리 · 모든 거래는 기록이 남아요']]},
+ {h:'🛠 편의 · 안정성',items:[
+ ['🎁','결과 스포 방지','뽑기·강화를 할 때 연출이 끝나기 전에 알림이나 기록으로 결과가 먼저 보이던 문제 수정 · 연출이 끝난 뒤 결과 알림이 떠요'],
+ ['📵','중복 접속 차단','같은 계정으로 다른 기기에서 접속하면 먼저 접속한 쪽이 종료돼요 · 종료된 화면에서 다시 접속을 누르면 반대로 이어서 할 수 있어요'],
+ ['⚙️','설정창 수정','설정창을 내릴 때 화면이 옆으로 밀리던 문제 수정'],
+ ['📝','시작 화면 안내','시작 화면 아래에 매크로·부정행위 금지 안내 추가']]},
  {h:'🛠 수정 · 밸런스 · 맵',items:[
  ['⚡','화면 멈춤 수정','직업 스킬을 쓴 뒤 연쇄 낙뢰 같은 번개 스킬을 쓰면 화면이 멈추던 문제 수정 · 그림 오류가 생겨도 게임이 멈추지 않아요'],
  ['⚔️','무기 밸런스','검: 공격 간격 0.3초 · 한 방 ×0.85 (빠르고 가볍게) · 도끼: 0.6초 · ×1.7 · 사거리 80 · 망치: 0.95초 · ×2.55 · 사거리 95 · 주변 전체 공격 (느리고 묵직하게) · 초당 피해는 비슷하게 맞춤'],
@@ -2629,47 +2641,73 @@ setInterval(function(){try{
 })();
 </script>
 <script>
-/* v116: 거래소 — 150레벨 이상 · 레벨 ±10 · 물물교환(아이템 1개 / 강화석 최대 500) */
+/* v119: 거래소 — 150레벨 이상 · 레벨 ±10 · 물물교환(아이템 1개 / 강화석 최대 500) · 아이템 등급 차 ±2 · 선제시/동전 모드 */
 (function(){
 var TRO={},T=null,QM=null,TLOG={},TRI={open:0,lob:0,box:null},lastBox=0;
-var RX={u:'👍 따봉!',d:'👎 역따봉',m:'🙏 더 줘',w:'🗡 무기 줘요',a:'🛡 갑옷 줘요',h:'⛑ 투구 줘요',f:'👟 신발 줘요',s:'💎 강화석 더'};
+var RX={u:'👍 따봉!',d:'👎 역따봉',m:'🙏 더 줘',w:'🗡 무기 줘요',a:'🛡 갑옷 줘요',h:'⛑ 투구 줘요',f:'👟 신발 줘요',s:'💎 강화석 줘요'};
 var css=document.createElement('style');css.textContent=
-'#trd{--g1:#e8c872;--g2:#b8902f;--g3:#7a5c1a;--b1:#7fb0e6;--bg1:#0a1121;--bg2:#05080f;--ln:#34415c;--tx:#e9eef8;--tx2:#9aa9c4;display:none;position:fixed;inset:0;z-index:12;background:radial-gradient(ellipse 90% 55% at 50% -5%,#22314d 0,#101a2e 45%,#070b14 100%);color:var(--tx);overflow:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-size:14px;line-height:1.45;scrollbar-width:thin;scrollbar-color:#3b4a66 transparent}'+
-'#trd:before{content:"";position:fixed;inset:5px;border:1px solid rgba(201,162,74,.42);border-radius:12px;box-shadow:inset 0 0 0 1px rgba(10,14,24,.9),inset 0 0 28px rgba(95,140,210,.10),0 0 14px rgba(201,162,74,.10);pointer-events:none;z-index:6}'+
-'#trd *{touch-action:manipulation;box-sizing:border-box}'+
-'#trd .trh{display:flex;align-items:center;gap:8px;padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:linear-gradient(#1b2740,#0e1628);border-bottom:1px solid #8a6f2e;box-shadow:0 1px 0 #000,0 6px 16px #0009;position:sticky;top:0;z-index:5}'+
-'#trd .trh b{flex:1;font-size:18px;letter-spacing:.5px;background:linear-gradient(#fff3c4,#d9b24f 60%,#a9822a);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}'+
-'#trd button{font-family:inherit;background:linear-gradient(#3c4d6c,#27344c);border:1px solid #5a6c8f;border-bottom-color:#1a2336;color:var(--tx);border-radius:8px;padding:8px 12px;font-size:14px;font-weight:600;box-shadow:0 3px 0 #131b2b,inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s,filter .12s,box-shadow .12s;cursor:pointer}'+
-'#trd button:active{transform:translateY(2px);box-shadow:0 1px 0 #131b2b,inset 0 1px 0 rgba(255,255,255,.1)}'+
-'#trd button.pri{background:linear-gradient(#e2bf62,#a47c25);border:1px solid #f0d588;border-bottom-color:#6b4f12;color:#2a1c04;box-shadow:0 3px 0 #5b430f,inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 0 rgba(255,255,255,.25)}'+
-'#trd button.dg{background:linear-gradient(#8a3a3a,#5a2020);border-color:#b66a6a;border-bottom-color:#2e0f0f;box-shadow:0 3px 0 #2a0d0d,inset 0 1px 0 rgba(255,255,255,.12)}'+
-'#trd button:disabled{opacity:.42;transform:none;filter:grayscale(.4);cursor:default}'+
-'@media (hover:hover){#trd button:not(:disabled):hover{filter:brightness(1.1);transform:translateY(-1px)}#trd .trpick .tri:hover{transform:translateY(-1px);filter:brightness(1.12)}}'+
-'#trd .trb{padding:14px 12px 96px;max-width:560px;margin:0 auto}'+
-'#trd .trp{background:linear-gradient(#17223a,#0e1626);border:1px solid var(--ln);border-top-color:#4a5d82;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 4px 14px #0008,inset 0 1px 0 rgba(255,255,255,.05)}'+
-'#trd .trp h4{margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #2b3956;color:var(--g1);font-size:13px;font-weight:700;letter-spacing:.4px}'+
-'#trd .tri{border:2px solid #888;border-radius:10px;padding:7px 10px;background:linear-gradient(#141d30,#0a101c);display:flex;flex-direction:column;gap:2px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 6px #0007;transition:transform .12s,filter .12s}'+
-'#trd .tri b{font-size:14px}#trd .tri small{color:var(--tx2);font-size:11px}'+
-'#trd .trs{margin-top:6px;padding:7px 10px;border:1px solid #4a6a96;border-radius:10px;background:linear-gradient(#142640,#0b1626);color:var(--b1);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}#trd .trs b{color:var(--g1)}'+
-'#trd .trpick{max-height:200px;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;padding:6px;background:#080d18;border:1px solid #232f48;border-radius:10px;box-shadow:inset 0 2px 8px #000a;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3b4a66 transparent}'+
-'#trd .trpick .tri{padding:5px 8px;font-size:12px;cursor:pointer}'+
-'#trd .trpick .tri.on{background:linear-gradient(#22344f,#16233a);box-shadow:0 0 0 1px var(--g1),0 0 10px rgba(127,176,230,.28)}'+
-'#trd .trrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}#trd .trrow button{flex:1;min-width:76px}'+
-'#trd .trpl{display:flex;align-items:center;gap:10px;padding:9px 12px;border:1px solid var(--ln);border-radius:12px;background:linear-gradient(#162038,#0d1424);position:relative;margin-bottom:8px;box-shadow:0 3px 10px #0008,inset 0 1px 0 rgba(255,255,255,.05)}'+
-'#trd .trpl .av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#2d3e5e,#121a2b);border:2px solid var(--g2);box-shadow:0 0 0 1px #000,inset 0 0 8px #0009}'+
-'#trd .trpl .n{flex:1;min-width:0}#trd .trpl small{color:var(--tx2)}#trd .trpl .of{margin-top:3px;font-size:12px;color:var(--b1)}'+
-'#trd .trbub{position:absolute;right:10px;top:-13px;background:linear-gradient(#fffdf5,#e9e2cf);color:#222;border:1px solid #b9a56a;border-radius:12px;padding:4px 11px;font-weight:700;font-size:13px;box-shadow:0 3px 10px #000a;animation:trpop .22s;z-index:2}'+
-'#trd .trbub:after{content:"";position:absolute;bottom:-6px;right:18px;border:6px solid transparent;border-top-color:#e9e2cf;border-bottom:0}'+
-'@keyframes trpop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}'+
-'#trd .trcf{position:fixed;inset:0;background:rgba(3,6,12,.78);z-index:7;display:flex;align-items:center;justify-content:center;padding:20px}'+
-'#trd .trcf>div{max-width:340px;width:100%;background:linear-gradient(#1b2840,#0f1728);border:1px solid #b8902f;border-radius:14px;padding:18px;text-align:center;box-shadow:0 10px 30px #000c,inset 0 1px 0 rgba(255,255,255,.08)}'+
-'#trd input[type=number],#trd select{font-family:inherit;padding:8px 10px;font-size:14px;border-radius:8px;border:1px solid #3d4d6e;background:linear-gradient(#0a1018,#101826);color:var(--tx);box-shadow:inset 0 2px 5px #000a}'+
-'#trd input[type=number]{width:104px}#trd select{max-width:100%}'+
-'#trd input:focus,#trd select:focus{outline:none;border-color:var(--g2);box-shadow:inset 0 2px 5px #000a,0 0 0 2px rgba(201,162,74,.25)}'+
-'#trd .trm{color:var(--tx2);font-size:12px;line-height:1.65}'+
-'#trd .trdiv{height:1px;margin:10px 0;background:linear-gradient(90deg,transparent,#4a5d82,transparent)}'+
-'#trd .trag{padding:8px 10px;border-radius:10px;background:#0b1220;border:1px solid #26344f;font-size:12px;color:var(--tx2);margin-bottom:8px}#trd .trag b{color:var(--g1)}'+
-'@media (max-width:420px){#trd .trb{padding:10px 8px 90px}#trd .trp{padding:10px}#trd .trpick{grid-template-columns:1fr}}';
+'#trd{--g1:#e8c872;--g2:#b8902f;--b1:#8cbcf0;--ln:#2e3a54;--tx:#e9eef8;--tx2:#97a6c2;display:none;position:fixed;inset:0;z-index:12;flex-direction:column;background:radial-gradient(ellipse 100% 60% at 50% -10%,#1f2d48 0,#0f1829 50%,#080c15 100%);color:var(--tx);font-size:14px;line-height:1.4}'+
+'#trd:before{content:"";position:absolute;inset:4px;border:1px solid rgba(200,160,72,.35);border-radius:12px;box-shadow:inset 0 0 24px rgba(90,135,210,.08);pointer-events:none;z-index:8}'+
+'#trd *{box-sizing:border-box;touch-action:manipulation}'+
+'#trd .trh{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px));background:linear-gradient(#1a263e,#0e1628);border-bottom:1px solid #7d6529;box-shadow:0 4px 12px #0008}'+
+'#trd .trh .tt{flex:1;min-width:0}#trd .trh b{display:block;font-size:17px;color:var(--g1);letter-spacing:.4px}#trd .trh small{display:block;color:var(--tx2);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'+
+'#trd .trb{flex:1;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 16px}'+
+'#trd .trb>*{max-width:560px;margin-left:auto;margin-right:auto}'+
+'#trd .trf{flex:none;padding:8px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(#111a2c,#0a101c);border-top:1px solid #3a4866;box-shadow:0 -4px 12px #0008}'+
+'#trd .trf>div{max-width:560px;margin:0 auto}'+
+'#trd button{font-family:inherit;background:linear-gradient(#384a69,#243148);border:1px solid #56688c;border-bottom-color:#18202f;color:var(--tx);border-radius:9px;padding:9px 12px;font-size:14px;font-weight:600;box-shadow:0 2px 0 #111827,inset 0 1px 0 rgba(255,255,255,.12);transition:transform .1s,filter .1s;cursor:pointer;white-space:nowrap}'+
+'#trd button:active{transform:translateY(2px);box-shadow:none}'+
+'#trd button.pri{background:linear-gradient(#e0bd60,#a27a24);border-color:#efd385;border-bottom-color:#664b10;color:#2a1c04;box-shadow:0 2px 0 #574010,inset 0 1px 0 rgba(255,255,255,.4)}'+
+'#trd button.dg{background:linear-gradient(#7c3434,#521d1d);border-color:#a96060}'+
+'#trd button.gh{background:transparent;border-color:#3a4866;box-shadow:none;color:var(--tx2)}'+
+'#trd button:disabled{opacity:.4;transform:none;cursor:default}'+
+'@media (hover:hover){#trd button:not(:disabled):hover{filter:brightness(1.12)}#trd .pk:not(.no):hover,#trd .room:hover{border-color:#5d7299}}'+
+'#trd .row{display:flex;gap:8px}#trd .row>*{flex:1;min-width:0}'+
+'#trd .card{background:linear-gradient(#162038,#0d1424);border:1px solid var(--ln);border-top-color:#41557a;border-radius:12px;padding:12px;margin-bottom:10px;box-shadow:0 3px 10px #0007}'+
+'#trd .card h4{margin:0 0 8px;color:var(--g1);font-size:13px;letter-spacing:.3px}'+
+'#trd .mt{color:var(--tx2);font-size:12px;line-height:1.6}'+
+'#trd .room{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--ln);border-radius:12px;background:#0d1424;margin-bottom:8px;transition:border-color .15s}'+
+'#trd .room .n{flex:1;min-width:0}#trd .room .ti{font-weight:700;color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#trd .room .sb{font-size:12px;color:var(--tx2);margin-top:2px}#trd .room .of{font-size:12px;margin-top:3px;color:var(--b1)}'+
+'#trd .bdg{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:6px;border:1px solid #5d7299;color:var(--b1);margin-right:4px;vertical-align:1px}#trd .bdg.c{border-color:#b8902f;color:var(--g1)}'+
+'#trd .brd{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:relative}'+
+'#trd .brd:after{content:"⇄";position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;background:#0b111d;border:1px solid #7d6529;color:var(--g1);font-size:14px;display:flex;align-items:center;justify-content:center}'+
+'#trd .tc{position:relative;border:1px solid var(--ln);border-radius:12px;background:linear-gradient(#162038,#0c1322);padding:10px 8px 8px;min-width:0}'+
+'#trd .tc.me{border-color:#5a4a20}'+
+'#trd .tch{display:flex;align-items:center;gap:7px;margin-bottom:8px;min-width:0}#trd .tch b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#trd .tch small{color:var(--tx2);font-size:11px}#trd .tch>div:last-child{min-width:0}'+
+'#trd .av{flex:none;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:radial-gradient(circle at 35% 30%,#2b3b5a,#111827);border:1.5px solid var(--g2)}'+
+'#trd .slot{min-height:84px;border-radius:10px;background:#080d17;border:1px dashed #33415e;padding:6px;display:flex;flex-direction:column;gap:5px;justify-content:center}'+
+'#trd .slot.f{border-style:solid;border-color:#26324a}'+
+'#trd .sle{text-align:center;color:#66748f;font-size:12px}'+
+'#trd .it{border:1.5px solid #888;border-radius:8px;padding:5px 7px;background:linear-gradient(#141d30,#0b111d);min-width:0}#trd .it b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#trd .it small{color:var(--tx2);font-size:11px}'+
+'#trd .stn{border:1px solid #3e5d88;border-radius:8px;padding:5px 7px;background:#0b1626;color:var(--b1);font-size:12px;font-weight:700}#trd .stn b{color:var(--g1)}'+
+'#trd .tst{margin-top:6px;text-align:center;font-size:11px;color:#66748f;padding:3px;border-radius:6px;background:#0a0f1a}#trd .tst.ok{color:#8fe3a0;background:#10261a}'+
+'#trd .tbg{position:absolute;top:-8px;left:8px;font-size:10px;font-weight:700;padding:1px 7px;border-radius:6px;background:#2a2108;border:1px solid var(--g2);color:var(--g1)}'+
+'#trd .trbub{position:absolute;left:50%;top:-14px;transform:translateX(-50%);background:#fbf7ea;color:#1d1d1d;border:1px solid #b9a56a;border-radius:12px;padding:3px 10px;font-weight:700;font-size:12px;line-height:1.3;text-align:center;width:max-content;max-width:115%;box-shadow:0 3px 10px #000a;animation:trpop .2s;z-index:3}'+
+'@keyframes trpop{from{opacity:0;transform:translateX(-50%) scale(.7)}to{opacity:1;transform:translateX(-50%) scale(1)}}'+
+'#trd .note{margin:10px 0;padding:8px 10px;border-radius:9px;font-size:12px;text-align:center;background:#0b1220;border:1px solid #26344f;color:var(--tx2)}#trd .note.w{background:#2a1a0c;border-color:#7a5320;color:#ffcf8a}'+
+'#trd .rx{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}#trd .rx button{padding:8px 4px;font-size:13px}'+
+'#trd .seg{display:flex;gap:6px}#trd .seg button{flex:1;padding:10px 6px}#trd .seg button.on{background:linear-gradient(#2a3d5e,#1b2a44);border-color:var(--g1);color:var(--g1);box-shadow:0 0 0 1px rgba(232,200,114,.35)}'+
+'#trd input[type=text],#trd input[type=number],#trd select{font-family:inherit;width:100%;padding:9px 10px;font-size:14px;border-radius:9px;border:1px solid #3a4a6b;background:#0a1019;color:var(--tx);box-shadow:inset 0 2px 5px #0009;max-width:100%}'+
+'#trd input:focus,#trd select:focus{outline:none;border-color:var(--g2)}'+
+'#trd label.lb{display:block;font-size:12px;color:var(--tx2);margin:10px 0 5px}'+
+'#trd .shw{position:absolute;inset:0;z-index:7;background:rgba(3,6,12,.72);display:flex;align-items:flex-end;justify-content:center}'+
+'#trd .sh{width:100%;max-width:560px;max-height:82%;display:flex;flex-direction:column;background:linear-gradient(#1a263e,#0e1628);border:1px solid #7d6529;border-bottom:0;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px #000a;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));animation:trup .18s}'+
+'@keyframes trup{from{transform:translateY(30px);opacity:.4}to{transform:none;opacity:1}}'+
+'#trd .sh h4{margin:0 0 8px;color:var(--g1);font-size:15px;display:flex;align-items:center}#trd .sh h4 span{flex:1}'+
+'#trd .shb{overflow-y:auto;touch-action:pan-y;overscroll-behavior:contain;min-height:0}'+
+'#trd .pkg{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}'+
+'#trd .pk{border:1.5px solid #888;border-radius:9px;padding:6px 8px;background:#0b111d;cursor:pointer;min-width:0;transition:border-color .12s}#trd .pk b{display:block;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#trd .pk small{color:var(--tx2);font-size:11px}'+
+'#trd .pk.on{background:#1d2c46;box-shadow:0 0 0 2px var(--g1)}#trd .pk.no{opacity:.32;cursor:default}'+
+'#trd .chips{display:flex;gap:6px;margin-top:6px}#trd .chips button{flex:1;padding:6px 4px;font-size:12px}'+
+'#trd .cfw{position:absolute;inset:0;z-index:9;background:rgba(3,6,12,.78);display:flex;align-items:center;justify-content:center;padding:20px}'+
+'#trd .cfw>div{width:100%;max-width:340px;background:linear-gradient(#1b2840,#0f1728);border:1px solid var(--g2);border-radius:14px;padding:18px;text-align:center;box-shadow:0 10px 30px #000c}'+
+'#trd .coinw{perspective:600px;width:104px;height:104px;margin:40px auto 18px;animation:trhop 2.4s ease-out}'+
+'@keyframes trhop{0%,100%{transform:translateY(0)}40%{transform:translateY(-46px)}}'+
+'#trd .coin{width:104px;height:104px;position:relative;transform-style:preserve-3d}'+
+'#trd .cfc{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-weight:800;font-size:14px;color:#3a2606;border:4px solid #e6c875;background:radial-gradient(circle at 35% 30%,#fff3b8,#c9a24a 60%,#7a5a14);padding:8px;word-break:keep-all;text-align:center}'+
+'#trd .cfc.b{transform:rotateY(180deg)}#trd .coin.r1{animation:trcf1 2.4s cubic-bezier(.2,.7,.3,1) forwards}#trd .coin.r2{animation:trcf2 2.4s cubic-bezier(.2,.7,.3,1) forwards}'+
+'@keyframes trcf1{to{transform:rotateY(1800deg)}}@keyframes trcf2{to{transform:rotateY(1980deg)}}'+
+'@media (max-width:360px){#trd .trb{padding:10px 8px}#trd .tc{padding:9px 6px 7px}#trd .rx button{font-size:12px}}';
 document.head.appendChild(css);
 Object.defineProperty(window,'_T',{get:function(){return T}});
 function pub(s,o,r){try{return !!(RM&&RM.trdPub&&RM.trdPub(s,o,r))}catch(e){return false}}
@@ -2682,114 +2720,144 @@ function same(a,b){if(!a||!b)return !a&&!b;return a.t===b.t&&a.g===b.g&&a.l===b.
 function cl(it){return it?{t:it.t,g:it.g,b:it.b,l:it.l,e:it.e||0}:null}
 function nm2(o){if(!o)return '-';return (o.it?nm(o.it):'')+(o.it&&o.st?' + ':'')+(o.st?'강화석 '+o.st+'개':'')}
 function sOnly(o){return !!(o&&!o.it&&o.st>0)}
-function itH(it){return '<div class=tri style="border-color:'+GC[it.g]+'"><b style="color:'+GC[it.g]+'">'+esc(nm(it))+'</b><small>Lv.'+it.l+' · 능력 '+iv(it).toLocaleString()+'</small></div>'}
-function offH(o){if(!o)return '<i style="color:#8a98b0">아직 제시가 없어요</i>';return (o.it?itH(o.it):'')+(o.st?'<div class=trs>💎 강화석 <b>'+o.st.toLocaleString()+'</b>개</div>':'')}
-function adTx(a){var o=a.o;if(!o)return '';var h=[];if(o.i)h.push('<b style="color:'+GC[o.i[1]]+'">'+esc(G[o.i[1]]+' '+o.i[0]+(o.i[2]?' +'+o.i[2]:''))+'</b>');if(o.s)h.push('💎 강화석 '+o.s+'개');return h.join(' + ')}
+function gok(a,b){return !(a&&b&&a.it&&b.it&&Math.abs(a.it.g-b.it.g)>2)}
+function pairOk(a,b){return gok(a,b)&&!(sOnly(a)&&sOnly(b))}
+function tiSan(t){t=String(t||'').replace(/[\u0000-\u001f<>]/g,'').slice(0,15).trim();try{if(t&&typeof NF!=='undefined'&&NF.check&&!NF.check(t).ok)t='(검열된 제목)'}catch(e){}return t}
 function adSan(o){if(!o||typeof o!=='object')return null;var r={i:0,s:0};if(o.i&&Array.isArray(o.i)){var t=String(o.i[0]),g=Math.trunc(+o.i[1]),e=Math.trunc(+o.i[2]||0);if(PT.indexOf(t)>=0&&g>=0&&g<=9&&e>=0&&e<=EMAX)r.i=[t,g,e,Math.trunc(+o.i[3])||1]}var s=Math.trunc(+o.s||0);if(s>0&&s<=500)r.s=s;return(r.i||r.s)?r:null}
 function ms(){return T.me==='h'?1:2}
+function fs(){return !T.first?0:(T.first===P.uid?ms():3-ms())}
+function locked(){var f=fs();return T.stage==='neg'&&f&&f!==ms()&&!T.off[f]}
 function telog(s){var d=P.trdp;if(!d)return;pub('log/'+d.tid+'/'+P.uid,{tid:d.tid,u:P.uid,n:String(P.nick||'').slice(0,12),pu:d.peer,pn:d.pn,g:[d.give.it?[d.give.it.t,d.give.it.g,d.give.it.e,d.give.it.l]:0,d.give.st],r:[d.expect.it?[d.expect.it.t,d.expect.it.g,d.expect.it.e,d.expect.it.l]:0,d.expect.st],s:s,ts:Date.now()},1)}
 /* ===== 열기/닫기 ===== */
-window.trOpen=function(){if(!started||!P||!ADM)return;if(ui==10){ui=0;ren();return}if(ui)return;
+window.trOpen=function(){if(!started||!P)return;if(ui==10){ui=0;ren();return}if(ui)return;
  if(P.lv<150){toast('🤝 거래소는 150레벨 이상부터 이용할 수 있어요','#ffb3b3');return}
  if(DG){toast('던전 안에서는 거래소를 이용할 수 없어요','#ffb3b3');return}
  if(P.dead){toast('쓰러진 상태에서는 거래할 수 없어요','#ffb3b3');return}
  if(window._noSave){toast('지금은 거래할 수 없어요','#ffb3b3');return}
  if(!RM||!RM.trdPub){toast('서버에 연결 중이에요. 잠시 후 다시 눌러 주세요','#ffb3b3');return}
  ui=10;ren()};
-window.trShow=function(){var e=$('trd');if(!e){e=document.createElement('div');e.id='trd';document.body.appendChild(e)}e.style.display='block';TRI.open=1;if(!TRI.lob){TRI.lob=1;sub('open/+')}trRender()};
+window.trShow=function(){var e=$('trd');if(!e){e=document.createElement('div');e.id='trd';document.body.appendChild(e)}e.style.display='flex';TRI.open=1;if(!TRI.lob){TRI.lob=1;sub('open/+')}trRender()};
 window.trHide=function(){var e=$('trd');if(e)e.style.display='none';TRI.open=0;if(T)trLeave(1);if(TRI.lob){TRI.lob=0;unsub('open/+')}QM=null};
 window.trClose=function(){if(T&&(T.stage==='ready'||T.stage==='pay')){toast('거래 처리 중에는 닫을 수 없어요','#ffb3b3');return}ui=0;ren()};
-/* ===== 렌더 ===== */
-function lobH(){var h='<div class=trp><h4>🤝 거래 안내</h4><div class=trm>내 레벨 <b style="color:#e8c872">Lv.'+P.lv+'</b> · 거래 가능 상대: <b>Lv.'+Math.max(150,P.lv-10)+' ~ Lv.'+(P.lv+10)+'</b><br>물물교환만 가능해요 (코인 거래 ✕) · 아이템 1개 / 강화석 최대 500개 · 강화석끼리 교환 ✕<br>방장이 먼저 내놓을 것을 정해 방을 열어요.</div>';
- if(P.trdp)h+='<div class=trm style="color:#ffcf6a;margin-top:6px">⏳ 이전 거래 정산 중이에요. 끝나면 새 거래를 할 수 있어요.</div>';
- h+='<div class=trrow><button class=pri onclick="trQuick()"'+(P.trdp?' disabled':'')+'>⚡ 빠른 매칭</button><button onclick="trMake()"'+(P.trdp?' disabled':'')+'>➕ 방 만들기</button></div></div>';
- var now=Date.now(),L=Object.values(TRO).filter(function(a){return a.u!==P.uid&&now-a.ts<360000&&inR(a.lv)}).sort(function(x,y){return Math.abs(x.lv-P.lv)-Math.abs(y.lv-P.lv)});
- h+='<div class=trp><h4>🚪 열린 거래방 ('+L.length+')</h4>';
- if(!L.length)h+='<div class=trm>지금 들어갈 수 있는 방이 없어요. 방을 만들어 보세요.</div>';
- L.forEach(function(a){h+='<div class=trpl><div class=av>🧔</div><div class=n><b>'+esc(a.n)+'</b> <small>Lv.'+a.lv+'</small><div class=of>내놓는 것: '+(adTx(a)||'-')+'</div></div><button class=pri onclick="trJoinU(\''+a.u+'\')"'+(P.trdp?' disabled':'')+'>입장</button></div>'});
- h+='</div>';
- var H=P.trdh||[];if(H.length){h+='<div class=trp><h4>📜 내 거래 기록</h4>';H.slice(-8).reverse().forEach(function(x){h+='<div class=trm>'+esc(new Date(x.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))+' · <b>'+esc(x.pn)+'</b> · 준 것: '+esc(x.give)+' / 받은 것: '+esc(x.get)+'</div>'});h+='</div>'}
- return h}
+/* ===== 렌더 조각 ===== */
+function itH(it,c){return '<div class='+(c||'it')+' style="border-color:'+GC[it.g]+'"><b style="color:'+GC[it.g]+'">'+esc(nm(it))+'</b><small>Lv.'+it.l+' · 능력 '+iv(it).toLocaleString()+'</small></div>'}
+function slotH(o){if(!o)return '<div class=slot><div class=sle>아직 비어 있어요</div></div>';return '<div class="slot f">'+(o.it?itH(o.it):'')+(o.st?'<div class=stn>💎 강화석 <b>'+o.st.toLocaleString()+'</b>개</div>':'')+'</div>'}
+function adTx(a){var o=a.o;if(!o)return '';var h=[];if(o.i)h.push('<b style="color:'+GC[o.i[1]]+'">'+esc(G[o.i[1]]+' '+o.i[0]+(o.i[2]?' +'+o.i[2]:''))+'</b>');if(o.s)h.push('💎 '+o.s+'개');return h.join(' + ')}
 function bubTx(b){if(!b)return '';var t=RX[b.r]||'';if(b.g>=0&&'wahf'.indexOf(b.r)>=0)t+=' · '+G[b.g]+' 이상';return t}
-function plH(n,lv,mine,of){var b=T.bub&&T.bub[mine?'me':'peer'];return '<div class=trpl>'+(b?'<div class=trbub>'+esc(bubTx(b))+'</div>':'')+'<div class=av>'+(mine?'🧑':'🧔')+'</div><div class=n><b>'+esc(n)+'</b>'+(mine?' <small>(나)</small>':'')+'<br><small>Lv.'+lv+'</small></div></div>'}
-function editH(label){var h='<div class=trm style="margin:8px 0 2px">내놓을 아이템 (가방, 잠금·장착 제외) / 강화석:</div><div class=trpick id=trpk>';
- var inv=P.inv.map(function(it,i){return{it:it,i:i}}).filter(function(x){return !x.it.lk}).sort(function(a,b){return b.it.g-a.it.g||(b.it.e||0)-(a.it.e||0)}).slice(0,150);
- if(!inv.length)h+='<div class=trm>내놓을 수 있는 아이템이 없어요</div>';
- inv.forEach(function(x){h+='<div class="tri'+(T.ref===x.it?' on':'')+'" style="border-color:'+GC[x.it.g]+'" onclick="trPick('+x.i+')"><b style="color:'+GC[x.it.g]+'">'+esc(nm(x.it))+'</b><small>Lv.'+x.it.l+'</small></div>'});
- h+='</div><div class=trrow style="align-items:center">💎 강화석 <input type=number id=trst min=0 max=500 value="'+(T.stv||0)+'" oninput="trStv(this)"> <small style="color:#9aa9c4">보유 '+P.st.toLocaleString()+' · 최대 500</small></div>';
- var po=T.stage==='neg'?T.off[3-ms()]:null;if(sOnly(po))h+='<div class=trm style="color:#ffcf6a">상대가 강화석만 내놓았어요. 이번엔 아이템을 꼭 포함해야 해요 (강화석↔강화석 ✕)</div>';
- return h+'<div class=trrow><button class=pri onclick="trOffer()">'+label+'</button></div>'}
-function roomH(){var m=ms(),p=3-m,h='';
- if(T.stage==='make')return '<div class=trp><h4>➕ 방 만들기</h4><div class=trm>방장이 먼저 내놓을 것을 정해요. 이 제시는 방 목록에 표시돼요.</div>'+offH(T.off[1])+editH('방 열기')+'<div class=trrow><button onclick="trLeave()">취소</button></div></div>';
- h=plH(T.peer?T.peer.n:'상대 대기 중',T.peer?T.peer.lv:'-',0)+plH(P.nick||'모험가',P.lv,1);
- if(T.stage==='wait'||T.stage==='join')return h+'<div class=trp style="text-align:center"><div style="font-size:30px">⏳</div><b>'+(T.stage==='wait'?'상대가 들어오길 기다리는 중…':'입장하는 중…')+'</b><div class=trm>Lv.'+Math.max(150,P.lv-10)+' ~ Lv.'+(P.lv+10)+' 사이만 들어올 수 있어요</div></div>'+(T.stage==='wait'?'<div class=trp><h4>내 제시 (방 목록에 표시 중)</h4>'+offH(T.off[1])+editH('제시 바꾸기')+'</div>':'')+'<div class=trrow><button class=dg onclick="trLeave()">방 나가기</button></div>';
- if(T.stage==='ready'||T.stage==='pay')return h+'<div class=trp style="text-align:center"><div style="font-size:30px">🔐</div><b>교환을 처리하는 중…</b><div class=trm>창을 닫지 말고 잠시만 기다려 주세요</div></div>';
- if(T.stage==='done'){var d=T.res||{};return h+'<div class=trp style="text-align:center"><div style="font-size:34px">✅</div><b>거래 완료!</b><div class=trm style="margin:6px 0">준 것: '+esc(d.give||'-')+'<br>받은 것: '+esc(d.get||'-')+'</div><button class=pri onclick="trLeave()">확인</button></div>'}
- var po=T.off[p],mo=T.off[m],ag=T.ag||{};
- h+='<div class=trp><h4>🧔 '+esc(T.peer.n)+'님이 내놓는 것</h4>'+offH(po)+'</div>';
- h+='<div class=trp><h4>🧑 내가 내놓는 것</h4>'+offH(mo)+editH(mo?'다시 제시하기':'제시하기')+'</div>';
- h+='<div class=trp><h4>💬 반응 보내기</h4><div class=trrow><button onclick="trRx(\'u\')">👍 따봉</button><button onclick="trRx(\'d\')">👎 역따봉</button><button onclick="trRx(\'m\')">🙏 더 줘</button><button onclick="T_wt()">🎯 원해요</button></div>';
- if(T.wt){h+='<div class=trm style="margin-top:2px">원하는 등급 (이상)</div><div class=trrow style="align-items:center"><select id=trgr onchange="T.wg=+this.value"><option value="-1"'+(T.wg<0?' selected':'')+'>등급 상관없음</option>';for(var i=0;i<G.length;i++)h+='<option value="'+i+'"'+(T.wg===i?' selected':'')+'>'+esc(G[i])+' 이상</option>';
-  h+='</select></div><div class=trrow><button onclick="trRx(\'w\')">🗡 무기</button><button onclick="trRx(\'a\')">🛡 갑옷</button><button onclick="trRx(\'h\')">⛑ 투구</button><button onclick="trRx(\'f\')">👟 신발</button><button onclick="trRx(\'s\')">💎 강화석</button></div>'}
+function agOk(who){var a=T.ag&&T.ag[who];return !!(a&&a.r1===T.rv[1]&&a.r2===T.rv[2])}
+function colH(mine){var s=mine?ms():3-ms(),o=T.off[s],nmx=mine?(P.nick||'모험가'):(T.peer?T.peer.n:'상대 대기 중'),lv=mine?P.lv:(T.peer?T.peer.lv:'-'),b=T.bub&&T.bub[mine?'me':'peer'],f=fs();
+ var st=T.stage==='neg'?'<div class="tst'+(agOk(mine?'me':'peer')?' ok':'')+'">'+(agOk(mine?'me':'peer')?'✔ 동의함':'동의 전')+'</div>':'';
+ return '<div class="tc'+(mine?' me':'')+'">'+(f===s?'<div class=tbg>선제시</div>':'')+(b?'<div class=trbub>'+esc(bubTx(b))+'</div>':'')+'<div class=tch><div class=av>'+(mine?'🧑':(T.peer?'🧔':'⏳'))+'</div><div><b>'+esc(nmx)+(mine?' (나)':'')+'</b><small>Lv.'+lv+'</small></div></div>'+slotH(o)+st+'</div>'}
+function boardH(){return '<div class=brd>'+colH(0)+colH(1)+'</div>'}
+function head(sub){return '<div class=trh><div class=tt><b>🤝 거래소</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><button class=gh onclick="trClose()">닫기 ✕</button></div>'}
+function lobH(){var h='<div class=card><div class=mt>내 레벨 <b style="color:#e8c872">Lv.'+P.lv+'</b> · 상대 <b>Lv.'+Math.max(150,P.lv-10)+'~'+(P.lv+10)+'</b><br>물물교환 전용 · 아이템 1개 / 강화석 최대 500개<br>아이템 등급 차이 ±2까지 · 강화석끼리 교환 ✕</div>';
+ if(P.trdp)h+='<div class="note w">⏳ 이전 거래 정산 중이에요. 끝나면 새 거래를 할 수 있어요.</div>';
+ h+='<div class=row style="margin-top:10px"><button class=pri onclick="trQuick()"'+(P.trdp?' disabled':'')+'>⚡ 빠른 매칭</button><button onclick="trMake()"'+(P.trdp?' disabled':'')+'>➕ 방 만들기</button></div></div>';
+ var now=Date.now(),L=Object.values(TRO).filter(function(a){return a.u!==P.uid&&now-a.ts<360000&&inR(a.lv)}).sort(function(x,y){return Math.abs(x.lv-P.lv)-Math.abs(y.lv-P.lv)});
+ h+='<div class=card><h4>🚪 열린 거래방 '+L.length+'</h4>';
+ if(!L.length)h+='<div class=mt>지금 들어갈 수 있는 방이 없어요.</div>';
+ L.forEach(function(a){h+='<div class=room><div class=n><div class=ti><span class="bdg'+(a.m==='c'?' c':'')+'">'+(a.m==='c'?'🪙 동전':'선제시')+'</span>'+esc(a.ti||a.n+'님의 거래방')+'</div><div class=sb>'+esc(a.n)+' · Lv.'+a.lv+'</div>'+(a.m==='c'?'<div class=of>동전으로 먼저 제시할 사람을 정해요</div>':'<div class=of>내놓는 것: '+(adTx(a)||'-')+'</div>')+'</div><button class=pri onclick="trJoinU(\''+a.u+'\')"'+(P.trdp?' disabled':'')+'>입장</button></div>'});
  h+='</div>';
- var both=!!(po&&mo),mine=ag.me&&ag.me.r1===T.rv[1]&&ag.me.r2===T.rv[2],theirs=ag.peer&&ag.peer.r1===T.rv[1]&&ag.peer.r2===T.rv[2];
- h+='<div class=trp><h4>🤝 서로 동의</h4><div class=trag>'+(!both?'두 사람의 제시가 모두 올라오면 동의할 수 있어요.':'내 동의: <b>'+(mine?'완료':'아직')+'</b> · 상대 동의: <b>'+(theirs?'완료':'아직')+'</b><br>제시를 바꾸면 동의가 다시 초기화돼요.')+'</div><div class=trrow><button class=pri onclick="trAgree()"'+(!both||mine?' disabled':'')+'>'+(mine?'동의함 · 상대 대기 중':'🤝 동의')+'</button><button class=dg onclick="trRej()">🚪 거절·나가기</button></div></div>';
- h+='<div class=trrow><button class=dg onclick="trLeave()">방 나가기</button></div>';
- if(T.cf)h+='<div class=trcf><div><div style="font-size:30px">🤝</div><b style="font-size:17px">거래에 동의하시겠습니까?</b><div style="margin:10px 0;line-height:1.7"><span class=trm>내가 주는 것</span><br><b style="color:#e8c872">'+esc(nm2(mo))+'</b><br><span class=trm>내가 받는 것</span><br><b style="color:#e8c872">'+esc(nm2(po))+'</b></div><div class=trrow><button class=pri onclick="trAgreeYes()">동의</button><button onclick="T.cf=0;trRender()">취소</button></div></div></div>';
- return h}
-window.T_wt=function(){if(T){T.wt=!T.wt;trRender()}};
-window.trRender=function(){var el=$('trd');if(!el||!TRI.open)return;var pk=el.querySelector('.trpick'),sc=pk?pk.scrollTop:0,sy=el.scrollTop;
- el.innerHTML='<div class=trh><b>🤝 거래소</b><button onclick="trClose()">닫기 ✕</button></div><div class=trb>'+(T?roomH():lobH())+'</div>';
- var p2=el.querySelector('.trpick');if(p2)p2.scrollTop=sc;el.scrollTop=sy};
+ var H=P.trdh||[];if(H.length){h+='<div class=card><h4>📜 내 거래 기록</h4>';H.slice(-6).reverse().forEach(function(x){h+='<div class=mt>'+esc(new Date(x.t).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))+' · <b>'+esc(x.pn)+'</b> · 준 것 '+esc(x.give)+' / 받은 것 '+esc(x.get)+'</div>'});h+='</div>'}
+ return {b:h,f:''}}
+function makeH(){var h='<div class=card><h4>➕ 방 만들기</h4><label class=lb>방 제목 (15자 이내)</label><input type=text id=trti maxlength=15 placeholder="'+esc((P.nick||'모험가')+'님의 거래방')+'" value="'+esc(T.ti||'')+'" oninput="_trTi(this.value)">';
+ h+='<label class=lb>먼저 제시할 사람</label><div class=seg><button class="'+(T.mode==='p'?'on':'')+'" onclick="trMode(\'p\')">📌 선제시 (방장)</button><button class="'+(T.mode==='c'?'on':'')+'" onclick="trMode(\'c\')">🪙 동전 던지기</button></div>';
+ h+='<div class=mt style="margin-top:6px">'+(T.mode==='p'?'방장이 내놓을 것을 먼저 정해요. 방 목록에 표시돼요.':'상대가 들어오면 동전으로 먼저 제시할 사람을 정해요.')+'</div>';
+ if(T.mode==='p')h+='<label class=lb>내가 먼저 내놓을 것</label>'+slotH(T.off[1])+'<button style="width:100%;margin-top:8px" onclick="trSheet(\'pick\')">✏️ '+(T.off[1]?'바꾸기':'고르기')+'</button>';
+ h+='</div>';return {b:h,f:'<div class=row><button class=gh onclick="trLeave()">취소</button><button class=pri onclick="trOpenRoom()">방 열기</button></div>'}}
+function roomH(){var sub2='<span class="bdg'+(T.mode==='c'?' c':'')+'">'+(T.mode==='c'?'🪙 동전':'선제시')+'</span>'+esc(T.ti||'');
+ if(T.stage==='make')return makeH();
+ if(T.stage==='join')return {b:'<div class=note>입장하는 중…</div>',f:'<div class=row><button class=gh onclick="trLeave()">취소</button></div>',s:sub2};
+ if(T.stage==='wait')return {b:boardH()+'<div class=note>⏳ 상대가 들어오길 기다리는 중… (Lv.'+Math.max(150,P.lv-10)+'~'+(P.lv+10)+')</div>'+(T.mode==='p'?'<button style="width:100%" onclick="trSheet(\'pick\')">✏️ 내 제시 바꾸기</button>':''),f:'<div class=row><button class=dg onclick="trLeave()">방 닫기</button></div>',s:sub2};
+ if(T.stage==='flip')return {b:'<div class=card style="text-align:center"><h4>🪙 누가 먼저 제시할까요?</h4><div class=coinw><div class="coin '+(T.first===P.uid?'r1':'r2')+'"><div class=cfc>나</div><div class="cfc b">'+esc(T.peer.n)+'</div></div></div><div class=mt>동전을 던지는 중…</div></div>',f:'',s:sub2};
+ if(T.stage==='ready'||T.stage==='pay')return {b:boardH()+'<div class=note>🔐 교환을 처리하는 중… 창을 닫지 말고 잠시만 기다려 주세요</div>',f:'',s:sub2};
+ if(T.stage==='done'){var d=T.res||{};return {b:'<div class=card style="text-align:center"><div style="font-size:34px">✅</div><h4 style="margin-top:4px">거래 완료!</h4><div class=mt>준 것: '+esc(d.give||'-')+'<br>받은 것: '+esc(d.get||'-')+'</div></div>',f:'<div class=row><button class=pri onclick="trLeave()">확인</button></div>',s:sub2}}
+ var m=ms(),o1=T.off[1],o2=T.off[2],both=!!(o1&&o2),f=fs(),h=boardH();
+ if(locked())h+='<div class=note>🪙 '+esc(T.peer.n)+'님이 먼저 제시할 차례예요</div>';
+ else if(!gok(o1,o2))h+='<div class="note w">⚠ 아이템 등급 차이가 2를 넘어서 동의할 수 없어요</div>';
+ else if(both)h+='<div class=note>제시를 바꾸면 두 사람의 동의가 초기화돼요</div>';
+ else h+='<div class=note>두 사람이 모두 제시하면 동의할 수 있어요</div>';
+ h+='<button style="width:100%" onclick="trSheet(\'pick\')"'+(locked()?' disabled':'')+'>✏️ '+(T.off[m]?'내 제시 바꾸기':'내 제시 고르기')+'</button>';
+ var can=both&&pairOk(o1,o2)&&!agOk('me');
+ var ft='<div class=rx><button onclick="trRx(\'u\')">👍 따봉</button><button onclick="trRx(\'d\')">👎 역따봉</button><button onclick="trRx(\'m\')">🙏 더 줘</button><button onclick="trSheet(\'want\')">🎯 원해요</button></div><div class=row><button class=dg style="flex:0 0 auto" onclick="trRej()">나가기</button><button class=pri onclick="trAgree()"'+(can?'':' disabled')+'>'+(agOk('me')?'✔ 동의함 · 상대 기다리는 중':'🤝 거래 동의')+'</button></div>';
+ return {b:h,f:ft,s:sub2}}
+function sheetH(){if(!T||!T.sh)return '';
+ if(T.sh==='pick'){var m=T.stage==='make'||T.stage==='wait'?1:ms(),po=(T.stage==='neg')?T.off[3-m]:null,pg=po&&po.it?po.it.g:-1;
+  var inv=P.inv.map(function(it,i){return{it:it,i:i}}).filter(function(x){return !x.it.lk}).sort(function(a,b){return b.it.g-a.it.g||(b.it.e||0)-(a.it.e||0)}).slice(0,150);
+  var h='<div class=shw onclick="if(event.target===this)trSheet(0)"><div class=sh><h4><span>✏️ 내놓을 것 고르기</span><button class=gh onclick="trSheet(0)">✕</button></h4><div class=shb>';
+  h+='<div class=mt style="margin-bottom:6px">아이템 1개 (가방 · 잠금·장착 제외)'+(pg>=0?' · <b style="color:#ffcf8a">'+esc(G[Math.max(0,pg-2)])+' ~ '+esc(G[Math.min(9,pg+2)])+'</b>만 가능':'')+'</div><div class=pkg>';
+  h+='<div class="pk'+(!T.ref?' on':'')+'" style="border-color:#445" onclick="trPick(-1)"><b style="color:#97a6c2">아이템 없음</b><small>강화석만</small></div>';
+  inv.forEach(function(x){var no=pg>=0&&Math.abs(x.it.g-pg)>2;h+='<div class="pk'+(T.ref===x.it?' on':'')+(no?' no':'')+'" style="border-color:'+GC[x.it.g]+'"'+(no?'':' onclick="trPick('+x.i+')"')+'><b style="color:'+GC[x.it.g]+'">'+esc(nm(x.it))+'</b><small>Lv.'+x.it.l+(no?' · 등급 차 초과':'')+'</small></div>'});
+  h+='</div></div><label class=lb>💎 강화석 (보유 '+P.st.toLocaleString()+' · 최대 500)</label><input type=number id=trst min=0 max=500 value="'+(T.stv||0)+'" oninput="trStv(this)"><div class=chips><button onclick="trStA(0)">0</button><button onclick="trStA(50)">+50</button><button onclick="trStA(100)">+100</button><button onclick="trStA(500)">최대</button></div>';
+  if(po&&sOnly(po))h+='<div class="note w" style="margin:8px 0 0">상대가 강화석만 내놓았어요. 아이템을 꼭 넣어 주세요</div>';
+  return h+'<button class=pri style="width:100%;margin-top:10px" onclick="trOffer()">'+(T.stage==='make'?'이걸로 정하기':'이걸로 제시하기')+'</button></div></div>'}
+ if(T.sh==='want'){var h2='<div class=shw onclick="if(event.target===this)trSheet(0)"><div class=sh><h4><span>🎯 원하는 것 말하기</span><button class=gh onclick="trSheet(0)">✕</button></h4><label class=lb style="margin-top:0">등급 (장비에만 붙어요)</label><select id=trgr onchange="_trWg(this.value)"><option value="-1"'+(T.wg<0?' selected':'')+'>등급 상관없음</option>';for(var i=0;i<G.length;i++)h2+='<option value="'+i+'"'+(T.wg===i?' selected':'')+'>'+esc(G[i])+' 이상</option>';
+  return h2+'</select><label class=lb>무엇을 원하나요?</label><div class=pkg><button onclick="trRx(\'w\')">🗡 무기</button><button onclick="trRx(\'a\')">🛡 갑옷</button><button onclick="trRx(\'h\')">⛑ 투구</button><button onclick="trRx(\'f\')">👟 신발</button></div><button style="width:100%;margin-top:6px" onclick="trRx(\'s\')">💎 강화석</button></div></div>'}
+ return ''}
+function cfH(){if(!T||!T.cf)return '';var m=ms();return '<div class=cfw><div><div style="font-size:30px">🤝</div><b style="font-size:17px">거래에 동의하시겠습니까?</b><div style="margin:12px 0;line-height:1.8"><span class=mt>내가 주는 것</span><br><b style="color:#e8c872">'+esc(nm2(T.off[m]))+'</b><br><span class=mt>내가 받는 것</span><br><b style="color:#e8c872">'+esc(nm2(T.off[3-m]))+'</b></div><div class=row><button class=gh onclick="T_cf0()">취소</button><button class=pri onclick="trAgreeYes()">동의</button></div></div></div>'}
+window._trTi=function(v){if(T)T.ti=v};window._trWg=function(v){if(T)T.wg=+v};window.T_cf0=function(){if(T){T.cf=0;trRender()}};window.T_wt=function(){trSheet('want')};
+window.trSheet=function(k){if(!T)return;if(k==='pick'){if(locked())return;var m=T.stage==='make'||T.stage==='wait'?1:ms(),o=T.off[m];T.ref=(o&&o.it&&T.mine[m]&&P.inv.includes(T.mine[m]))?T.mine[m]:null;T.stv=o?o.st:0}T.sh=k||null;trRender()};
+window.trRender=function(){var el=$('trd');if(!el||!TRI.open)return;var ob=el.querySelector('.trb'),sy=ob?ob.scrollTop:0,sb=el.querySelector('.shb'),ss=sb?sb.scrollTop:0;
+ var r=T?roomH():lobH();el.innerHTML=head(r.s||'')+'<div class=trb>'+r.b+'</div>'+(r.f?'<div class=trf><div>'+r.f+'</div></div>':'')+sheetH()+cfH();
+ var nb=el.querySelector('.trb');if(nb)nb.scrollTop=sy;var ns=el.querySelector('.shb');if(ns)ns.scrollTop=ss};
 /* ===== 방 ===== */
-function newT(me,rid){return{me:me,rid:rid,stage:me==='h'?'make':'join',peer:null,off:{},rv:{1:0,2:0},ag:{},tid:'',bub:{},rdy:{},seen:Date.now(),jt:Date.now(),stv:0,ref:null,mine:{},wg:-1}}
+function newT(me,rid){return{me:me,rid:rid,mode:'p',ti:'',stage:me==='h'?'make':'join',peer:null,first:null,off:{},rv:{1:0,2:0},ag:{},tid:'',bub:{},rdy:{},seen:Date.now(),jt:Date.now(),stv:0,ref:null,mine:{},wg:-1,sh:null}}
 function rs(o){if(!T)return false;o.f=P.uid;return pub('room/'+T.rid,o,0)}
 window.trMake=function(){if(T||P.trdp)return;QM=null;T=newT('h',rnd());trRender()};
-function adv(){var o=T.off[1];return pub('open/'+P.uid,{u:P.uid,n:String(P.nick||'모험가').slice(0,12),lv:P.lv,rid:T.rid,o:{i:o.it?[o.it.t,o.it.g,o.it.e||0,o.it.l]:0,s:o.st||0},ts:Date.now()},1)}
+window.trMode=function(m){if(!T||T.stage!=='make')return;T.mode=m==='c'?'c':'p';trRender()};
+function adv(){var o=T.mode==='p'?T.off[1]:null;return pub('open/'+P.uid,{u:P.uid,n:String(P.nick||'모험가').slice(0,12),lv:P.lv,rid:T.rid,m:T.mode,ti:T.ti,o:o?{i:o.it?[o.it.t,o.it.g,o.it.e||0,o.it.l]:0,s:o.st||0}:null,ts:Date.now()},1)}
+window.trOpenRoom=function(){if(!T||T.stage!=='make')return;var ip=$('trti');if(ip)T.ti=ip.value;T.ti=tiSan(T.ti)||tiSan((P.nick||'모험가')+'님의 거래방');
+ if(T.mode==='p'&&!T.off[1]){toast('먼저 내놓을 것을 골라 주세요','#ffb3b3');return}
+ if(T.mode==='p'){var r=T.mine[1];if(T.off[1].it&&!(r&&P.inv.includes(r))){toast('고른 아이템이 가방에 없어요','#ffb3b3');T.off[1]=null;trRender();return}T.rv[1]=1}else T.off={};
+ if(!RM||!RM.trdPub){toast('서버에 연결되지 않았어요','#ffb3b3');return}sub('room/'+T.rid);if(!adv()){unsub('room/'+T.rid);toast('서버에 연결되지 않았어요','#ffb3b3');return}T.stage='wait';T.advAt=Date.now();trRender()};
 window.trJoinU=function(u){var a=TRO[u];if(!a)return;QM=null;trJoin(a)};
-function trJoin(a){if(T||P.trdp)return;if(!inR(a.lv)){toast('레벨 차이가 너무 커요','#ffb3b3');return}T=newT('g',a.rid);T.host=a.u;sub('room/'+a.rid);rs({k:'join',n:String(P.nick||'모험가').slice(0,12),lv:P.lv,to:a.u});trRender()}
+function trJoin(a){if(T||P.trdp)return;if(!inR(a.lv)){toast('레벨 차이가 너무 커요','#ffb3b3');return}T=newT('g',a.rid);T.host=a.u;T.mode=a.m==='c'?'c':'p';T.ti=a.ti||'';sub('room/'+a.rid);rs({k:'join',n:String(P.nick||'모험가').slice(0,12),lv:P.lv,to:a.u});trRender()}
 window.trQuick=function(){if(T||P.trdp)return;QM={tried:{}};qNext()};
 function qNext(){var now=Date.now(),c=Object.values(TRO).filter(function(a){return a.u!==P.uid&&now-a.ts<360000&&inR(a.lv)&&!(QM&&QM.tried[a.u])}).sort(function(x,y){return Math.abs(x.lv-P.lv)-Math.abs(y.lv-P.lv)||y.ts-x.ts});if(c.length)trJoin(c[0]);else{QM=null;toast('들어갈 수 있는 방이 없어요. 방을 만들어 보세요','#ffcf6a');trRender()}}
-window.trLeave=function(silent,why){if(!T)return;if(T.stage==='ready'||T.stage==='pay'){return}var t=T;T=null;if(t.stage==='make'){if(!silent)trRender();return}try{pub('room/'+t.rid,{k:'bye',f:P.uid,why:why||''},0)}catch(e){}unsub('room/'+t.rid);if(t.me==='h'&&!t.peer)pub('open/'+P.uid,null,1);if(!silent)trRender()};
+window.trLeave=function(silent,why){if(!T)return;if(T.stage==='ready'||T.stage==='pay'){return}var t=T;T=null;if(t.ft)clearTimeout(t.ft);if(t.stage==='make'){if(!silent)trRender();return}try{pub('room/'+t.rid,{k:'bye',f:P.uid,why:why||''},0)}catch(e){}unsub('room/'+t.rid);if(t.me==='h'&&!t.peer)pub('open/'+P.uid,null,1);if(!silent)trRender()};
 function setBub(who,r,g){if(!T)return;var b={r:r,g:g};T.bub[who]=b;trRender();var tt=T;setTimeout(function(){if(T===tt&&T.bub[who]===b){T.bub[who]=null;trRender()}},4000)}
-function parseOff(m,side){var it=m.it?san(m.it):null,st=Math.trunc(+m.st||0);if(m.it&&!it)return null;if(st<0||st>500||(!it&&st<1))return null;return{it:it,st:st}}
+function parseOff(m){var it=m.it?san(m.it):null,st=Math.trunc(+m.st||0);if(m.it&&!it)return null;if(st<0||st>500||(!it&&st<1))return null;return{it:it,st:st}}
+function goNeg(){if(!T)return;if(T.mode==='c'){T.stage='flip';trRender();var tt=T;T.ft=setTimeout(function(){if(T!==tt||T.stage!=='flip')return;T.stage='neg';T.seen=Date.now();trRender();toast('🪙 '+(T.first===P.uid?'내가':T.peer.n+'님이')+' 먼저 제시해요','#ffe9a8')},2700)}else{T.stage='neg';trRender()}}
 function roomIn(m){if(!T||!m||m.f===P.uid||typeof m.k!=='string')return;
  if(m.k==='join'){if(T.me!=='h'||m.to!==P.uid||T.stage==='make')return;if(T.peer||T.stage!=='wait'){pub('room/'+T.rid,{k:'busy',f:P.uid,to:m.f},0);return}
   if(typeof m.f!=='string'||!/^[a-z0-9]{6,16}$/.test(m.f)||!inR(m.lv)){pub('room/'+T.rid,{k:'busy',f:P.uid,to:m.f,why:'lv'},0);return}
-  T.peer={u:m.f,n:String(m.n||'모험가').slice(0,12),lv:+m.lv|0};T.tid=T.rid+Date.now().toString(36);pub('open/'+P.uid,null,1);var o=T.off[1];
-  rs({k:'hello',to:m.f,n:String(P.nick||'모험가').slice(0,12),lv:P.lv,tid:T.tid,rv:T.rv[1],it:o.it,st:o.st});QM=null;T.stage='neg';T.seen=Date.now();trRender();toast('🤝 '+T.peer.n+'님이 입장했어요','#ffe9a8');return}
+  T.peer={u:m.f,n:String(m.n||'모험가').slice(0,12),lv:+m.lv|0};T.tid=T.rid+Date.now().toString(36);T.first=T.mode==='c'?(Math.random()<.5?P.uid:m.f):P.uid;pub('open/'+P.uid,null,1);var o=T.off[1]||{};
+  rs({k:'hello',to:m.f,n:String(P.nick||'모험가').slice(0,12),lv:P.lv,tid:T.tid,mode:T.mode,ti:T.ti,first:T.first,rv:T.rv[1],it:o.it||null,st:o.st||0});QM=null;T.seen=Date.now();toast('🤝 '+T.peer.n+'님이 입장했어요','#ffe9a8');goNeg();return}
  if(m.k==='busy'){if(T.me==='g'&&T.stage==='join'&&m.to===P.uid){var h=T.host;trLeave(1);if(QM){QM.tried[h]=1;qNext()}else{toast(m.why==='lv'?'레벨 범위가 맞지 않아요':'이미 다른 사람이 들어간 방이에요','#ffb3b3');trRender()}}return}
- if(m.k==='hello'){if(T.me!=='g'||T.stage!=='join'||m.to!==P.uid||m.f!==T.host)return;if(!inR(m.lv))return;var po=parseOff(m);if(!po)return;var tid=String(m.tid||'');if(!/^[a-z0-9]{6,40}$/.test(tid)){trLeave(1);return}
-  T.peer={u:m.f,n:String(m.n||'모험가').slice(0,12),lv:+m.lv|0};T.tid=tid;T.off[1]=po;T.rv[1]=Math.max(1,m.rv|0);T.stage='neg';T.seen=Date.now();QM=null;trRender();toast('🤝 '+T.peer.n+'님의 방에 입장했어요','#ffe9a8');return}
+ if(m.k==='hello'){if(T.me!=='g'||T.stage!=='join'||m.to!==P.uid||m.f!==T.host)return;if(!inR(m.lv))return;var tid=String(m.tid||'');if(!/^[a-z0-9]{6,40}$/.test(tid)){trLeave(1);return}
+  var mode=m.mode==='c'?'c':'p',po=null;if(mode==='p'){po=parseOff(m);if(!po)return}
+  T.peer={u:m.f,n:String(m.n||'모험가').slice(0,12),lv:+m.lv|0};T.tid=tid;T.mode=mode;T.ti=tiSan(m.ti);T.first=mode==='p'?m.f:(m.first===P.uid?P.uid:m.f);if(po){T.off[1]=po;T.rv[1]=Math.max(1,m.rv|0)}T.seen=Date.now();QM=null;toast('🤝 '+T.peer.n+'님의 방에 입장했어요','#ffe9a8');goNeg();return}
  if(!T.peer||m.f!==T.peer.u)return;T.seen=Date.now();
  if(m.k==='pg')return;
  if(m.k==='bye'){if(T.stage==='ready'||T.stage==='pay'||T.stage==='done')return;toast(m.why==='rej'?'상대가 거절하고 방을 나갔어요':'상대가 방을 나갔어요','#ffcf6a');trLeave(1);trRender();return}
  if(m.k==='abt'){if(T.stage==='ready'||T.stage==='pay'){if(P.trdp&&!P.trdp.paid){P.trdp=null;save(1)}toast('상대가 거래를 취소했어요','#ffcf6a');T.stage='neg';trLeave(1);trRender()}return}
- if(T.stage==='neg'){var p=3-ms();
-  if(m.k==='off'){if(m.s!==p||!(m.rv>T.rv[p]))return;var o=parseOff(m);if(!o)return;if(sOnly(o)&&sOnly(T.off[3-p]))return;T.off[p]=o;T.rv[p]=m.rv|0;T.ag={};T.cf=0;trRender();return}
+ if(T.stage==='neg'||T.stage==='flip'){var p=3-ms();
+  if(m.k==='off'){if(m.s!==p||!(m.rv>T.rv[p]))return;var o2=parseOff(m);if(!o2)return;if(sOnly(o2)&&sOnly(T.off[3-p]))return;T.off[p]=o2;T.rv[p]=m.rv|0;T.ag={};T.cf=0;trRender();return}
   if(m.k==='agr'){T.ag.peer={r1:m.r1|0,r2:m.r2|0};trCheck();trRender();return}
   if(m.k==='rx'){if(RX[m.r])setBub('peer',m.r,m.g>=0&&m.g<=9?m.g|0:-1);return}}
  if(m.k==='rdy'&&m.tid===T.tid){T.rdy.peer=1;tryPay();return}}
-window.trPick=function(i){if(!T)return;var it=P.inv[i];if(!it)return;T.ref=T.ref===it?null:it;trRender()};
-window.trStv=function(e){if(!T)return;var v=Math.max(0,Math.min(500,P.st,Math.trunc(+e.value||0)));T.stv=v};
+window.trPick=function(i){if(!T)return;if(i<0){T.ref=null;trRender();return}var it=P.inv[i];if(!it)return;T.ref=T.ref===it?null:it;trRender()};
+window.trStv=function(e){if(!T)return;T.stv=Math.max(0,Math.min(500,P.st,Math.trunc(+e.value||0)))};
+window.trStA=function(n){if(!T)return;var v=n===0?0:n===500?500:(T.stv|0)+n;T.stv=Math.max(0,Math.min(500,P.st,v));trRender()};
 window.trOffer=function(){if(!T)return;var inp=$('trst');if(inp)T.stv=Math.max(0,Math.min(500,P.st,Math.trunc(+inp.value||0)));
- var it=T.ref&&P.inv.includes(T.ref)&&!T.ref.lk?cl(T.ref):null,st=T.stv|0,m=ms();
+ var it=T.ref&&P.inv.includes(T.ref)&&!T.ref.lk?cl(T.ref):null,st=T.stv|0,mk=T.stage==='make'||T.stage==='wait',m=mk?1:ms(),o={it:it,st:st};
  if(!it&&st<1){toast('아이템이나 강화석을 하나 이상 골라 주세요','#ffb3b3');return}
  if(st>P.st){toast('강화석이 부족해요','#ffb3b3');return}
- if(T.stage==='make'){if(!RM||!RM.trdPub){toast('서버에 연결되지 않았어요','#ffb3b3');return}T.off[1]={it:it,st:st};T.rv[1]=1;T.mine[1]=T.ref;sub('room/'+T.rid);if(!adv()){T.off={};unsub('room/'+T.rid);toast('서버에 연결되지 않았어요','#ffb3b3');return}T.stage='wait';T.advAt=Date.now();trRender();return}
- if(T.stage==='wait'){T.off[1]={it:it,st:st};T.rv[1]++;T.mine[1]=T.ref;adv();T.advAt=Date.now();toast('제시를 바꿨어요','#8f8');trRender();return}
- if(T.stage!=='neg')return;
- if(sOnly({it:it,st:st})&&sOnly(T.off[3-m])){toast('강화석↔강화석 교환은 할 수 없어요 (아이템을 포함해 주세요)','#ffb3b3');return}
- T.rv[m]++;T.off[m]={it:it,st:st};T.mine[m]=T.ref;T.ag={};T.cf=0;if(!rs({k:'off',s:m,rv:T.rv[m],it:it,st:st}))toast('전송 실패 — 연결을 확인해 주세요','#ffb3b3');trRender()};
-window.trRx=function(r){if(!T||!RX[r]||T.stage!=='neg')return;var n=Date.now();if(T.rxAt&&n-T.rxAt<900)return;T.rxAt=n;var g=('wahf'.indexOf(r)>=0&&T.wg>=0)?T.wg:-1;rs({k:'rx',r:r,g:g});setBub('me',r,g)};
-window.trAgree=function(){if(!T||T.stage!=='neg'||!T.off[1]||!T.off[2])return;if(sOnly(T.off[1])&&sOnly(T.off[2])){toast('강화석↔강화석 교환은 할 수 없어요','#ffb3b3');return}T.cf=1;trRender()};
+ if(T.stage==='make'){T.off[1]=o;T.mine[1]=T.ref;T.sh=null;trRender();return}
+ if(T.stage==='wait'){T.off[1]=o;T.rv[1]++;T.mine[1]=T.ref;adv();T.advAt=Date.now();T.sh=null;toast('제시를 바꿨어요','#8f8');trRender();return}
+ if(T.stage!=='neg'||locked())return;var po=T.off[3-m];
+ if(sOnly(o)&&sOnly(po)){toast('강화석끼리는 교환할 수 없어요 (아이템을 넣어 주세요)','#ffb3b3');return}
+ if(!gok(o,po)){toast('아이템 등급 차이는 2까지만 가능해요','#ffb3b3');return}
+ T.rv[m]++;T.off[m]=o;T.mine[m]=T.ref;T.ag={};T.cf=0;T.sh=null;if(!rs({k:'off',s:m,rv:T.rv[m],it:it,st:st}))toast('전송 실패 — 연결을 확인해 주세요','#ffb3b3');trRender()};
+window.trRx=function(r){if(!T||!RX[r]||T.stage!=='neg')return;var n=Date.now();if(T.rxAt&&n-T.rxAt<900)return;T.rxAt=n;var g=('wahf'.indexOf(r)>=0&&T.wg>=0)?T.wg:-1;rs({k:'rx',r:r,g:g});if(T.sh==='want')T.sh=null;setBub('me',r,g)};
+window.trAgree=function(){if(!T||T.stage!=='neg'||!T.off[1]||!T.off[2])return;if(!pairOk(T.off[1],T.off[2])){toast(gok(T.off[1],T.off[2])?'강화석끼리는 교환할 수 없어요':'아이템 등급 차이는 2까지만 가능해요','#ffb3b3');return}T.cf=1;trRender()};
 window.trAgreeYes=function(){if(!T||!T.cf)return;T.cf=0;T.ag.me={r1:T.rv[1],r2:T.rv[2]};rs({k:'agr',r1:T.rv[1],r2:T.rv[2]});trCheck();trRender()};
 function trCheck(){if(!T||T.stage!=='neg')return;var a=T.ag.me,b=T.ag.peer;if(a&&b&&a.r1===b.r1&&a.r2===b.r2&&a.r1===T.rv[1]&&a.r2===T.rv[2])toReady()}
-window.trRej=function(){if(!T)return;if(confirm('거절하면 거래방을 나가요. 나갈까요?'))trLeave(0,'rej')};
+window.trRej=function(){if(!T)return;if(confirm('거래방을 나갈까요?'))trLeave(0,'rej')};
 /* ===== 정산 ===== */
-function toReady(){var m=ms(),mine=T.off[m],get=T.off[3-m];T.stage='ready';trRender();
+function toReady(){var m=ms(),mine=T.off[m],get=T.off[3-m];T.stage='ready';T.sh=null;trRender();
  var ref=T.mine[m];
- var bad=!mine||!get||(mine.it&&!(ref&&P.inv.includes(ref)&&!ref.lk))||mine.st>P.st||(sOnly(mine)&&sOnly(get));
+ var bad=!mine||!get||(mine.it&&!(ref&&P.inv.includes(ref)&&!ref.lk))||mine.st>P.st||!pairOk(mine,get);
  if(bad){rs({k:'abt'});toast('내놓은 물건이 달라져서 거래를 취소했어요','#ffb3b3');T.stage='neg';trLeave(1);trRender();return}
  P.trdp={tid:T.tid,peer:T.peer.u,pn:T.peer.n,give:{it:cl(mine.it),st:mine.st},expect:{it:cl(get.it),st:get.st},paid:0,got:0,acked:0,t:Date.now()};T.ref2=ref;save(1);telog('ready');
  T.rdy.me=1;rs({k:'rdy',tid:T.tid});T.rdyAt=Date.now();tryPay()}
@@ -2810,7 +2878,7 @@ function boxIn(tid,o){if(!o||o.tid!==tid||typeof o.f!=='string'||!/^[a-z0-9]{6,1
 function ackIn(tid,o){var d=P.trdp;if(!o||!d||d.tid!==tid||!d.paid||d.acked)return;d.acked=1;pub('ack/'+P.uid+'/'+tid,null,1);pub('box/'+d.peer+'/'+tid,null,1);save(1);fin()}
 function fin(){var d=P.trdp;if(!d||!(d.paid&&d.got&&d.acked))return;(P.trdh=P.trdh||[]).push({t:Date.now(),pn:d.pn,give:nm2(d.give),get:nm2(d.expect)});P.trdh=P.trdh.slice(-20);P.trdp=null;save(1);telog('done')}
 window.trdIn=function(s,o){try{var a=s.split('/');
- if(a[0]==='open'&&a.length===2){if(!o){delete TRO[a[1]]}else if(/^[a-z0-9]{6,16}$/.test(a[1])&&o.u===a[1]&&typeof o.rid==='string'&&o.rid.length<=12){TRO[a[1]]={u:o.u,n:String(o.n||'').slice(0,12),lv:+o.lv|0,rid:o.rid,q:o.q?1:0,ts:+o.ts||0,o:adSan(o.o)}}if(TRI.open&&!T)trRender();return}
+ if(a[0]==='open'&&a.length===2){if(!o){delete TRO[a[1]]}else if(/^[a-z0-9]{6,16}$/.test(a[1])&&o.u===a[1]&&typeof o.rid==='string'&&o.rid.length<=12){TRO[a[1]]={u:o.u,n:String(o.n||'').slice(0,12),lv:+o.lv|0,rid:o.rid,m:o.m==='c'?'c':'p',ti:tiSan(o.ti),ts:+o.ts||0,o:adSan(o.o)}}if(TRI.open&&!T)trRender();return}
  if(a[0]==='room'&&a.length===2){if(T&&T.rid===a[1]&&o)roomIn(o);return}
  if(!P||!P.uid)return;
  if((a[0]==='box'||a[0]==='ack')&&!/^[a-z0-9]{6,40}$/.test(a[2]||''))return;
@@ -2818,14 +2886,14 @@ window.trdIn=function(s,o){try{var a=s.split('/');
  if(a[0]==='ack'&&a.length===3&&a[1]===P.uid){ackIn(a[2],o);return}
  if(a[0]==='log'&&ADM&&a.length===3){if(o)TLOG[a[1]+'/'+a[2]]=o;if($('trlg'))trLogRender();return}}catch(e){console.error(e)}};
 /* ===== 주기 처리 ===== */
-setInterval(function(){try{var tb=$('trbtn');if(tb){var sh=ADM?'':'none';if(tb.style.display!==sh)tb.style.display=sh}if(!started||!P||!P.uid||!RM||!RM.trdSub)return;
+setInterval(function(){try{if(!started||!P||!P.uid||!RM||!RM.trdSub)return;
  if(TRI.box!==RM){if(sub('box/'+P.uid+'/+')&&sub('ack/'+P.uid+'/+'))TRI.box=RM;return}
  var now=Date.now(),d=P.trdp;
  if(d){if(d.paid&&!d.acked&&now-lastBox>20000)sendBox();if(!d.paid&&now-d.t>300000&&!(T&&T.stage!=='neg')){P.trdp=null;save(1)}if(now-d.t>3*864e5){(P.trdh=P.trdh||[]).push({t:now,pn:d.pn,give:nm2(d.give)+' (미정산)',get:nm2(d.expect)});P.trdp=null;save(1)}}
  if(!T)return;
  if(T.me==='h'&&T.stage==='wait'&&now-T.advAt>60000){T.advAt=now;adv()}
  if(T.me==='g'&&T.stage==='join'&&now-T.jt>3500){var h=T.host;trLeave(1);if(QM){QM.tried[h]=1;qNext()}else{toast('방이 사라졌어요','#ffb3b3');trRender()}return}
- if(T.peer&&T.stage!=='done'){rs({k:'pg'});if(T.stage==='neg'&&now-T.seen>25000){toast('상대 연결이 끊겼어요','#ffcf6a');trLeave(1);trRender()}
+ if(T.peer&&T.stage!=='done'){rs({k:'pg'});if((T.stage==='neg'||T.stage==='flip')&&now-T.seen>25000){toast('상대 연결이 끊겼어요','#ffcf6a');trLeave(1);trRender()}
   if(T.stage==='ready'&&now-T.rdyAt>20000){if(P.trdp&&!P.trdp.paid){P.trdp=null;save(1)}rs({k:'abt'});toast('상대 응답이 없어 거래를 취소했어요','#ffcf6a');T.stage='neg';trLeave(1);trRender()}}
  if(T.stage==='pay'&&P.trdp&&P.trdp.got&&TRI.open){T.stage='done';trRender()}
  if(T.stage==='pay'&&now-T.payAt>45000){var dd=P.trdp;T.stage='done';T.res={give:dd?nm2(dd.give):'-',get:'아직 도착 전이에요 (도착하면 자동으로 받아요)'};trRender()}
