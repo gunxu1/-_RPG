@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=129 */
-(function(){var MY=129;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=130 */
+(function(){var MY=130;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2109,6 +2109,10 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
+{day:'2026-12-21',v:'v130',lab:'',t:'🆕 12월 21일 업데이트',pages:[
+ {h:'🛠 수정',items:[
+ ['☁️','서버 저장 수정','레벨이 빨리 오르거나 코인을 많이 벌면 서버 저장이 막혀, 다시 접속할 때 기록이 되돌아가던 문제 수정'],
+ ['⚠️','저장 알림','서버 저장이 계속 안 되면 화면에 알려 줘요']]}]},
 {day:'2026-12-20',v:'v129',lab:'',t:'🆕 12월 20일 업데이트',pages:[
  {h:'🔐 계정 로그인',items:[
  ['🔐','계정 로그인','시작 화면에서 구글 계정 또는 아이디·비밀번호로 로그인해요'],
@@ -2375,11 +2379,13 @@ const ADJF=[['gold','💰 코인',1e13],['st','💎 강화석',1e9],['xp','✨ �
 function adjOpen(u,n){if(!ADM)return;let e=$('adjm');if(!e){e=document.createElement('div');e.id='adjm';e.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center';document.body.appendChild(e)}
  e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(340px,92vw);color:#eef;font-size:13px"><b style="font-size:16px">🛠 '+esc(n)+'님 재화·아이템 조절</b><p style="color:#9ab;margin:4px 0 8px">각 줄의 ＋/－ 버튼을 눌러 더할지 뺄지 고르고 숫자를 넣어 주세요. 비워 두면 그대로예요. 코인·강화석은 0 아래(빚)로도 내려가요. 나머지는 0 아래로 안 내려가요.</p>'
  +ADJF.map(([k,l])=>'<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">'+l+'<span style="display:flex;gap:4px;align-items:center"><button type="button" id="adjs_'+k+'" data-s="1" onclick="adjSg(\''+k+'\')" style="width:40px;padding:5px 0;font-size:17px;font-weight:bold;background:#2a5a3a">＋</button><input id="adj_'+k+'" type="number" inputmode="numeric" min="0" placeholder="0" style="width:112px;padding:5px;border-radius:6px;border:1px solid #567;background:#0f141c;color:#fff;text-align:right"></span></label>').join('')
+ +'<div style="margin:10px 0 4px;padding-top:8px;border-top:1px solid #456"><b>🎁 장비 지급</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"><select id="adjG" style="flex:1 1 100%"><option value="">지급 안 함</option>'+G.map((nm,g)=>'<option value="'+g+'">'+nm+'</option>').join('')+'</select><select id="adjT" style="flex:1">'+['검','도끼','망치','갑옷','투구','신발'].map(t=>'<option>'+t+'</option>').join('')+'<option value="*">6부위 전부</option></select><select id="adjE" style="flex:1">'+Array.from({length:22},(_,e)=>'<option value="'+e+'">+'+e+'</option>').join('')+'</select></div></div>'
  +'<div style="display:flex;gap:8px;margin-top:10px"><button onclick="$(\'adjm\').style.display=\'none\'" style="flex:1">취소</button><button onclick="adjSend(\''+String(u).replace(/[^a-z0-9]/g,'')+'\',\''+esc(n).replace(/'/g,'')+'\')" style="flex:1;background:#7a5a10">보내기</button></div><p style="color:#889;font-size:11px;margin-top:8px">접속 중인 유저에게만 적용돼요.</p></div>';e.style.display='flex'}
 function adjSg(k){const b=$('adjs_'+k);if(!b)return;const s=b.dataset.s=='1'?-1:1;b.dataset.s=String(s);b.textContent=s<0?'－':'＋';b.style.background=s<0?'#7a2a2a':'#2a5a3a'}
 function adjSend(u,n){const d={};let any=0;for(const [k] of ADJF){let v=Math.trunc(+($('adj_'+k).value||0));if($('adjs_'+k).dataset.s=='-1')v=-Math.abs(v);if(v&&Number.isFinite(v)){d[k]=v;any=1}}
+ const ig=$('adjG')?$('adjG').value:'';if(ig!==''){d.it={g:+ig,t:$('adjT').value,e:+$('adjE').value};any=1}
  if(!any){toast('바꿀 값을 하나 이상 입력해 주세요','#ffb3b3');return}
- const sum=ADJF.filter(([k])=>d[k]).map(([k,l])=>l+' '+(d[k]>0?'+':'')+d[k].toLocaleString()).join(', ');
+ const sum=ADJF.filter(([k])=>d[k]).map(([k,l])=>l+' '+(d[k]>0?'+':'')+d[k].toLocaleString()).concat(d.it?['🎁 '+G[d.it.g]+' '+(d.it.t=='*'?'6부위':d.it.t)+' +'+d.it.e]:[]).join(', ');
  if(!confirm(n+'님에게 적용할까요?\n'+sum))return;
  if(u===P.uid){adjApply(d,1);$('adjm').style.display='none';return}
  admSend({k:'adj',u,d,id:Math.random().toString(36).slice(2,10)}).then(ok=>{toast(ok?'🛠 '+n+'님에게 보냈어요: '+sum:'⚠️ 전송 실패 (온라인 연결 확인)',ok?'#ffd34d':'#ffb3b3');if(ok)$('adjm').style.display='none'})}
@@ -2389,9 +2395,11 @@ function adjApply(d,self){const C=(v,a,b)=>Math.max(a,Math.min(b,v)),msg=[];
   else if(k=='xp'){P.xp=Math.max(0,P.xp+v);while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3}if(P.lv>=MAXLV)P.xp=0}
   else P[k]=C((P[k]||0)+v,(k=='gold'||k=='st')?-mx:0,mx);
   const dv=b0===null?v:(P[k]||0)-b0;if(dv||b0===null)msg.push(l+' '+(dv>0?'+':'')+dv.toLocaleString())}
+ const it=d.it;if(it&&typeof it==='object'){const g=Math.trunc(+it.g),e=Math.trunc(+it.e),TS=['검','도끼','망치','갑옷','투구','신발'],ts=it.t==='*'?TS:TS.includes(it.t)?[it.t]:[];
+  if(g>=0&&g<G.length&&e>=0&&e<=21&&ts.length){for(const ty of ts){const x=mk(ty,g,Math.round(rnd(6,10)+zmax()*9),ZL[zmax()]);x.e=e;P.inv.push(x);P.top=Math.max(P.top||0,g)}msg.push('🎁 '+G[g]+' '+(it.t==='*'?'6부위':it.t)+' +'+e+' 지급 (가방 확인)')}}
  if(!msg.length)return;P.hp=Math.min(P.hp,MHP());try{save(1)}catch(e){}try{ren()}catch(e){}
  toast((self?'🛠 ':'👑 관리자가 조정했어요: ')+msg.join(', '),'#ffd34d');log('👑 관리자 조정: '+msg.join(', '),'#ffd34d')}
-function adjRecv(o){if(!o||o.u!==P.uid||!started||!o.d||typeof o.d!=='object')return;adjApply(o.d,0)}
+function adjRecv(o){if(!o||o.u!==P.uid||!started||!o.d||typeof o.d!=='object')return;if(o.id){P.adjIds=Array.isArray(P.adjIds)?P.adjIds:[];if(P.adjIds.includes(o.id))return;P.adjIds.push(o.id);if(P.adjIds.length>40)P.adjIds.shift()}adjApply(o.d,0)}
 
 </script>
 <script>
@@ -2974,7 +2982,7 @@ async function sync(){var u=FB.user,ref=db.collection('users').doc(u.uid);FB.st=
 window.fbSave=function(force,hard){if(!FB.ok||!FB.user||!db||window._noSave||!P||P.fbu!==FB.user.uid)return Promise.resolve(0);var now=Date.now();
  if(FB.busy&&now-FB.busyAt<60000)return Promise.resolve(0);if(!hard){if(now-FB.last<(force?25000:180000))return Promise.resolve(0);if(now<FB.wait)return Promise.resolve(0)}
  var n=nums(P),js=JSON.stringify(P);if(js.length>290000)return Promise.resolve(0);FB.busy=1;FB.busyAt=now;
- return db.collection('users').doc(FB.user.uid).set(mkDoc(js,n.g,n.st,n.lv)).then(function(){FB.busy=0;FB.last=Date.now();FB.deny=0;FB.wait=0;return 1}).catch(function(e){FB.busy=0;FB.deny++;FB.wait=Date.now()+60000;try{console.warn('fbSave',e&&e.code)}catch(x){}return 0})};
+ return db.collection('users').doc(FB.user.uid).set(mkDoc(js,n.g,n.st,n.lv)).then(function(){FB.busy=0;FB.last=Date.now();FB.deny=0;FB.wait=0;return 1}).catch(function(e){FB.busy=0;FB.deny++;FB.wait=Date.now()+60000;try{console.warn('fbSave',e&&e.code)}catch(x){}if(FB.deny===3){try{toast('⚠️ 서버 저장이 잠시 안 되고 있어요. 관리자에게 알려 주세요','#ffb3b3')}catch(x){}}return 0})};
 window.fbNeed=function(){FB.msg=FB.st==='review'?'관리자 확인이 끝난 뒤 시작할 수 있어요':FB.st==='fail'?'계정 서버에 연결되지 않았어요. 새로고침해 주세요':'먼저 위에서 로그인해 주세요';box();var e=$e('fbx');if(e){e.style.transition='transform .1s';e.style.transform='translateX(6px)';setTimeout(function(){e.style.transform=''},120)}};
 window.fbOut=async function(){if(!auth)return;try{if(started)await fbSave(1,1)}catch(e){}window._noSave=1;try{await auth.signOut()}catch(e){}setTimeout(function(){location.reload()},200)};
 window.fbUI=function(){if(FB.st==='test')return'';var u=FB.user;if(!u)return'<div style="border:1px solid #4a7;border-radius:8px;padding:8px;margin:8px 0"><b>👤 계정</b><br><small style="color:#aab">로그인되어 있지 않아요</small></div>';
