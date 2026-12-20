@@ -245,7 +245,7 @@ button{touch-action:manipulation}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="tp"><button onclick="tc()">💬<small>채팅</small></button><button onclick="op(1)">🎒<small>가방</small></button><button onclick="op(2)">🛒<small>상점</small></button><button onclick="op(4)">📜<small>퀘스트</small></button><button onclick="op(5)">🏅<small>칭호</small></button><button onclick="op(6)">🔨<small>대장간</small></button><button id="trbtn" onclick="trOpen()">🤝<small>거래소</small></button><button onclick="op(7)">⚙️<small>설정</small></button></div><div id="et" onclick="plOpen()" title="접속자 목록"></div><div id="pl" onclick="if(event.target===this)plClose()"><div class="plb" id="plb"></div></div><div id="dgm" onclick="if(event.target===this)dgClose()"><div class="plb" id="dgmb"></div></div>
-<div id="cb"><div id="chh"><div style="color:#888">채팅 기록이 여기에 표시돼요</div></div><input id="ci" maxlength="60" placeholder="채팅" onkeydown="if(event.key==='Enter')sendc()"><button onclick="sendc()">전송</button></div>
+<div id="cb"><div id="chh"><div style="color:#888">채팅 기록이 여기에 표시돼요</div></div><input id="ci" maxlength="60" placeholder="채팅" onkeydown="ciKey(event)"><button onclick="sendc()">전송</button></div>
 <div id="lg"></div><button id="tpb" onclick="tpOpen()"></button><button id="homb" onclick="goHome()">🏠 로비</button><div id="tpm" onclick="if(event.target===this)tpClose()"><div class="tpw"></div></div><button id="dgb" onclick="dgOpen()">🏰 종결의 던전 입장</button><div id="mc"><div class="mcb"></div></div><button id="mcban" onclick="mcStart('다시 확인')">🤖 자동사냥 확인이 필요해요 · 눌러서 확인<br><small>확인 전까지 사냥 보상(경험치·골드·강화석)이 멈춰요</small></button><div id="hof" onclick="lbTab=HOF.i;op(8)"></div><div id="toast"></div><div id="cls"></div><div id="ntc"></div><div id="cfm"></div>
 <div id="fg"><div class="fh"><b>🔨 대장간</b><button onclick="F.tab='forge';fRen()">⚔️ 장비</button><button onclick="F.tab='log';fRen()">기록</button><button onclick="op(0)">닫기 ✕</button></div>
 <div class="fb"><div class="pn cL"><h4>⚔️ 보유 장비</h4><div id="fl"></div></div>
@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=122 */
-(function(){var MY=122;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=125 */
+(function(){var MY=125;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -1236,7 +1236,7 @@ RM.on('forge',m=>{const d=m.data||{},e=Math.floor(+d.e);let g=Math.floor(+d.g);i
 FRS.unshift({n,w,g,e,ts:Date.now()});if(FRS.length>20)FRS.pop();toast('🔨 축하합니다! '+n+'님이 '+w+' 강화에 성공하여 +'+e+'을(를) 달성했습니다!',GC[g]);chAdd('','🔨 '+n+'님 '+w+' +'+e+' 달성!',0,1);if(F.open)fRen()});
 setTimeout(()=>lbPush(1),1500);setTimeout(admJoin,2500);setInterval(()=>lbPush(0),20000);setInterval(()=>lbPush(1),60000);RM.on('ann',m=>{const d=m.data||{};let a=String(d.s||'').slice(0,80);const k=a.indexOf(' 님이 ');if(k>0&&!NF.check(a.slice(0,k)).ok)a='(닉네임 검열)'+a.slice(k);cmsg('📢 '+a,'#fd0')});log('🌐 온라인 연결됨','#8f8')}
 function sendc(){const v=$('ci').value.trim();if(!v)return;if(/^\/공지(\s|$)/.test(v)){if(!ADM){chAdd('','⚠️ 관리자만 쓸 수 있는 명령어예요',0,1);return}admAnn(v.replace(/^\/공지\s*/,'')).then(o=>{if(o)$('ci').value=''});return}if(!RM){chAdd('','⚠️ 온라인 연결이 없어 채팅을 보낼 수 없습니다',0,1);return}$('ci').value='';RM.emit('chat',{n:P.nick||'?',t:v.slice(0,60)}).catch(()=>{chAdd('','⚠️ 전송 실패: 연결이 끊겼습니다. 잠시 후 다시 시도하세요',0,1)})}
-function tc(){const ub=document.querySelector('#tp button');ub&&ub.classList.remove('unread');const b=$('cb');b.style.display=b.style.display=='flex'?'none':'flex';if(b.style.display=='flex')$('ci').focus()}
+function ciKey(e){if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'){e.preventDefault();const had=$('ci').value.trim();if(had)sendc();$('ci').blur()}else if(e.key==='Escape'){e.preventDefault();$('ci').blur()}} function chOpen(){const ub=document.querySelector('#tp button');ub&&ub.classList.remove('unread');$('cb').style.display='flex';for(const k in keys)keys[k]=0;hold=0;$('ci').focus()} function tc(){const ub=document.querySelector('#tp button');ub&&ub.classList.remove('unread');const b=$('cb');b.style.display=b.style.display=='flex'?'none':'flex';if(b.style.display=='flex')$('ci').focus()}
 function bossHit(m){fx.push({k:'r',x:m.x,y:m.y,r:(m.ar||170),c:'#f44',t:.6,T:.6,w:14},{k:'r',x:m.x,y:m.y,r:120,c:'#fa0',t:.5,T:.5,w:8},{k:'r',x:m.x,y:m.y,r:200,c:'#fff',t:.8,T:.8,w:4});burst(m.x,m.y,'#f84',70,420);burst(m.x,m.y,'#ff0',30,300);shake=.45;fl={c:'#f33',t:.2};snd(55,.6,'sawtooth',.16);snd(140,.3,'square',.1)}
 function burst(x,y,c,n,s){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(60,s||260);fx.push({k:'p',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-80,c,t:rnd(.5,1.2)})}}
 function itemFx(g){const c=GC[g],g0=g;g=VG(g);if(g0==6)mythFx();burst(P.x,P.y,c,10+g*14,200+g*60);fx.push({k:'r',x:P.x,y:P.y,r:60+g*25,c,t:.6,T:.6,w:4+g*2});
@@ -2098,7 +2098,7 @@ else{const rw=j.reward||{},cl=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v||0)));c
 const t=[R.gold&&'💰'+R.gold.toLocaleString(),R.st&&'💎'+R.st,(R.pot+R.pot2)&&'🧪'+(R.pot+R.pot2)].filter(Boolean).join(' · ');msg.textContent='🎁 보상 지급 완료! '+t;toast('🎁 코드 보상: '+t,'#ffd34d');ren()}}
 catch(e){msg.textContent='⚠️ 코드 서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.'}codeBusy=0}
 /* v79: 설정 — 조작법 */function ctlUI(){const row=(k,t)=>'<div style="display:flex;gap:8px;padding:3px 0;border-bottom:1px solid #ffffff12"><b style="min-width:118px;color:#ffe9a8">'+k+'</b><span>'+t+'</span></div>';
- return '<div class=sbox><b>🎮 조작법</b><p style="margin:6px 0 2px;color:#9cf;font-size:13px">💻 PC 키보드</p>'+row('W A S D / 방향키','이동')+row('스페이스바 (꾹)','기본 공격')+row('마우스 클릭 (꾹)','기본 공격')+row('Q / E / F','스킬 1·2·3번')+row('R','🧪 체력 포션 (30% 회복 · 쿨 15초)')+row('T','💪 강화 물약 (60초 공격력 ×1.5 · 방어 +3)')+row('I','🎒 가방')+row('B','🛒 상점')+row('Enter','채팅 보내기 (채팅칸에서)')+row('Esc','플레이어 정보창 닫기')
+ return '<div class=sbox><b>🎮 조작법</b><p style="margin:6px 0 2px;color:#9cf;font-size:13px">💻 PC 키보드</p>'+row('W A S D / 방향키','이동')+row('스페이스바 (꾹)','기본 공격')+row('마우스 클릭 (꾹)','기본 공격')+row('Q / E / F','스킬 1·2·3번')+row('R','🧪 체력 포션 (30% 회복 · 쿨 15초)')+row('T','💪 강화 물약 (60초 공격력 ×1.5 · 방어 +3)')+row('I','🎒 가방')+row('B','🛒 상점')+row('Enter','채팅 열기 · 채팅칸에서 한 번 더 누르면 보내기')+row('Esc','플레이어 정보창 닫기')
  +'<p style="margin:10px 0 2px;color:#9cf;font-size:13px">📱 모바일</p>'+row('화면 왼쪽 드래그','이동 (조이스틱)')+row('⚔️ 버튼','기본 공격')+row('스킬 버튼 3개','스킬 1·2·3번')+row('🧪 / 💪 버튼','체력 포션 / 강화 물약')
  +'<small style="color:#aab;display:block;margin-top:6px">같은 키를 한 번 더 누르면 창이 닫혀요. 채팅칸에 글을 쓰는 중에는 단축키가 동작하지 않아요.</small></div>'}
 function setui(){const ago=SVS.at?Math.max(0,Math.round((Date.now()-SVS.at)/1000)):null;let ls=1;try{localStorage.setItem('jgtest','1');localStorage.removeItem('jgtest')}catch(e){ls=0}
@@ -2111,7 +2111,7 @@ h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;ma
 const NOTES=[
 {day:'2026-12-20',v:'v121',lab:'',t:'🆕 12월 20일 업데이트',pages:[
  {h:'🤝 거래소 오픈',items:[
- ['🤝','거래소','오른쪽 메뉴 🤝 거래소 · 150레벨 이상 · 레벨 차이 ±10 이내끼리 거래해요'],
+ ['🤝','거래소','오른쪽 메뉴 🤝 거래소 · 150레벨 이상 · 레벨 차이 ±15 이내끼리 거래해요'],
  ['🔁','물물교환','코인 거래 없이 아이템 1개 / 강화석(최대 500개)을 서로 바꿔요 · 강화석끼리 교환 ✕ · 아이템 등급 차이 ±2까지'],
  ['🚪','거래방','방 제목(15자) · 📌 선제시(방장이 먼저 내놓기, 방 목록에 표시) 또는 🪙 동전 던지기로 먼저 제시할 사람 결정 · ⚡ 빠른 매칭'],
  ['💬','반응','👍 따봉 · 👎 역따봉 · 🙏 더 줘 · 🎯 원해요(부위·등급) 말풍선으로 의사 표현 (채팅과 따로)'],
@@ -2266,7 +2266,7 @@ g.innerHTML=h+'<p><button onclick="event.stopPropagation();gcx()" style="font-si
 if(top>=3){document.body.classList.add('shk');setTimeout(()=>document.body.classList.remove('shk'),600)}
 for(let i=0;i<=top;i++)setTimeout(()=>snd(330+i*110,.25,'triangle',.09),i*110);
 if(top>=5)setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(()=>snd(660+i*120,.3,'sine',.1),i*80)},700)},1500)}
-addEventListener('keydown',e=>{if(!started||e.target.tagName=='INPUT')return;if(MC.open)return;if(PL.open){if(e.key=='Escape')plClose();return}const k=e.key.toLowerCase();if(k==' '||k.startsWith('arrow'))e.preventDefault();keys[k]=1;
+addEventListener('keydown',e=>{if(!started||e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA')return;if(MC.open)return;if(PL.open){if(e.key=='Escape')plClose();return}if(e.key=='Enter'&&!e.isComposing){e.preventDefault();chOpen();return}const k=e.key.toLowerCase();if(k==' '||k.startsWith('arrow'))e.preventDefault();keys[k]=1;
 if(k=='q')castSlot(0);if(k=='e')castSlot(1);if(k=='f')castSlot(2);if(k=='r')pot(1);if(k=='t')useBuf();if(k=='i')op(1);if(k=='b')op(2)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
 cv.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'){hold=1;return}if(e.clientX<innerWidth*.5&&!joy.on){joy.on=1;joy.id=e.pointerId;joy.ox=e.clientX;joy.oy=e.clientY;try{cv.setPointerCapture(e.pointerId)}catch(x){}}});
@@ -2641,7 +2641,7 @@ setInterval(function(){try{
 })();
 </script>
 <script>
-/* v119: 거래소 — 150레벨 이상 · 레벨 ±10 · 물물교환(아이템 1개 / 강화석 최대 500) · 아이템 등급 차 ±2 · 선제시/동전 모드 */
+/* v119: 거래소 — 150레벨 이상 · 레벨 ±15 · 물물교환(아이템 1개 / 강화석 최대 500) · 아이템 등급 차 ±2 · 선제시/동전 모드 */
 (function(){
 var TRO={},T=null,QM=null,TLOG={},TRI={open:0,lob:0,box:null},lastBox=0;
 var RX={u:'👍 따봉!',d:'👎 역따봉',m:'🙏 더 줘',w:'🗡 무기 줘요',a:'🛡 갑옷 줘요',h:'⛑ 투구 줘요',f:'👟 신발 줘요',s:'💎 강화석 줘요'};
@@ -2713,7 +2713,7 @@ Object.defineProperty(window,'_T',{get:function(){return T}});
 function pub(s,o,r){try{return !!(RM&&RM.trdPub&&RM.trdPub(s,o,r))}catch(e){return false}}
 function sub(s){try{return !!(RM&&RM.trdSub&&RM.trdSub(s))}catch(e){return false}}
 function unsub(s){try{RM&&RM.trdUnsub&&RM.trdUnsub(s)}catch(e){}}
-function inR(l){l=+l||0;return l>=150&&Math.abs(l-P.lv)<=10}
+function inR(l){l=+l||0;return l>=150&&Math.abs(l-P.lv)<=15}
 function rnd(){return Math.random().toString(36).slice(2,10)}
 function san(x){if(!x||typeof x!=='object')return null;var t=String(x.t||'');if(PT.indexOf(t)<0)return null;var g=Math.trunc(+x.g),e=Math.trunc(+x.e||0),l=Math.trunc(+x.l),b=+x.b;if(!(g>=0&&g<=9)||!(e>=0&&e<=EMAX)||!(l>=1&&l<=999)||!isFinite(b)||b<=0||b>1e7)return null;return{t:t,g:g,b:b,l:l,e:e}}
 function same(a,b){if(!a||!b)return !a&&!b;return a.t===b.t&&a.g===b.g&&a.l===b.l&&(a.e||0)===(b.e||0)&&Math.abs(a.b-b.b)<1e-6}
@@ -2750,7 +2750,7 @@ function colH(mine){var s=mine?ms():3-ms(),o=T.off[s],nmx=mine?(P.nick||'모험�
  return '<div class="tc'+(mine?' me':'')+'">'+(f===s?'<div class=tbg>선제시</div>':'')+(b?'<div class=trbub>'+esc(bubTx(b))+'</div>':'')+'<div class=tch><div class=av>'+(mine?'🧑':(T.peer?'🧔':'⏳'))+'</div><div><b>'+esc(nmx)+(mine?' (나)':'')+'</b><small>Lv.'+lv+'</small></div></div>'+slotH(o)+st+'</div>'}
 function boardH(){return '<div class=brd>'+colH(0)+colH(1)+'</div>'}
 function head(sub){return '<div class=trh><div class=tt><b>🤝 거래소</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><button class=gh onclick="trClose()">닫기 ✕</button></div>'}
-function lobH(){var h='<div class=card><div class=mt>내 레벨 <b style="color:#e8c872">Lv.'+P.lv+'</b> · 상대 <b>Lv.'+Math.max(150,P.lv-10)+'~'+(P.lv+10)+'</b><br>물물교환 전용 · 아이템 1개 / 강화석 최대 500개<br>아이템 등급 차이 ±2까지 · 강화석끼리 교환 ✕</div>';
+function lobH(){var h='<div class=card><div class=mt>내 레벨 <b style="color:#e8c872">Lv.'+P.lv+'</b> · 상대 <b>Lv.'+Math.max(150,P.lv-15)+'~'+(P.lv+15)+'</b><br>물물교환 전용 · 아이템 1개 / 강화석 최대 500개<br>아이템 등급 차이 ±2까지 · 강화석끼리 교환 ✕</div>';
  if(P.trdp)h+='<div class="note w">⏳ 이전 거래 정산 중이에요. 끝나면 새 거래를 할 수 있어요.</div>';
  h+='<div class=row style="margin-top:10px"><button class=pri onclick="trQuick()"'+(P.trdp?' disabled':'')+'>⚡ 빠른 매칭</button><button onclick="trMake()"'+(P.trdp?' disabled':'')+'>➕ 방 만들기</button></div></div>';
  var now=Date.now(),L=Object.values(TRO).filter(function(a){return a.u!==P.uid&&now-a.ts<360000&&inR(a.lv)}).sort(function(x,y){return Math.abs(x.lv-P.lv)-Math.abs(y.lv-P.lv)});
@@ -2768,7 +2768,7 @@ function makeH(){var h='<div class=card><h4>➕ 방 만들기</h4><label class=l
 function roomH(){var sub2='<span class="bdg'+(T.mode==='c'?' c':'')+'">'+(T.mode==='c'?'🪙 동전':'선제시')+'</span>'+esc(T.ti||'');
  if(T.stage==='make')return makeH();
  if(T.stage==='join')return {b:'<div class=note>입장하는 중…</div>',f:'<div class=row><button class=gh onclick="trLeave()">취소</button></div>',s:sub2};
- if(T.stage==='wait')return {b:boardH()+'<div class=note>⏳ 상대가 들어오길 기다리는 중… (Lv.'+Math.max(150,P.lv-10)+'~'+(P.lv+10)+')</div>'+(T.mode==='p'?'<button style="width:100%" onclick="trSheet(\'pick\')">✏️ 내 제시 바꾸기</button>':''),f:'<div class=row><button class=dg onclick="trLeave()">방 닫기</button></div>',s:sub2};
+ if(T.stage==='wait')return {b:boardH()+'<div class=note>⏳ 상대가 들어오길 기다리는 중… (Lv.'+Math.max(150,P.lv-15)+'~'+(P.lv+15)+')</div>'+(T.mode==='p'?'<button style="width:100%" onclick="trSheet(\'pick\')">✏️ 내 제시 바꾸기</button>':''),f:'<div class=row><button class=dg onclick="trLeave()">방 닫기</button></div>',s:sub2};
  if(T.stage==='flip')return {b:'<div class=card style="text-align:center"><h4>🪙 누가 먼저 제시할까요?</h4><div class=coinw><div class="coin '+(T.first===P.uid?'r1':'r2')+'"><div class=cfc>나</div><div class="cfc b">'+esc(T.peer.n)+'</div></div></div><div class=mt>동전을 던지는 중…</div></div>',f:'',s:sub2};
  if(T.stage==='ready'||T.stage==='pay')return {b:boardH()+'<div class=note>🔐 교환을 처리하는 중… 창을 닫지 말고 잠시만 기다려 주세요</div>',f:'',s:sub2};
  if(T.stage==='done'){var d=T.res||{};return {b:'<div class=card style="text-align:center"><div style="font-size:34px">✅</div><h4 style="margin-top:4px">거래 완료!</h4><div class=mt>준 것: '+esc(d.give||'-')+'<br>받은 것: '+esc(d.get||'-')+'</div></div>',f:'<div class=row><button class=pri onclick="trLeave()">확인</button></div>',s:sub2}}
