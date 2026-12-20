@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=108 */
-(function(){var MY=108;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=109 */
+(function(){var MY=109;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -1048,7 +1048,7 @@ if(typeof mqtt==='undefined'){log('온라인 모듈을 불러오지 못했습니
 let raw='';try{raw=decodeURIComponent((location.hash.match(/room=([^&]+)/)||[])[1]||new URLSearchParams(location.search).get('room')||'')}catch(e){}
 let code=raw.trim().toLowerCase().replace(/[^0-9a-z가-힣_-]/g,'').slice(0,30);
 if(!code){code=(prompt('방 코드를 입력하세요 (친구와 같은 코드). 비우면 새 방을 만듭니다.')||'').trim().toLowerCase().replace(/[^0-9a-z가-힣_-]/g,'').slice(0,30)||Math.random().toString(36).slice(2,8);location.hash='room='+encodeURIComponent(code)}
-const me=Math.random().toString(36).slice(2,10),_me0=0,base='jonggyeol-rpg/v1/'+code+'/',RB='jonggyeol-rpg/v1/_rank/',GB='jonggyeol-rpg/v1/_global/',HB='jonggyeol-rpg/v1/_hb/',NB='jonggyeol-rpg/v1/_nick/',NW={},DSB='jonggyeol-rpg/v1/_dgs/',evs={},pc=[],pm={};
+const me=Math.random().toString(36).slice(2,10),_me0=0,base='jonggyeol-rpg/v1/'+code+'/',RB='jonggyeol-rpg/v1/_rank/',GB='jonggyeol-rpg/v1/_global/',HB='jonggyeol-rpg/v1/_hb/',NB='jonggyeol-rpg/v1/_nick/',NW={},DSB='jonggyeol-rpg/v1/_dgs/',PB='jonggyeol-rpg/v1/_pun/',evs={},pc=[],pm={};
 const urls=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081'];
 let k=0,done=false,cl=null,pend=null,pt=null;
 const upd=()=>pc.forEach(f=>{try{f({peers:Object.values(pm)})}catch(e){}});
@@ -1060,8 +1060,9 @@ const R={me,on(t,f){(evs[t]=evs[t]||[]).push(f)},onPeers(f){pc.push(f)},
  room:code,_hb:0,hb(o){try{if(cl&&cl.connected){cl.publish(HB+'x',JSON.stringify(o),{qos:0,retain:false});return true}}catch(e){}return false},subHB(){R._hb=1;try{if(cl&&cl.connected)cl.subscribe(HB+'#')}catch(e){}},
  rank(o){try{if(cl&&cl.connected){cl.publish(RB+P.uid,JSON.stringify(o),{qos:1,retain:true});return true}}catch(e){}return false},dgs(o){try{if(cl&&cl.connected&&P.uid){cl.publish(DSB+P.uid,JSON.stringify(o),{qos:1,retain:true});return true}}catch(e){}return false},rankClear(){try{if(cl&&cl.connected){cl.publish(RB+P.uid,'',{qos:1,retain:true});return true}}catch(e){}return false},
  /* v79: 닉네임 중복 방지 — 닉네임마다 주인(uid)을 retained 로 기록 */nickGet(k,ms){return new Promise(res=>{if(!(cl&&cl.connected))return res(undefined);const t=NB+k;let got=null;NW[t]=v=>{got=v};try{cl.subscribe(t)}catch(e){delete NW[t];return res(undefined)}setTimeout(()=>{delete NW[t];try{cl.unsubscribe(t)}catch(e){}res(got)},ms||1800)})},nickSet(k,o){try{if(cl&&cl.connected){cl.publish(NB+k,o?JSON.stringify(o):'',{qos:1,retain:true});return true}}catch(e){}return false},
+ punSet(u,o){try{if(cl&&cl.connected&&/^[a-z0-9]{6,16}$/.test(u)){cl.publish(PB+u,o?JSON.stringify(o):'',{qos:1,retain:true});return true}}catch(e){}return false},punSub(u){try{if(cl&&cl.connected&&/^[a-z0-9]{6,16}$/.test(u)){cl.subscribe(PB+u);return true}}catch(e){}return false},punClr(u){return R.punSet(u,null)},
  async presence(p){pend=p;if(!pt)pt=setTimeout(()=>{pt=null;if(pend)pub('p',{f:me,p:pend})},250)}};
-function setup(c,url){cl=c;c.on('message',(tp,buf)=>{if(tp.startsWith(NB)){const f=NW[tp];if(f){let v=null;try{v=buf&&buf.length&&buf.length<512?JSON.parse(buf.toString()):null}catch(e){}f(v)}return}if(buf&&buf.length===0&&tp.startsWith(RB)){const u=tp.slice(RB.length);if(LB[u]){delete LB[u];if(ui==8)ren()}return}if(!buf||buf.length>4096)return;let m;try{m=JSON.parse(buf.toString())}catch(e){return}if(tp.startsWith(RB)){lbIn(tp.slice(RB.length),m);return}if(tp.startsWith(DSB)){const u=tp.slice(DSB.length);if(/^[a-z0-9]{6,16}$/.test(u))dgsIn(u,m);return}if(tp.startsWith(GB)){if(m.f!==me)admIn(m);return}if(tp.startsWith(HB)){if(typeof admHB=='function')admHB(m);return}if(!m||typeof m!=='object'||typeof m.f!=='string'||m.f===me)return;
+function setup(c,url){cl=c;c.on('message',(tp,buf)=>{if(tp.startsWith(PB)){try{if(buf&&buf.length&&buf.length<4096&&typeof punIn=='function')punIn(JSON.parse(buf.toString()))}catch(e){}return}if(tp.startsWith(NB)){const f=NW[tp];if(f){let v=null;try{v=buf&&buf.length&&buf.length<512?JSON.parse(buf.toString()):null}catch(e){}f(v)}return}if(buf&&buf.length===0&&tp.startsWith(RB)){const u=tp.slice(RB.length);if(LB[u]){delete LB[u];if(ui==8)ren()}return}if(!buf||buf.length>4096)return;let m;try{m=JSON.parse(buf.toString())}catch(e){return}if(tp.startsWith(RB)){lbIn(tp.slice(RB.length),m);return}if(tp.startsWith(DSB)){const u=tp.slice(DSB.length);if(/^[a-z0-9]{6,16}$/.test(u))dgsIn(u,m);return}if(tp.startsWith(GB)){if(m.f!==me)admIn(m);return}if(tp.startsWith(HB)){if(typeof admHB=='function')admHB(m);return}if(!m||typeof m!=='object'||typeof m.f!=='string'||m.f===me)return;
  const t=tp.slice(base.length);
  if(t==='p'&&m.p&&typeof m.p==='object'){m.p.n=NF.safe(m.p.n);if(!(m.p.gv>=3)&&Array.isArray(m.p.eq))m.p.eq=m.p.eq.map((v,k)=>k>0&&Number.isInteger(v)&&v>=6?v+1:v);const isNew=!pm[m.f];pm[m.f]={presence:m.p,isMe:false,peer:m.f,ts:Date.now()};upd();if(isNew&&pend)pub('p',{f:me,p:pend})}
  else if(t==='e'&&typeof m.t==='string')disp(m.t,m.d,false,m.f);
@@ -1093,7 +1094,7 @@ const admOk=peer=>ADMV[peer]&&Date.now()-ADMV[peer]<45000;
 function admShow(o,mine){const n=NF.safe(o.n);if(o.k==='join'){big={s:'👑 관리자 '+n+'님 접속!',c:'#ffd700',t:3.5};toast('👑 관리자 '+n+'님이 접속했습니다! 모두 환영해 주세요','#ffd700');chAdd('','👑 관리자 '+n+'님이 접속했습니다',0,1);fl={c:'#ffd700',t:.35};[523,659,784,1047,1319].forEach((q,i)=>setTimeout(()=>snd(q,.35,'triangle',.08),i*110))}
  else if(o.k==='ann'){const t=String(o.t||'').slice(0,80);if(!t)return;big={s:'📢 '+t,c:'#ffd700',t:4.5};toast('📢 [관리자 공지] '+t,'#ffd700');chAdd('','📢 [관리자 공지] '+t,0,1);cmsg('📢 [관리자 공지] '+t,'#ffd700');[784,988,1175].forEach((q,i)=>setTimeout(()=>snd(q,.3,'sine',.09),i*120))}}
 async function admIn(m){try{if(typeof m.p!=='string'||typeof m.s!=='string'||m.p.length>600||ADMSEEN.has(m.s))return;const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},await admPub(),ub(m.s),new TextEncoder().encode(m.p));if(!ok)return;const o=JSON.parse(m.p);if(!o||Math.abs(Date.now()-(+o.ts||0))>300000)return;ADMSEEN.add(m.s);
- if(o.k==='id'){if(o.p===m.f)ADMV[m.f]=Date.now();return}if(o.k==='mchk'){if(o.u===P.uid&&started&&!MC.open)mcStart('관리자 확인 요청');return}if(o.k==='mcban'){mxRecv(o);return}if(o.k==='adj'){adjRecv(o);return}if(o.k==='join'&&o.p===m.f)ADMV[m.f]=Date.now();admShow(o)}catch(e){}}
+ if(o.k==='id'){if(o.p===m.f)ADMV[m.f]=Date.now();return}if(o.k==='mchk'){if(o.u===P.uid&&started&&!MC.open)mcStart('관리자 확인 요청');return}if(o.k==='mcban'){mxRecv(o);return}if(o.k==='adj'){adjRecv(o);return}if(o.k==='invq'){if(o.u===P.uid&&started&&typeof o.id==='string'&&typeof invReply=='function')invReply(o.id);return}if(o.k==='join'&&o.p===m.f)ADMV[m.f]=Date.now();admShow(o)}catch(e){}}
 function mcAsk(u,n){if(!ADM)return;admSend({k:'mchk',u}).then(ok=>toast(ok?'🤖 '+n+'님에게 확인 요청을 보냈어요':'⚠️ 요청 전송 실패','#8fd3ff'))}
 function admJoin(){if(admJoined||!ADM||!started||!RM||!RM.glob)return;admJoined=1;admSend({k:'join',n:P.nick,p:RM.me});admShow({k:'join',n:P.nick},1);setInterval(()=>{if(ADM&&RM)admSend({k:'id',p:RM.me})},15000)}
 async function admAnn(t){t=String(t||'').trim().slice(0,80);if(!ADM){toast('관리자만 사용할 수 있어요','#f99');return false}if(!t)return false;if(!RM){toast('⚠️ 온라인 연결이 없어 공지를 보낼 수 없어요','#f99');return false}const ok=await admSend({k:'ann',t,n:P.nick});if(ok)admShow({k:'ann',t},1);else toast('⚠️ 공지 전송 실패','#f99');return ok}
@@ -1125,7 +1126,7 @@ function adbRen(){const e=$('adb');if(!e)return;const l0=e.querySelector('.adbl'
  '<div class=adbr>'+Object.entries(rooms).sort((a,b)=>b[1]-a[1]).map(([r,n])=>'<span>🚪 '+esc(r||'?')+' · '+n+'명</span>').join('')+'</div><div class=adbl>'+
  (L.map(o=>'<div class=adbi'+(o.mc?' mc':'')+'><div class=adt><b>'+(o.ad?'👑 ':'')+esc(o.n)+'</b> <span>Lv '+o.lv+'</span> <span>'+(o.c?CLS[o.c].i+' '+CLS[o.c].n:'직업 없음')+'</span>'+(o.mc?' <span style="color:#f88">🤖 확인 대기</span>':'')+'</div>'+
  '<div class=adg><span>📍 '+locN(o.loc)+'</span><span>🚪 '+esc(o.r)+'</span><span>⚔️ 전투력 '+o.cp.toLocaleString()+'</span><span>💰 '+o.g.toLocaleString()+'</span><span>💎 '+o.st.toLocaleString()+'</span><span>🏰 최고 '+(o.dm?ROM[o.dm-1]+'단계':'없음')+'</span><span>'+esc(o.dv)+' · v'+o.v+(o.v<(window.GAMEV||0)?' <b style="color:#fa0">구버전</b>':'')+'</span><span>⏱️ 접속 '+mins(o.on)+'</span></div>'+
- '<div class=adq>무기 '+eqS(o.eq[0])+' · 갑옷 '+eqS(o.eq[1])+' · 투구 '+eqS(o.eq[2])+' · 신발 '+eqS(o.eq[3])+'</div>'+(o.u!==P.uid?'<div style="margin-top:4px">'+(o.mx?'<div style="font-size:11px;color:'+(o.mx.sus||o.mx.ab?'#f99':'#9ab')+'">'+(o.mx.sus?'🤖 의심 · ':'')+(o.mx.ab?'⛔ 보상 정지 중 · ':'')+'30분 재접속 '+o.mx.s+'회 · 1시간 던전 입장 '+o.mx.d+'회 · 빠른 퇴장 '+o.mx.q+'회 · 10분 화면전환 '+o.mx.v+'회</div>':'')+'<button onclick="mcAsk(\''+o.u+'\',\''+esc(o.n).replace(/'/g,'')+'\')" style="font-size:11px;padding:4px 8px">🤖 매크로 확인 요청</button> <button onclick="mcBan(\''+o.u+'\',\''+esc(o.n).replace(/'/g,'')+'\','+(o.mx&&o.mx.ab?0:1)+')" style="font-size:11px;padding:4px 8px;background:'+(o.mx&&o.mx.ab?'#2a5a3a':'#5a2a2a')+'">'+(o.mx&&o.mx.ab?'✅ 보상 정지 해제':'⛔ 보상 정지')+'</button></div>':'')+'<div style="margin-top:4px"><button onclick="adjOpen(\''+o.u+'\',\''+esc(o.n).replace(/'/g,'')+'\')" style="font-size:11px;padding:4px 8px;background:#5a4510">🛠 재화·아이템 조절</button></div>'+'</div>').join('')||'<p style="text-align:center;color:#889">신호를 모으는 중이에요… (최대 15초)</p>')+
+ '<div class=adq>무기 '+eqS(o.eq[0])+' · 갑옷 '+eqS(o.eq[1])+' · 투구 '+eqS(o.eq[2])+' · 신발 '+eqS(o.eq[3])+'</div>'+(o.u!==P.uid?'<div style="margin-top:4px">'+(o.mx?'<div style="font-size:11px;color:'+(o.mx.sus||o.mx.ab?'#f99':'#9ab')+'">'+(o.mx.sus?'🤖 의심 · ':'')+(o.mx.ab?'⛔ 보상 정지 중 · ':'')+'30분 재접속 '+o.mx.s+'회 · 1시간 던전 입장 '+o.mx.d+'회 · 빠른 퇴장 '+o.mx.q+'회 · 10분 화면전환 '+o.mx.v+'회</div>':'')+'<button onclick="mcAsk(\''+o.u+'\',\''+esc(o.n).replace(/'/g,'')+'\')" style="font-size:11px;padding:4px 8px">🤖 매크로 확인 요청</button> <button onclick="mcBan(\''+o.u+'\',\''+esc(o.n).replace(/'/g,'')+'\','+(o.mx&&o.mx.ab?0:1)+')" style="font-size:11px;padding:4px 8px;background:'+(o.mx&&o.mx.ab?'#2a5a3a':'#5a2a2a')+'">'+(o.mx&&o.mx.ab?'✅ 보상 정지 해제':'⛔ 보상 정지')+'</button></div>':'')+'<div style="margin-top:4px"><button onclick="adjOpen(\''+o.u+'\',\''+esc(o.n).replace(/'/g,'')+'\')" style="font-size:11px;padding:4px 8px;background:#5a4510">🛠 재화·아이템 조절</button> <button onclick="punOpen(\''+o.u+'\',\''+esc(o.n).replace(/'/g,'')+'\')" style="font-size:11px;padding:4px 8px;background:#5a2a2a">⏳ 처벌 예약</button></div>'+'</div>').join('')||'<p style="text-align:center;color:#889">신호를 모으는 중이에요… (최대 15초)</p>')+
  '</div><p style="font-size:11px;color:#889;margin:6px 0 0">접속자는 15초마다 게임 정보(닉네임·레벨·위치·장비·재화·기기 종류·버전)만 보내요. 45초 동안 신호가 없으면 목록에서 빠져요. 같은 온라인 서버에 연결된 사람만 보여요.</p></div>';{const l1=e.querySelector('.adbl');if(l1){l1.scrollTop=st0;if(!l1._tw){l1._tw=1;const t=()=>{ADB.touch=Date.now()};l1.addEventListener('touchstart',t,{passive:true});l1.addEventListener('touchmove',t,{passive:true});l1.addEventListener('wheel',t,{passive:true});l1.addEventListener('pointerdown',t,{passive:true})}}}}
 function admUI(){if(!ADM)return'';return '<div style="border:2px solid #ffd700;border-radius:10px;padding:10px;margin:10px 0;background:#2a2008"><b style="color:#ffd700">👑 관리자 모드 켜짐</b><br><small style="color:#ccb">이 기기에서만 켜져 있어요. 접속하면 모든 방에 입장 알림이 가요.</small><div style="display:flex;gap:6px;margin-top:8px"><input id="adt" maxlength="80" placeholder="서버 전체 공지 내용" style="flex:1;min-width:0"><button onclick="admAnn($(\'adt\').value).then(o=>{if(o)$(\'adt\').value=\'\'})">📢 보내기</button></div><small style="color:#aa9">채팅창에 <b>/공지 내용</b> 을 입력해도 보낼 수 있어요.</small>'+admTools()+'<p style="margin-top:8px"><button onclick="adbOpen()" style="background:linear-gradient(135deg,#5a4a10,#2a2008);border-color:#ffd700;font-weight:bold">👥 접속자 게시판 열기</button></p><div style="margin-top:8px;padding-top:8px;border-top:1px solid #554"><b style="color:#ffd700">🛠 캐릭터 복구</b><br><small style="color:#ccb">기록이 사라졌을 때 내 캐릭터를 다시 맞춰요</small><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px"><input id=arL type=number placeholder="레벨 (1~200)" inputmode=numeric><input id=arG type=number placeholder="골드" inputmode=numeric><input id=arS type=number placeholder="강화석" inputmode=numeric><input id=arP type=number placeholder="보호권" inputmode=numeric></div><button onclick="admRestore()" style="margin-top:4px">적용</button></div><p style="margin-top:8px"><button onclick="admOff()" style="background:#433">관리자 해제</button></p></div>'}
 /* ===== 자동사냥(매크로) 확인 — 가벼운 방식 =====
@@ -1172,7 +1173,7 @@ function plRen(force){if(!PL.open)return;const L=plList();let h='';
    +'<div class=pq style="margin-top:8px"><div style="justify-content:center"><span><small>⚔️ 총 전투력</small><br><b style="font-size:18px;color:#ffcf6a">'+(x.cp!=null?x.cp.toLocaleString():'집계 중')+'</b></span></div><div style="justify-content:center"><span><small>🗡️ 장착 무기</small><br>'+(w&&w.g>=0?'<b style="color:'+GC[w.g]+'">'+G[w.g]+' '+w.t+'</b> <b style="color:#ffcf6a">+'+(x.ee[0]||0)+'</b>':'<span style="color:#678">미착용</span>')+'</span></div></div></div>'
    +'<h4 style="margin:10px 0 4px">🛡️ 장착 장비</h4><div class=pq>'+SLOT.map(cell).join('')+'</div>'
    +'<h4 style="margin:12px 0 4px">🏆 전체 랭킹</h4><div class=rk>'+rk('⭐ 레벨','lv')+rk('⚔️ 전투력','cp')+rk('🏰 던전 진행','d')+'</div>'
-   +(ADM&&!x.me&&x.u?'<p style="margin-top:10px;text-align:center">'+(x.mc?'<span style="color:#f99;font-size:12px">🤖 자동사냥 확인 미통과 상태예요</span><br>':'')+'<button onclick="mcAsk(\''+x.u+'\',\''+esc(x.n)+'\')" style="background:#2a3a5a">🤖 매크로 확인 요청</button></p>':'')+'<p style="font-size:11px;color:#789;margin-top:8px">던전 진행: '+(x.dm?ROM[x.dm-1]+'단계 최고 클리어':'클리어 기록 없음')+(x.dc?' · 총 '+x.dc+'회 클리어':'')+'<br>랭킹에는 접속하지 않은 유저의 저장 기록도 포함돼요. 동점은 같은 순위예요.</p></div>'}}
+   +(ADM&&!x.me&&x.u?'<p style="margin-top:10px;text-align:center">'+(x.mc?'<span style="color:#f99;font-size:12px">🤖 자동사냥 확인 미통과 상태예요</span><br>':'')+'<button onclick="mcAsk(\''+x.u+'\',\''+esc(x.n)+'\')" style="background:#2a3a5a">🤖 매크로 확인 요청</button> <button onclick="punOpen(\''+x.u+'\',\''+esc(x.n).replace(/'/g,'')+'\')" style="background:#5a2a2a">⏳ 처벌 예약</button></p>':'')+'<p style="font-size:11px;color:#789;margin-top:8px">던전 진행: '+(x.dm?ROM[x.dm-1]+'단계 최고 클리어':'클리어 기록 없음')+(x.dc?' · 총 '+x.dc+'회 클리어':'')+'<br>랭킹에는 접속하지 않은 유저의 저장 기록도 포함돼요. 동점은 같은 순위예요.</p></div>'}}
  if(force||h!==PL.last){const sc=$('plb').querySelector('.pls'),st=sc?sc.scrollTop:0;$('plb').innerHTML=h;PL.last=h;const n=$('plb').querySelector('.pls');if(n&&!force)n.scrollTop=st}}
 setInterval(()=>{if(PL.open)plRen()},1000);
 let LGd=null;const LB={};let lbTab=0,lbLast='',lbRT=0;
@@ -2365,6 +2366,103 @@ function adjApply(d,self){const C=(v,a,b)=>Math.max(a,Math.min(b,v)),msg=[];
  if(!msg.length)return;P.hp=Math.min(P.hp,MHP());try{save(1)}catch(e){}try{ren()}catch(e){}
  toast((self?'🛠 ':'👑 관리자가 조정했어요: ')+msg.join(', '),'#ffd34d');log('👑 관리자 조정: '+msg.join(', '),'#ffd34d')}
 function adjRecv(o){if(!o||o.u!==P.uid||!started||!o.d||typeof o.d!=='object')return;adjApply(o.d,0)}
+
+</script>
+<script>
+/* ===== v109: 처벌 예약(접속 시 자동 적용) · 가방 장비 선택/규칙 삭제 ===== */
+const PUN_RE=/^[a-z0-9]{6,16}$/,PT=['검','도끼','망치','갑옷','투구','신발'],PSL=['w','a','h','f'];
+let PUNINV=null;
+const pkey=it=>it.t+'|'+it.g+'|'+(it.e||0)+'|'+Math.round(it.b);
+async function punSign(o){if(!ADMK)return null;o.ts=Date.now();const p=JSON.stringify(o),sg=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},ADMK,new TextEncoder().encode(p));return{p,s:bu(sg)}}
+
+/* ----- 받는 쪽: 서명 확인 → 한 번만 적용 ----- */
+async function punIn(m){try{if(!started||!P||!P.uid)return;if(!m||typeof m.p!=='string'||typeof m.s!=='string'||m.p.length>3200)return;
+ const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},await admPub(),ub(m.s),new TextEncoder().encode(m.p));if(!ok)return;
+ const o=JSON.parse(m.p);if(!o||o.k!=='pun'||o.u!==P.uid||typeof o.id!=='string'||o.id.length>24)return;
+ if(!Array.isArray(P.pnd))P.pnd=[];if(P.pnd.includes(o.id))return;P.pnd.push(o.id);if(P.pnd.length>40)P.pnd.shift();
+ punApply(o);try{if(RM&&RM.punClr)RM.punClr(P.uid)}catch(e){}}catch(e){console.error(e)}}
+function punApply(o){const lines=[],I=(v,a,b)=>{v=Math.trunc(+v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0};
+ const g0=P.gold,s0=P.st,l0=P.lv;
+ if(o.d&&typeof o.d==='object'){const d={};for(const [k] of ADJF){const v=I(o.d[k],-1e13,1e13);if(v)d[k]=v}if(Object.keys(d).length)adjApply(d,0)}
+ if(P.gold!==g0)lines.push('코인 '+(P.gold-g0>0?'+':'')+(P.gold-g0).toLocaleString());
+ if(P.st!==s0)lines.push('강화석 '+(P.st-s0>0?'+':'')+(P.st-s0).toLocaleString());
+ if(P.lv!==l0)lines.push('레벨 '+(P.lv-l0>0?'+':'')+(P.lv-l0));
+ /* 장비 삭제: 지정한 것(키) + 규칙. 가방·착용 어디에 있든 찾아서 지움 → 착용 장비를 바꿔서 피할 수 없음 */
+ const del=[];
+ if(Array.isArray(o.x))for(const k of o.x.slice(0,60)){if(typeof k!=='string')continue;const it=P.inv.find(v=>!del.includes(v)&&pkey(v)===k)||PSL.map(s=>P[s]).find(v=>v&&!del.includes(v)&&pkey(v)===k);if(it)del.push(it)}
+ const r=o.r;if(r&&typeof r==='object'){const ts=Array.isArray(r.t)?r.t.filter(t=>PT.includes(t)):[],g=I(r.g,0,9),e=I(r.e,0,21),n=I(r.n,0,500);
+  let c=P.inv.slice();if(r.w)for(const s of PSL)if(P[s])c.push(P[s]);
+  c=c.filter(it=>!del.includes(it)&&(!ts.length||ts.includes(it.t))&&it.g>=g&&(it.e||0)>=e);
+  c.sort((a,b)=>b.g-a.g||(b.e||0)-(a.e||0)||b.b-a.b);if(n)c=c.slice(0,n);del.push(...c)}
+ if(del.length){let nb=0,nw=0;const names=[];for(const it of del){names.push(nm(it));const i=P.inv.indexOf(it);if(i>=0){P.inv.splice(i,1);nb++;continue}for(const s of PSL)if(P[s]===it){P[s]=s==='w'?mk('검',0,5,1):null;nw++;break}}
+  try{if(typeof BSM!=='undefined'&&BSM.sel)BSM.sel.clear()}catch(e){}bsel=null;
+  lines.push('장비 삭제: 가방 '+nb+'개'+(nw?' · 착용 중 '+nw+'개':'')+' ('+names.slice(0,5).join(', ')+(names.length>5?' 외 '+(names.length-5)+'개':'')+')')}
+ if(o.ab){mxG().ab=1;try{mxBan()}catch(e){}lines.push('보상 정지')}
+ P.hp=Math.min(P.hp,MHP())||MHP();try{save(1)}catch(e){}try{ren()}catch(e){}
+ const why=String(o.m||'').slice(0,40);
+ lines.forEach(t=>log('👑 관리자 조치: '+t,'#ffb3b3'));try{chAdd('','👑 관리자 조치가 적용됐어요',0,1)}catch(e){}
+ big={s:'⚠️ 관리자 조치가 적용됐어요',c:'#ffb3b3',t:4};
+ let w=$('punm');if(!w){w=document.createElement('div');w.id='punm';w.style.cssText='position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center';document.body.appendChild(w)}
+ w.innerHTML='<div style="background:#2a1a1a;border:2px solid #ff8a8a;border-radius:14px;padding:16px;width:min(340px,92vw);color:#fee;font-size:13px"><b style="font-size:17px">⚠️ 관리자 조치 안내</b>'+(why?'<p style="margin:8px 0 4px;color:#ffd0d0">사유: '+esc(why)+'</p>':'')+'<div style="margin:8px 0;line-height:1.7">'+(lines.length?lines.map(t=>'• '+esc(t)).join('<br>'):'• 적용된 변경이 없어요')+'</div><p style="color:#c99;font-size:12px">억울한 점이 있으면 관리자에게 문의해 주세요.</p><button onclick="$(\'punm\').style.display=\'none\'" style="width:100%;margin-top:6px">확인</button></div>';w.style.display='flex'}
+setInterval(()=>{try{if(started&&RM&&RM.punSub&&P&&P.uid&&window._psu!==RM){if(RM.punSub(P.uid))window._psu=RM}}catch(e){}},1500);
+
+/* ----- 접속 중인 유저의 가방 목록 불러오기 ----- */
+function invReply(id){if(!RM||!RM.hb||!P)return;const f=it=>it?[PT.indexOf(it.t),it.g,it.e||0,Math.round(it.b),it.lk?1:0].join(','):'';
+ RM.hb({k:'inv',u:P.uid,id:String(id).slice(0,16),w:PSL.map(s=>f(P[s])),i:P.inv.slice().sort((a,b)=>b.g-a.g||(b.e||0)-(a.e||0)).slice(0,150).map(f),n:P.inv.length})}
+{const _h=admHB;admHB=function(m){if(m&&m.k==='inv'){invIn(m);return}return _h(m)}}
+function invIn(m){if(!PUNINV||m.u!==PUNINV.u||m.id!==PUNINV.id)return;PUNINV.got=1;
+ const par=(s,loc)=>{const a=String(s||'').split(',').map(Number);if(a.length<4||a.slice(0,4).some(x=>!Number.isFinite(x)))return null;const t=PT[a[0]];if(!t||!G[a[1]])return null;return{t,g:a[1],e:Math.max(0,Math.min(21,a[2])),b:Math.round(a[3]),lk:a[4]?1:0,loc}};
+ const L=[];(Array.isArray(m.w)?m.w:[]).slice(0,4).forEach(s=>{const it=par(s,'착용 중');if(it)L.push(it)});(Array.isArray(m.i)?m.i:[]).slice(0,160).forEach(s=>{const it=par(s,'가방');if(it)L.push(it)});
+ const e=$('pn_inv');if(!e)return;
+ e.innerHTML=L.length?'<div style="font-size:11px;color:#9ab;margin-bottom:4px">가방 '+(+m.n||0)+'개'+((+m.n||0)>150?' (등급 높은 150개만 표시)':'')+' · 지울 것을 체크하세요</div>'+L.map(it=>'<label style="display:flex;gap:6px;align-items:center;margin:3px 0;color:'+GC[it.g]+'"><input type="checkbox" class="pnx" value="'+pkey(it)+'"> '+nm(it)+' <span style="color:#889;font-size:11px">'+it.loc+(it.lk?' 🔒':'')+'</span></label>').join(''):'<div style="color:#9ab">장비가 없어요</div>'}
+function punLoadInv(){const w=$('punw');if(!w)return;if(!ADM||!RM||!RM.subHB){toast('⚠️ 온라인에 연결되어 있지 않아요','#ffb3b3');return}
+ try{RM.subHB()}catch(e){}const id=Math.random().toString(36).slice(2,10);PUNINV={u:w.dataset.u,id,got:0};$('pn_inv').innerHTML='<div style="color:#9ab">불러오는 중…</div>';
+ admSend({k:'invq',u:w.dataset.u,id}).then(ok=>{if(!ok&&$('pn_inv'))$('pn_inv').innerHTML='<div style="color:#f99">요청 전송 실패</div>'});
+ setTimeout(()=>{if(PUNINV&&PUNINV.id===id&&!PUNINV.got&&$('pn_inv'))$('pn_inv').innerHTML='<div style="color:#f99">응답이 없어요 — 지금 접속 중이 아니에요. 아래 "규칙으로 삭제"를 쓰세요</div>'},9000)}
+
+/* ----- 관리자: 처벌 예약 창 ----- */
+function punSg(k){const b=$('pns_'+k);if(!b)return;const s=b.dataset.s=='1'?-1:1;b.dataset.s=String(s);b.textContent=s<0?'－':'＋';b.style.background=s<0?'#7a2a2a':'#2a5a3a'}
+function punOpen(u,n){if(!ADM)return;u=String(u||'');if(!PUN_RE.test(u)){toast('이 유저는 식별 번호가 없어서 예약할 수 없어요','#ffb3b3');return}
+ let e=$('punw');if(!e){e=document.createElement('div');e.id='punw';e.style.cssText='position:fixed;inset:0;z-index:61;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:10px 0';document.body.appendChild(e)}
+ e.dataset.u=u;e.dataset.n=String(n||'');PUNINV=null;
+ const inp='style="width:112px;padding:5px;border-radius:6px;border:1px solid #567;background:#0f141c;color:#fff;text-align:right"';
+ const row=(k,l)=>`<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">${l}<span style="display:flex;gap:4px;align-items:center"><button type="button" id="pns_${k}" data-s="-1" onclick="punSg('${k}')" style="width:40px;padding:5px 0;font-size:17px;font-weight:bold;background:#7a2a2a">－</button><input id="pn_${k}" type="number" inputmode="numeric" min="0" placeholder="0" ${inp}></span></label>`;
+ const sec='font-weight:bold;margin:12px 0 4px;color:#ffd34d';
+ e.innerHTML=`<div style="background:#1c2330;border:2px solid #ff8a8a;border-radius:14px;padding:14px;width:min(360px,94vw);color:#eef;font-size:13px;margin:auto 0">
+<b style="font-size:16px">⏳ ${esc(n||'유저')}님 처벌 예약</b>
+<p style="color:#9ab;margin:4px 0 6px">그 유저가 <b>접속하는 순간</b> 자동으로 적용돼요 (지금 접속 중이면 바로). 서명이 있어서 다른 사람이 흉내 낼 수 없어요. 새 예약은 이전 예약을 덮어써요.</p>
+<div style="${sec}">💰 재화 · 레벨 (－를 눌러 빼기)</div>
+${row('gold','💰 코인')}${row('st','💎 강화석')}${row('lv','⭐ 레벨')}
+<label style="display:flex;gap:6px;align-items:center;margin:8px 0 0"><input type="checkbox" id="pn_ab"> ⛔ 보상 정지도 함께 걸기</label>
+<div style="${sec}">🗡 장비 삭제 · 규칙 (가방·착용 모두 찾아서 지워요)</div>
+<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pn_ru"> 규칙으로 삭제 사용</label>
+<div style="margin:6px 0;line-height:1.9">${PT.map(t=>`<label style="margin-right:8px;white-space:nowrap"><input type="checkbox" class="pnt" value="${t}"> ${t}</label>`).join('')}</div>
+<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">등급<select id="pn_rg" style="padding:5px;border-radius:6px;background:#0f141c;color:#fff;border:1px solid #567">${G.map((g,i)=>`<option value="${i}">${i?g+' 이상':'제한 없음'}</option>`).join('')}</select></label>
+<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">강화 +이상<input id="pn_re" type="number" inputmode="numeric" min="0" placeholder="0" ${inp}></label>
+<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">최대 개수 (0=모두)<input id="pn_rn" type="number" inputmode="numeric" min="0" placeholder="0" ${inp}></label>
+<label style="display:flex;gap:6px;align-items:center;margin:4px 0"><input type="checkbox" id="pn_rw" checked> 착용 중인 장비도 포함</label>
+<p style="color:#9ab;font-size:11px;margin:2px 0">종류를 비워 두면 모든 종류예요. 높은 등급·강화부터 지워요.</p>
+<div style="${sec}">📦 가방에서 직접 고르기 (접속 중일 때만)</div>
+<button type="button" onclick="punLoadInv()" style="width:100%">📦 가방 불러오기</button>
+<div id="pn_inv" style="max-height:180px;overflow:auto;margin-top:6px;font-size:12px"></div>
+<div style="${sec}">📝 사유 (유저에게 보여요)</div>
+<input id="pn_m" maxlength="40" placeholder="예: 매크로 의심 행위" style="width:100%;padding:6px;border-radius:6px;border:1px solid #567;background:#0f141c;color:#fff;box-sizing:border-box">
+<div style="display:flex;gap:8px;margin-top:12px"><button onclick="$('punw').style.display='none'" style="flex:1">닫기</button><button onclick="punCancel()" style="flex:1;background:#3a3a4a">예약 취소</button><button onclick="punSend()" style="flex:1.4;background:#7a2a2a">⏳ 예약 걸기</button></div></div>`;e.style.display='flex'}
+async function punSend(){const w=$('punw');if(!w)return;const u=w.dataset.u,n=w.dataset.n;
+ const I=k=>{let v=Math.trunc(+($('pn_'+k).value||0));if($('pns_'+k).dataset.s=='-1')v=-Math.abs(v);return v};
+ const o={k:'pun',u,id:Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),m:String($('pn_m').value||'').trim().slice(0,40)},sm=[];
+ const d={};for(const k of ['gold','st','lv']){const v=I(k);if(v)d[k]=v}
+ if(Object.keys(d).length){o.d=d;sm.push(...[['gold','코인'],['st','강화석'],['lv','레벨']].filter(([k])=>d[k]).map(([k,l])=>l+' '+(d[k]>0?'+':'')+d[k].toLocaleString()))}
+ if($('pn_ab').checked){o.ab=1;sm.push('보상 정지')}
+ if($('pn_ru').checked){const t=[...document.querySelectorAll('.pnt:checked')].map(c=>c.value),g=+$('pn_rg').value,e=Math.max(0,Math.trunc(+$('pn_re').value||0)),nn=Math.max(0,Math.trunc(+$('pn_rn').value||0));
+  if(!t.length&&!g&&!e){toast('삭제 조건을 하나 이상 정해 주세요 (종류·등급·강화)','#ffb3b3');return}
+  o.r={t,g,e,n:nn,w:$('pn_rw').checked?1:0};sm.push('장비 삭제 규칙: '+(t.length?t.join('·'):'모든 종류')+(g?' · '+G[g]+' 이상':'')+(e?' · +'+e+' 이상':'')+(nn?' · 최대 '+nn+'개':' · 해당하는 모두')+(o.r.w?' · 착용 포함':' · 가방만'))}
+ const xs=[...document.querySelectorAll('.pnx:checked')].map(c=>c.value);if(xs.length){o.x=xs.slice(0,60);sm.push('가방에서 고른 장비 '+o.x.length+'개 삭제')}
+ if(!sm.length){toast('처벌 내용을 하나 이상 넣어 주세요','#ffb3b3');return}
+ if(!confirm(n+'님에게 아래 처벌을 예약할까요?\n\n'+sm.join('\n')+(o.m?'\n\n사유: '+o.m:'')+'\n\n※ 되돌릴 수 없어요'))return;
+ const sg=await punSign(o);if(!sg||JSON.stringify(sg).length>3800){toast('내용이 너무 많아요. 고른 장비를 줄여 주세요','#ffb3b3');return}
+ const ok=!!(RM&&RM.punSet&&RM.punSet(u,sg));toast(ok?'⏳ '+n+'님 처벌을 예약했어요 (접속하면 적용돼요)':'⚠️ 전송 실패 (온라인 연결 확인)',ok?'#ffd34d':'#ffb3b3');if(ok)w.style.display='none'}
+function punCancel(){const w=$('punw');if(!w)return;if(!confirm(w.dataset.n+'님의 대기 중인 처벌 예약을 취소할까요?'))return;const ok=!!(RM&&RM.punSet&&RM.punSet(w.dataset.u,null));toast(ok?'예약을 취소했어요 (이미 적용된 건 되돌아가지 않아요)':'⚠️ 전송 실패',ok?'#ccc':'#ffb3b3')}
 
 </script>
 </body></html>
