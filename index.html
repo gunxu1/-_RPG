@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><p style="font-size:12px"><a href="#" onclick="event.preventDefault();const d=$('lsv');d.style.display=d.style.display=='block'?'none':'block'" style="color:#b9a7ff">💾 저장 코드로 이어하기</a></p><div id=lsv style="display:none;width:min(86vw,360px)"><textarea id=lst rows=3 placeholder="저장 코드를 붙여넣으세요" style="width:100%;font-size:11px;background:#0009;color:#fff;border:1px solid #d4a64a;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text"></textarea><button onclick="lsImp()">불러오기</button><p id=lsm style="font-size:12px;color:#ccd;margin:4px 0"></p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=105 */
-(function(){var MY=105;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=108 */
+(function(){var MY=108;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -363,7 +363,7 @@ const hx=c=>{c=String(c||'#ffffff');return /^#[0-9a-fA-F]{3}$/.test(c)?'#'+c[1]+
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1));
 const G=['개쓰레기급','쓰레기급','일반급','중간급','김지욱급','안준서급','신화급','전설급','종결급','레전드종결급'];
 const GC=['#888','#bbb','#7d7','#2cc','#4af','#c6f','#2fffc8','#fa0','#f33','#f6f'];
-const WS={검:{cd:.35,rg:70,m:1,aoe:0},도끼:{cd:.7,rg:75,m:2,aoe:0},망치:{cd:1,rg:100,m:1.8,aoe:1}};
+const WS={검:{cd:.3,rg:70,m:.85,aoe:0},도끼:{cd:.6,rg:80,m:1.7,aoe:0},망치:{cd:.95,rg:95,m:2.55,aoe:1}};/* v106: 검 빠르고 약하게 · 도끼 중간 · 망치 느리고 강하게 (초당 피해 비슷하게) */
 const NZ=10,DZ=20,SAFE=900,ZW=2890,FH=1700,LH=1200,/* v86: 로비·훈련장 세로 1000→1200 (산 깎음) */DX=30000,FIELDW=SAFE+NZ*ZW,TRW=850;/* v85: 사냥 구역 가로·세로 1.7배 (1700×1000 → 2890×1700) *//* v74: 로비 왼쪽 훈련장 (일반 구역의 절반) */const zlo=z=>z==DZ?DX:z<0?0:SAFE+z*ZW,zwd=z=>z==DZ?1000:z<0?SAFE:ZW;
 const ZN=['푸른 초원','울창한 숲','설산','폭포와 호수','화산 지대','수정 동굴','심연','전설의 대지','종결의 균열','태초의 성역'],ZC=['#2f5f2b','#1d4a24','#c9dde8','#2b6f8f','#4a1d14','#2a2f5e','#150a20','#6b5a1e','#1a0606','#e8e2d0'],ZL=[1,5,12,22,35,50,67,85,100,125],ZL_OLD=[1,4,8,12,16,20,24,28];
 const D=[
@@ -1113,7 +1113,7 @@ function hbMe(){const z=typeof pz=='function'?pz():0;return{u:P.uid,n:P.nick||'�
 setInterval(()=>{if(started&&RM&&RM.hb)RM.hb(hbMe())},15000);
 const ADB={on:0,L:{}};
 function admHB(m){if(!ADM||!m||typeof m.u!=='string')return;const I=(v,a,b)=>{v=Math.floor(+v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):a};
- ADB.L[m.u.slice(0,20)]={u:m.u.slice(0,20),n:NF.safe(String(m.n||'?').slice(0,12)),lv:I(m.lv,1,MAXLV),c:CLS[m.c]?m.c:'',r:String(m.r||'').slice(0,30),loc:String(m.loc||'').slice(0,8),cp:I(m.cp,0,1e9),g:I(m.g,0,1e13),st:I(m.st,0,1e9),eq:Array.isArray(m.eq)?m.eq.slice(0,4).map(x=>Array.isArray(x)?[I(x[0],0,9),I(x[1],0,21)]:null):[],dm:I(m.dm,0,14),v:I(m.v,0,9999),dv:String(m.dv||'').slice(0,10),on:I(m.on,0,Date.now()+6e4),mc:m.mc?1:0,mx:(m.mx&&typeof m.mx=='object')?{s:I(m.mx.s,0,99),d:I(m.mx.d,0,99),q:I(m.mx.q,0,99),v:I(m.mx.v,0,99),sus:m.mx.sus?1:0,ab:m.mx.ab?1:0}:null,ad:m.ad?1:0,seen:Date.now()};
+ ADB.L[m.u.slice(0,20)]={u:m.u.slice(0,20),n:NF.safe(String(m.n||'?').slice(0,12)),lv:I(m.lv,1,MAXLV),c:CLS[m.c]?m.c:'',r:String(m.r||'').slice(0,30),loc:String(m.loc||'').slice(0,8),cp:I(m.cp,0,1e9),g:Number.isFinite(+m.g)?I(m.g,-1e13,1e13):0,st:Number.isFinite(+m.st)?I(m.st,-1e9,1e9):0,eq:Array.isArray(m.eq)?m.eq.slice(0,4).map(x=>Array.isArray(x)?[I(x[0],0,9),I(x[1],0,21)]:null):[],dm:I(m.dm,0,14),v:I(m.v,0,9999),dv:String(m.dv||'').slice(0,10),on:I(m.on,0,Date.now()+6e4),mc:m.mc?1:0,mx:(m.mx&&typeof m.mx=='object')?{s:I(m.mx.s,0,99),d:I(m.mx.d,0,99),q:I(m.mx.q,0,99),v:I(m.mx.v,0,99),sus:m.mx.sus?1:0,ab:m.mx.ab?1:0}:null,ad:m.ad?1:0,seen:Date.now()};
  if(ADB.on&&!ADB.rt)ADB.rt=setTimeout(()=>{ADB.rt=0;if(ADB.on)adbRen()},700)}
 function adbOpen(){if(!ADM)return;if(!RM||!RM.subHB){toast('⚠️ 온라인에 연결되어 있지 않아요','#ffb3b3');return}RM.subHB();admHB(hbMe());ADB.on=1;let e=$('adb');if(!e){e=document.createElement('div');e.id='adb';document.body.appendChild(e)}e.style.display='flex';op(0);adbRen();clearInterval(ADB.tm);ADB.tm=setInterval(()=>{if(ADB.on)adbRen()},5000)}
 function adbClose(){ADB.on=0;clearInterval(ADB.tm);const e=$('adb');if(e)e.style.display='none'}
@@ -2103,9 +2103,10 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-20',v:'v105',rev:1,lab:' 12월 20일',t:'🆕 12월 20일 업데이트',pages:[
+{day:'2026-12-20',v:'v105',rev:2,lab:' 12월 20일',t:'🆕 12월 20일 업데이트',pages:[
  {h:'🛠 수정 · 밸런스 · 맵',items:[
  ['⚡','화면 멈춤 수정','직업 스킬을 쓴 뒤 연쇄 낙뢰 같은 번개 스킬을 쓰면 화면이 멈추던 문제 수정 · 그림 오류가 생겨도 게임이 멈추지 않아요'],
+ ['⚔️','무기 밸런스','검: 공격 간격 0.3초 · 한 방 ×0.85 (빠르고 가볍게) · 도끼: 0.6초 · ×1.7 · 사거리 80 · 망치: 0.95초 · ×2.55 · 사거리 95 · 주변 전체 공격 (느리고 묵직하게) · 초당 피해는 비슷하게 맞춤'],
  ['🦂','모래 폭풍 조정','보스 고유 스킬 모래 폭풍 공격력 ×2.7 × 10회 → ×2.2 × 10회 (총 ×27 → ×22)'],
  ['🏔️','맵 위쪽 배경','모든 구역 위쪽에 컨셉에 맞는 배경 지형 추가 (들어갈 수 없음) · 위로 가도 화면이 위쪽 메뉴에 가리지 않아요 · 로비 던전 입구가 잘 보여요']]},
  {h:'🤖 매크로 방지 강화',items:[
@@ -2345,10 +2346,11 @@ const mxPres=()=>{const t=mxStat();return{s:t.s,d:t.d,q:t.q,v:t.v,sus:mxSus()?1:
 /* ===== v104: 관리자 재화·아이템 조절 ===== */
 const ADJF=[['gold','💰 코인',1e13],['st','💎 강화석',1e9],['xp','✨ 경험치',1e12],['lv','⭐ 레벨',0],['pot','🧪 체력 포션',99],['bfp','💪 강화 물약',99],['prot','🛡️ 강화보호권',4999],['ctk','🎫 직업 변경권',99]];
 function adjOpen(u,n){if(!ADM)return;let e=$('adjm');if(!e){e=document.createElement('div');e.id='adjm';e.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center';document.body.appendChild(e)}
- e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(340px,92vw);color:#eef;font-size:13px"><b style="font-size:16px">🛠 '+esc(n)+'님 재화·아이템 조절</b><p style="color:#9ab;margin:4px 0 8px">더할 값은 그냥, 뺄 값은 앞에 - 를 붙여 주세요. 비워 두면 그대로예요. 0 아래로는 내려가지 않아요.</p>'
- +ADJF.map(([k,l])=>'<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">'+l+'<input id="adj_'+k+'" type="number" inputmode="numeric" placeholder="0" style="width:130px;padding:5px;border-radius:6px;border:1px solid #567;background:#0f141c;color:#fff;text-align:right"></label>').join('')
+ e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(340px,92vw);color:#eef;font-size:13px"><b style="font-size:16px">🛠 '+esc(n)+'님 재화·아이템 조절</b><p style="color:#9ab;margin:4px 0 8px">각 줄의 ＋/－ 버튼을 눌러 더할지 뺄지 고르고 숫자를 넣어 주세요. 비워 두면 그대로예요. 코인·강화석은 0 아래(빚)로도 내려가요. 나머지는 0 아래로 안 내려가요.</p>'
+ +ADJF.map(([k,l])=>'<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">'+l+'<span style="display:flex;gap:4px;align-items:center"><button type="button" id="adjs_'+k+'" data-s="1" onclick="adjSg(\''+k+'\')" style="width:40px;padding:5px 0;font-size:17px;font-weight:bold;background:#2a5a3a">＋</button><input id="adj_'+k+'" type="number" inputmode="numeric" min="0" placeholder="0" style="width:112px;padding:5px;border-radius:6px;border:1px solid #567;background:#0f141c;color:#fff;text-align:right"></span></label>').join('')
  +'<div style="display:flex;gap:8px;margin-top:10px"><button onclick="$(\'adjm\').style.display=\'none\'" style="flex:1">취소</button><button onclick="adjSend(\''+String(u).replace(/[^a-z0-9]/g,'')+'\',\''+esc(n).replace(/'/g,'')+'\')" style="flex:1;background:#7a5a10">보내기</button></div><p style="color:#889;font-size:11px;margin-top:8px">접속 중인 유저에게만 적용돼요.</p></div>';e.style.display='flex'}
-function adjSend(u,n){const d={};let any=0;for(const [k] of ADJF){const v=Math.trunc(+($('adj_'+k).value||0));if(v&&Number.isFinite(v)){d[k]=v;any=1}}
+function adjSg(k){const b=$('adjs_'+k);if(!b)return;const s=b.dataset.s=='1'?-1:1;b.dataset.s=String(s);b.textContent=s<0?'－':'＋';b.style.background=s<0?'#7a2a2a':'#2a5a3a'}
+function adjSend(u,n){const d={};let any=0;for(const [k] of ADJF){let v=Math.trunc(+($('adj_'+k).value||0));if($('adjs_'+k).dataset.s=='-1')v=-Math.abs(v);if(v&&Number.isFinite(v)){d[k]=v;any=1}}
  if(!any){toast('바꿀 값을 하나 이상 입력해 주세요','#ffb3b3');return}
  const sum=ADJF.filter(([k])=>d[k]).map(([k,l])=>l+' '+(d[k]>0?'+':'')+d[k].toLocaleString()).join(', ');
  if(!confirm(n+'님에게 적용할까요?\n'+sum))return;
@@ -2358,7 +2360,7 @@ function adjApply(d,self){const C=(v,a,b)=>Math.max(a,Math.min(b,v)),msg=[];
  for(const [k,l,mx] of ADJF){const v=Math.trunc(+d[k]||0);if(!v)continue;const b0=k=='xp'?null:(P[k]||0);
   if(k=='lv'){P.lv=C(P.lv+v,1,MAXLV);P.xp=Math.min(P.xp,need(P.lv)-1);if(P.lv>=MAXLV)P.xp=0}
   else if(k=='xp'){P.xp=Math.max(0,P.xp+v);while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3}if(P.lv>=MAXLV)P.xp=0}
-  else P[k]=C((P[k]||0)+v,0,mx);
+  else P[k]=C((P[k]||0)+v,(k=='gold'||k=='st')?-mx:0,mx);
   const dv=b0===null?v:(P[k]||0)-b0;if(dv||b0===null)msg.push(l+' '+(dv>0?'+':'')+dv.toLocaleString())}
  if(!msg.length)return;P.hp=Math.min(P.hp,MHP());try{save(1)}catch(e){}try{ren()}catch(e){}
  toast((self?'🛠 ':'👑 관리자가 조정했어요: ')+msg.join(', '),'#ffd34d');log('👑 관리자 조정: '+msg.join(', '),'#ffd34d')}
