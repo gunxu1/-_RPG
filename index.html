@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=140 */
-(function(){var MY=140;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=142 */
+(function(){var MY=142;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -387,7 +387,11 @@ B.push({n:'균열의 군주',e:'🌀',z:8,hp:600000,atk:700,sp:60,xp:200000,g:80
 /* v70: 사냥터 몬스터·필드 보스 체력·공격력 -15% (경험치·골드는 그대로) */D.concat(B).forEach(d=>{d.hp=Math.round(d.hp*.85);d.atk=Math.round(d.atk*.85)});
 const MAXLV=200;const need0=l=>Math.round(26*Math.pow(l,1.5)*(l>30?1+(l-30)*.015:1));/* v70: 만렙 200 · 150~200은 최고 효율(2배 물약·쉬지 않고 사냥)로도 30시간 이상 (총 약 52억) */const need=l=>l>=150?Math.round(18e6*Math.pow(1.06,l-150)):l>=100?Math.round(need0(l)*26.27*.7):l>=70?Math.round(need0(l)*10.76*.9*Math.pow(1.03,l-70)):need0(l); /* v30: 70~99 경험치 -10%, 100~150 -30% */
 const SM=[1,1.7,2,2.4,3.1,3.8,4.5,5.5,7,10];const iv=i=>Math.round(i.b*SM[i.g]*(1+i.e*.12));
-function JGX(){try{var PG=location.origin+location.pathname,L=String(new Error().stack||'').split('\n').filter(function(x){return /\S/.test(x)&&!/^\s*Error\b/.test(x)});for(var i=2;i<L.length;i++){var f=L[i];if(f.indexOf(PG)>=0)return false;if(/\(<anonymous>\)\s*$/.test(f)||/\(native\)\s*$/.test(f)||/\[native code\]/.test(f))continue;return true}return false}catch(e){return false}}
+const JGX=(function(){const ERR=Error,STR=String,RA=Reflect.apply,SPL=String.prototype.split,IDX=String.prototype.indexOf,RT=RegExp.prototype.test,PG=location.origin+location.pathname,R1=/\(<anonymous>\)\s*$|\(native\)\s*$|\[native code\]/,R2=/at (HTML\w*|Window|SVG\w*|Document)\.on\w+ \(|^\s*on\w+@/,R3=/\S/,R4=/^\s*Error\b/;
+try{Object.defineProperty(ERR,'prepareStackTrace',{get:function(){return undefined},set:function(){},configurable:false})}catch(e){}
+try{Object.defineProperty(ERR,'stackTraceLimit',{value:30,writable:false,configurable:false})}catch(e){}
+return function(){try{const A=RA(SPL,STR(new ERR().stack||''),['\n']),L=[];for(let i=0;i<A.length;i++){const x=A[i];if(RA(RT,R3,[x])&&!RA(RT,R4,[x]))L[L.length]=x}
+ if(L.length<3)return true;for(let i=2;i<L.length;i++){const f=L[i];if(RA(RT,R2,[f]))return true;if(RA(IDX,f,[PG])>=0)return false;if(RA(RT,R1,[f]))continue;return true}return true}catch(e){return true}}})();
 const mk=(t,g,b,l)=>JGX()?null:({t,g,b,l,e:0});
 const nm=i=>G[i.g]+' '+i.t+(i.e?' +'+i.e:'');
 const val=i=>Math.max(1,Math.round(SV[i.g]*(1+i.b/40)));
@@ -1083,7 +1087,8 @@ tryN()})}
 const CB={},CH=[],KN={};
 /* ===== 관리자 (서명 검증) ===== */
 const ADM_PUB={"kty": "EC", "crv": "P-256", "x": "gqxhfKUsEIXQRPaG9WXD6HGKenRPXGp7a9I0YlsGosY", "y": "FBdIc3lqq8BUANvA2JIZ240SyiKPAAnxhCDBJPnyGJk"},ADM_ENC={"s": "0UECoxrBbFJ/i1t3toBOPA==", "i": "61WA2Q5cQ95a8Zy9", "c": "5mTSimucWU4J1QVTlYOAUnHo691i9Q+8rRFtHEkUxGoktR79byoUbfDGuDGUbzY4Kh0HxNrknJFMQLRYs+41hUBMz0ymcDiAJrmcmiQHsvF7zVDC4XlRPiTNzeHhVnV2CVRulJdU+HsJQRUedF3E0VmiUOi8OTwEup5qIeyzfWZ9vHCZWPm8JnIwC/AwbFCYcXb7iqrAl3BzAnx4jZycTQIH8q8kQlCfOKXTMTwUUETkJnN9eRQg0I/N2Fs/mTzhiMZA/VmnP8bTH0+MmOivBfuYToYFuQoGE+Prs8sf"};
-let ADM=0,ADMK=null,ADMV={},ADMSEEN=new Set(),admJoined=0,ADMPK=null;const ATI_N='관리자';
+let ADMV={},ADMSEEN=new Set(),admJoined=0,ADMPK=null;const ATI_N='관리자';
+(function(){let a=0,k=null;Object.defineProperty(window,'ADM',{configurable:false,enumerable:true,get:function(){return a},set:function(v){if(JGX())return;a=v}});Object.defineProperty(window,'ADMK',{configurable:false,enumerable:true,get:function(){return k},set:function(v){if(JGX())return;k=v}})})();
 const ub=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),bu=a=>btoa(String.fromCharCode(...new Uint8Array(a)));
 async function admPub(){if(!ADMPK)ADMPK=await crypto.subtle.importKey('jwk',ADM_PUB,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);return ADMPK}
 async function admSet(jwk){const k=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);const t=new TextEncoder().encode('jg-adm-check'),sg=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,t);if(!await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},await admPub(),sg,t))throw 0;ADMK=k;ADM=1}
@@ -1107,7 +1112,7 @@ function admAllT(){if(!ADM)return;let n=0;TT.forEach((t,k)=>{if(!P.tt.own.includ
 function admInf(){if(!ADM)return;P.inf=P.inf?0:1;if(P.inf)admInfTick();save();toast(P.inf?'♾️ 무한 모드 ON':'무한 모드 OFF','#ffd700');ren()}
 function admInfTick(){if(!ADM||!P||!P.inf)return;P.gold=Math.max(P.gold,999999999);P.st=Math.max(P.st,999999);P.pot=99;P.bfp=Math.max(P.bfp||0,99);P.prot=Math.max(P.prot||0,999);LGd=P.gold}
 setInterval(admInfTick,400);
-function admGive(){if(!ADM||JGX())return;const g=+$('agG').value,t=$('agT').value,e=+$('agE').value,ts=t=='*'?['검','도끼','망치','갑옷','투구','신발']:[t];const cap=30+(P.bx||0);if(P.inv.length+ts.length>cap){toast('🎒 가방 공간이 부족해요 ('+(cap-P.inv.length)+'칸 남음)','#ffb3b3');return}
+function admGive(){if(!ADM)return;const g=+$('agG').value,t=$('agT').value,e=+$('agE').value,ts=t=='*'?['검','도끼','망치','갑옷','투구','신발']:[t];const cap=30+(P.bx||0);if(P.inv.length+ts.length>cap){toast('🎒 가방 공간이 부족해요 ('+(cap-P.inv.length)+'칸 남음)','#ffb3b3');return}
  for(const ty of ts){const it=mk(ty,g,Math.round(rnd(6,10)+9*9+12),1);it.e=e;P.inv.push(it);P.top=Math.max(P.top||0,g)}save();toast('🎁 '+G[g]+' '+(t=='*'?'6부위':t)+' +'+e+' 지급 완료 (가방 확인)',GC[g]);ren()}
 function admRestore(){if(!ADM)return;const v=id=>{const e=$(id);return e&&e.value!==''?Math.max(0,Math.floor(+e.value)):null};const L=v('arL'),G2=v('arG'),S=v('arS'),Pr=v('arP');if(L!=null){const nl=Math.max(1,Math.min(MAXLV,L));const used=(P.pa||0)+(P.ph||0)+(P.pd||0)+(P.pcr||0);P.lv=nl;P.xp=0;P.pts=Math.max(0,(nl-1)*3-used)}if(G2!=null)P.gold=G2;if(S!=null)P.st=S;if(Pr!=null)P.prot=Math.min(4999,Pr);P.hp=MHP();save();tck();toast('🛠 복구 적용: Lv '+P.lv+' · 💰'+P.gold.toLocaleString()+' · 💎'+P.st+' · 🛡️'+(P.prot||0),'#ffd34d');ren()}
 /* ===== v59: 관리자 전용 접속자 게시판 =====
@@ -1955,7 +1960,7 @@ function dgReward(n){const g=DGG[n-1],x=Math.round(need(Math.min(P.lv,149))*(.15
  log(ROM[n-1]+'단계 돌파! +'+g+'g, +'+x+'xp, 💎+'+sn+', 전리품: '+DS[n-1].tr,'#ffd700');toast('🏆 '+ROM[n-1]+'단계 돌파! 💰'+g+' · 💎'+sn+' · 🎖 '+DS[n-1].tr,'#ffd34d');burst(P.x,P.y,'#ffd700',60,400);[392,523,659,784].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.08),i*90));bskRoll(n);save();tck()}
 /* ===================== 파티 던전 ===================== */
 const PTY={me:null,list:{},adT:0,stT:0,dq:[],mid:0,rep:{},lastSt:0,dead:{},ui:0};
-const ptMult=n=>n<=1?1:+(1.9*(n-1)).toFixed(1),ptAtk=n=>1+.3*(n-1);/* v48: 파티 보스 공격력 1명당 +30% */
+const ptMult=n=>[1,1,1.9,2.8,3.6][Math.max(1,Math.min(4,n|0))],/* v142: 1명 1 · 2명 1.9 · 3명 2.8 · 4명 3.6 */ptAtk=n=>1+.3*(n-1);/* v48: 파티 보스 공격력 1명당 +30% */
 function ptSend(o){if(RM)RM.emit('pt',o).catch(()=>{})}
 function ptMine(){return{p:RM?RM.me:'me',n:String(P.nick||'모험가').slice(0,12),lv:P.lv,c:P.cls||''}}
 function ptIn(){return PTY.me&&DG&&DG.pt}
@@ -2110,14 +2115,15 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-21',v:'v138',lab:'',t:'🆕 12월 21일 업데이트',pages:[
+{day:'2026-12-21',v:'v142',lab:'',t:'🆕 12월 21일 업데이트',pages:[
  {h:'🛠 수정',items:[
  ['☁️','서버 저장 수정','레벨이 빨리 오르거나 코인을 많이 벌면 서버 저장이 막혀, 다시 접속할 때 기록이 되돌아가던 문제 수정'],
  ['⚠️','저장 알림','서버 저장이 계속 안 되면 화면에 알려 줘요'],
  ['🌐','온라인 서버 통일','모두 같은 온라인 서버에 연결돼요 · 순위표·명예의 전당·채팅에서 일부 유저가 안 보이던 문제 수정']]},
  {h:'⚖️ 밸런스',items:[
  ['📜','퀘스트 보상 조정','퀘스트 경험치 보상이 1/3로, 코인 보상이 조금(20%) 줄었어요'],
- ['🏹','궁수 강화','궁수의 모든 공격 피해가 1.5배로 올랐어요 (기본 공격·스킬 모두) · 연속 사격 화살 3발 → 7발']]},
+ ['🏹','궁수 강화','궁수의 모든 공격 피해가 1.5배로 올랐어요 (기본 공격·스킬 모두) · 연속 사격 화살 3발 → 7발'],
+ ['🏰','파티 던전 난이도','보스·몬스터 체력 배율: 2명 ×1.9 · 3명 ×2.8 · 4명 ×3.6 (3·4명 파티가 쉬워졌어요)']]},
  {h:'✨ 편의',items:[
  ['🔴','퀘스트 알림','받을 수 있는 퀘스트 보상이 있으면 오른쪽 📜 퀘스트 버튼에 빨간 점이 떠요']]}]},
 {day:'2026-12-20',v:'v129',lab:'',t:'🆕 12월 20일 업데이트',pages:[
@@ -3046,9 +3052,11 @@ setInterval(function(){try{var b=document.getElementById('qbtn');if(!b)return;va
 /* v139: 조작 방지 — 개발자 도구 콘솔 등 게임 밖에서 캐릭터·장비 값을 바꾸면 막고 '조작 의심'으로 기록 */
 (function(){var GD=new WeakMap();
 function hit(k){try{if(!P||!P.tt)return;P.tt.sx=(P.tt.sx||0)+1;P.tt.sxk=String(k).slice(0,10);P.tt.sxt=Date.now();if(RM&&RM.hb)RM.hb(hbMe())}catch(e){}}
+var PX=new WeakSet();
+function wrapA(a){if(!Array.isArray(a)||PX.has(a))return a;var p=new Proxy(a,{set:function(t,k,val){if(JGX()){hit('inv');return true}return Reflect.set(t,k,val)},deleteProperty:function(t,k){if(JGX()){hit('inv');return true}return Reflect.deleteProperty(t,k)},defineProperty:function(t,k,d){if(JGX()){hit('inv');return true}return Reflect.defineProperty(t,k,d)}});PX.add(p);return p}
 function guard(o,keys){if(!o||typeof o!=='object')return;var done=GD.get(o);if(!done){done={};GD.set(o,done)}
- keys.forEach(function(k){if(done[k])return;var d=Object.getOwnPropertyDescriptor(o,k);if(!d||!('value' in d)||!d.configurable)return;var v=d.value;done[k]=1;
-  Object.defineProperty(o,k,{enumerable:true,configurable:false,get:function(){return v},set:function(n){if(JGX()){hit(k);return}v=n}})})}
+ keys.forEach(function(k){if(done[k])return;var d=Object.getOwnPropertyDescriptor(o,k);if(!d||!('value' in d)||!d.configurable)return;var W=k==='inv'?wrapA:function(x){return x};var v=W(d.value);done[k]=1;
+  Object.defineProperty(o,k,{enumerable:true,configurable:false,get:function(){return v},set:function(n){if(JGX()){hit(k);return}v=W(n)}})})}
 var PK=['gold','st','lv','xp','prot','pts','pot','pot2','ctk','bfp','mcb','w','a','h','f','inv','bx','ban'],IK=['g','e','t','b','l'],MK=['block','hunt','fake','next','ints'];
 function sweep(){try{if(typeof started==='undefined'||!started||!P)return;guard(P,PK);if(P.tt){if(P.tt.sx==null)P.tt.sx=0;guard(P.tt,['sx','adx'])}
  [P.w,P.a,P.h,P.f].concat(P.inv||[]).forEach(function(i){guard(i,IK)});if(typeof MC!=='undefined')guard(MC,MK)}catch(e){}}
@@ -3069,7 +3077,7 @@ function accDel(o){if(JGX())return;try{
  if(!(window.FB&&FB.user)){done();return}
  let n=0;const tryS=()=>{FB.last=0;FB.wait=0;FB.busy=0;fbSave(1,1).then(ok=>{if(ok)done();else if(++n<20)setTimeout(tryS,5000);else{const d=document.getElementById('delst');if(d)d.textContent='서버 정리가 늦어지고 있어요. 새로고침해 주세요'}})};tryS();
 }catch(x){console.error(x)}}
-async function punQuick(u,n,k){if(!ADM||JGX())return;u=String(u||'');if(!PUN_RE.test(u))return;
+async function punQuick(u,n,k){if(!ADM)return;u=String(u||'');if(!PUN_RE.test(u))return;
  const what=k==='del'?'캐릭터 삭제 (레벨·장비·코인 전부 처음으로)':'영구 정지 (접속 차단)';
  if(!confirm(n+'님을 '+what+'할까요?'))return;const m=prompt('사유를 적어 주세요 (유저에게 보여요, 비워도 돼요)','')||'';
  if(!confirm('정말 진행할까요? 이건 아주 강한 조치예요.\n\n'+n+' · '+what+(m?'\n사유: '+m:'')))return;
