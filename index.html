@@ -244,7 +244,7 @@ button{touch-action:manipulation}
 @media(max-height:620px){.ntb{padding:10px}.ntb h2{font-size:18px}.ntd{margin:2px 0 6px}.nti{padding:4px 8px;margin:3px 0;font-size:13px}.ntf{margin-top:6px}.ntf button{padding:10px}}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="tp"><button onclick="tc()">💬<small>채팅</small></button><button onclick="op(1)">🎒<small>가방</small></button><button onclick="op(2)">🛒<small>상점</small></button><button onclick="op(4)">📜<small>퀘스트</small></button><button onclick="op(5)">🏅<small>칭호</small></button><button onclick="op(6)">🔨<small>대장간</small></button><button id="trbtn" onclick="trOpen()">🤝<small>거래소</small></button><button onclick="op(7)">⚙️<small>설정</small></button></div><div id="et" onclick="plOpen()" title="접속자 목록"></div><div id="pl" onclick="if(event.target===this)plClose()"><div class="plb" id="plb"></div></div><div id="dgm" onclick="if(event.target===this)dgClose()"><div class="plb" id="dgmb"></div></div>
+<div id="tp"><button onclick="tc()">💬<small>채팅</small></button><button onclick="op(1)">🎒<small>가방</small></button><button onclick="op(2)">🛒<small>상점</small></button><button id="qbtn" onclick="op(4)" style="position:relative">📜<small>퀘스트</small></button><button onclick="op(5)">🏅<small>칭호</small></button><button onclick="op(6)">🔨<small>대장간</small></button><button id="trbtn" onclick="trOpen()">🤝<small>거래소</small></button><button onclick="op(7)">⚙️<small>설정</small></button></div><div id="et" onclick="plOpen()" title="접속자 목록"></div><div id="pl" onclick="if(event.target===this)plClose()"><div class="plb" id="plb"></div></div><div id="dgm" onclick="if(event.target===this)dgClose()"><div class="plb" id="dgmb"></div></div>
 <div id="cb"><div id="chh"><div style="color:#888">채팅 기록이 여기에 표시돼요</div></div><input id="ci" maxlength="60" placeholder="채팅" onkeydown="ciKey(event)"><button onclick="sendc()">전송</button></div>
 <div id="lg"></div><button id="tpb" onclick="tpOpen()"></button><button id="homb" onclick="goHome()">🏠 로비</button><div id="tpm" onclick="if(event.target===this)tpClose()"><div class="tpw"></div></div><button id="dgb" onclick="dgOpen()">🏰 종결의 던전 입장</button><div id="mc"><div class="mcb"></div></div><button id="mcban" onclick="mcStart('다시 확인')">🤖 자동사냥 확인이 필요해요 · 눌러서 확인<br><small>확인 전까지 사냥 보상(경험치·골드·강화석)이 멈춰요</small></button><div id="hof" onclick="lbTab=HOF.i;op(8)"></div><div id="toast"></div><div id="cls"></div><div id="ntc"></div><div id="cfm"></div>
 <div id="fg"><div class="fh"><b>🔨 대장간</b><button onclick="F.tab='forge';fRen()">⚔️ 장비</button><button onclick="F.tab='log';fRen()">기록</button><button onclick="op(0)">닫기 ✕</button></div>
@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=131 */
-(function(){var MY=131;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=135 */
+(function(){var MY=135;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -1269,17 +1269,17 @@ const SL=t=>({갑옷:'a',투구:'h',신발:'f'})[t]||'w',SPD=()=>P.f?Math.min(.5
 const QK=[30,40,50,60,80,100,120,150,180,200];
 const qTier=()=>Math.max(0,Math.min(NZ-1,zmax()));
 function gpk(z){const L=D.filter(d=>d.z===z);return Math.max(1,Math.round(L.reduce((a,d)=>a+d.g*ZG[z]*GOLDM,0)/(L.length||1)))}
-const qxp=f=>P.lv>=MAXLV?0:Math.round(need(P.lv)*f);
+const qxp=f=>P.lv>=MAXLV?0:Math.round(need(P.lv)*f/3);
 function QD(){const t=P.q.t??qTier(),g=gpk(t),L=[
  {id:'d1',n:'몬스터 '+QK[t]+'마리 처치',w:()=>P.q.k,m:QK[t],xf:.1,g:g*QK[t]*.6},
  {id:'d2',n:'필드 보스 '+(t<3?1:t<7?2:3)+'마리 처치',w:()=>P.q.b,m:t<3?1:t<7?2:3,xf:.15,g:g*45*(t<3?1:t<7?2:3)},
  {id:'d3',n:'아이템 '+(5+t*2)+'개 획득',w:()=>P.q.i,m:5+t*2,xf:.05,g:g*20},
  P.lv>=5?{id:'d4',n:'던전 단계 '+(t<4?3:t<8?6:10)+'번 돌파',w:()=>P.q.dg||0,m:t<4?3:t<8?6:10,xf:.12,g:g*40,st:10+t*6}:{id:'d4',n:'지역 2곳 방문',w:()=>P.q.z.length,m:2,xf:.08,g:g*10},
  {id:'d5',n:'사냥으로 강화석 '+Math.max(5,Math.round(Math.min(10,SDR[t]*2)*QK[t]*.8))+'개 모으기',w:()=>P.q.s||0,m:Math.max(5,Math.round(Math.min(10,SDR[t]*2)*QK[t]*.8)),xf:.05,g:g*10,st:Math.max(3,Math.round(Math.min(10,SDR[t]*2)*QK[t]*.3))}];
- L.forEach(q=>{q.d=1;q.g=Math.round(q.g)});return L}
+ L.forEach(q=>{q.d=1;q.g=Math.round(q.g*.8)});return L}
 const QC=[['kill','몬스터 {m}마리 처치 (누적)',()=>tk(),[200,1000,5000,20000,50000,150000,400000]],['boss','필드 보스 {m}마리 처치 (누적)',()=>P.bc||0,[5,30,100,300,1000,3000]],['item','아이템 {m}개 획득 (누적)',()=>P.ic||0,[100,500,2000,8000,20000]],['zone','지역 {m}곳 탐험',()=>P.zv.length,[4,10]],['lv','레벨 {m} 달성',()=>P.lv,[15,30,50,75,100,125,150,175,200]],['dgmax','던전 {r}단계 돌파',()=>P.tt.dmax||0,[3,6,9,12,13,14,15]],['dgclr','던전 단계 {m}번 돌파 (누적)',()=>P.tt.dg||0,[10,50,200,1000,3000]]];
 function QN(){const t=qTier(),g=gpk(t),out=[];for(const [c,nm,w,S] of QC){let i=0;while(i<S.length&&P.q.c[c+i])i++;if(i>=S.length){out.push({id:c+'_done',n:nm.replace('{m}',S[S.length-1].toLocaleString()).replace('{r}',ROM[S[S.length-1]-1]||'')+' — 모두 완료 🎉',w:()=>1,m:1,xf:0,g:0,done:1});continue}
- const dg=c=='dgmax'||c=='dgclr';out.push({id:c+i,n:nm.replace('{m}',S[i].toLocaleString()).replace('{r}',ROM[S[i]-1]||S[i])+' · '+(i+1)+'/'+S.length+'단계',w,m:S[i],xf:.25+.1*i,g:Math.round(g*(120+80*i)*(dg?1.5:1)),st:Math.round((10+t*4)*(i+1)*(dg?2:1))})}return out}
+ const dg=c=='dgmax'||c=='dgclr';out.push({id:c+i,n:nm.replace('{m}',S[i].toLocaleString()).replace('{r}',ROM[S[i]-1]||S[i])+' · '+(i+1)+'/'+S.length+'단계',w,m:S[i],xf:.25+.1*i,g:Math.round(g*(120+80*i)*(dg?1.5:1)*.8),st:Math.round((10+t*4)*(i+1)*(dg?2:1))})}return out}
 function qMig(){if(P.q.mg)return;const M={n1:'kill0',n2:'kill1',n3:'boss0',n4:'boss1',n5:'item0',n6:'zone0',n7:'zone1',n8:'lv0'};for(const k in M)if(P.q.c[k])P.q.c[M[k]]=1;P.q.mg=1}
 
 function qk(m){P.q.k++;if(m.boss){P.q.b++;P.bc=(P.bc||0)+1}}
@@ -2109,10 +2109,14 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-21',v:'v130',lab:'',t:'🆕 12월 21일 업데이트',pages:[
+{day:'2026-12-21',v:'v134',lab:'',t:'🆕 12월 21일 업데이트',pages:[
  {h:'🛠 수정',items:[
  ['☁️','서버 저장 수정','레벨이 빨리 오르거나 코인을 많이 벌면 서버 저장이 막혀, 다시 접속할 때 기록이 되돌아가던 문제 수정'],
- ['⚠️','저장 알림','서버 저장이 계속 안 되면 화면에 알려 줘요']]}]},
+ ['⚠️','저장 알림','서버 저장이 계속 안 되면 화면에 알려 줘요']]},
+ {h:'⚖️ 밸런스',items:[
+ ['📜','퀘스트 보상 조정','퀘스트 경험치 보상이 1/3로, 코인 보상이 조금(20%) 줄었어요']]},
+ {h:'✨ 편의',items:[
+ ['🔴','퀘스트 알림','받을 수 있는 퀘스트 보상이 있으면 오른쪽 📜 퀘스트 버튼에 빨간 점이 떠요']]}]},
 {day:'2026-12-20',v:'v129',lab:'',t:'🆕 12월 20일 업데이트',pages:[
  {h:'🔐 계정 로그인',items:[
  ['🔐','계정 로그인','시작 화면에서 구글 계정 또는 아이디·비밀번호로 로그인해요'],
@@ -2374,18 +2378,21 @@ const mxPres=()=>{const t=mxStat();return{s:t.s,d:t.d,q:t.q,v:t.v,sus:mxSus()?1:
 
 </script>
 <script>
+function rankBack(){try{localStorage.removeItem('jgadm')}catch(e){}try{ADM=0;ADMK=null;admSync()}catch(e){}if(P&&P.tt)P.tt.adx=0;try{lbPush.cl=0;lbLast=''}catch(e){}setTimeout(()=>{try{lbPush(1)}catch(e){}},1500)}
 /* ===== v104: 관리자 재화·아이템 조절 ===== */
 const ADJF=[['gold','💰 코인',1e13],['st','💎 강화석',1e9],['xp','✨ 경험치',1e12],['lv','⭐ 레벨',0],['pot','🧪 체력 포션',99],['bfp','💪 강화 물약',99],['prot','🛡️ 강화보호권',4999],['ctk','🎫 직업 변경권',99]];
 function adjOpen(u,n){if(!ADM)return;let e=$('adjm');if(!e){e=document.createElement('div');e.id='adjm';e.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center';document.body.appendChild(e)}
  e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(340px,92vw);color:#eef;font-size:13px"><b style="font-size:16px">🛠 '+esc(n)+'님 재화·아이템 조절</b><p style="color:#9ab;margin:4px 0 8px">각 줄의 ＋/－ 버튼을 눌러 더할지 뺄지 고르고 숫자를 넣어 주세요. 비워 두면 그대로예요. 코인·강화석은 0 아래(빚)로도 내려가요. 나머지는 0 아래로 안 내려가요.</p>'
  +ADJF.map(([k,l])=>'<label style="display:flex;justify-content:space-between;align-items:center;margin:4px 0">'+l+'<span style="display:flex;gap:4px;align-items:center"><button type="button" id="adjs_'+k+'" data-s="1" onclick="adjSg(\''+k+'\')" style="width:40px;padding:5px 0;font-size:17px;font-weight:bold;background:#2a5a3a">＋</button><input id="adj_'+k+'" type="number" inputmode="numeric" min="0" placeholder="0" style="width:112px;padding:5px;border-radius:6px;border:1px solid #567;background:#0f141c;color:#fff;text-align:right"></span></label>').join('')
+ +'<label style="display:flex;gap:6px;align-items:center;margin:10px 0 0;color:#9fdcff"><input type="checkbox" id="adj_rx"> 🏆 순위표 복귀 (관리자 기록·권한 해제)</label>'
  +'<div style="margin:10px 0 4px;padding-top:8px;border-top:1px solid #456"><b>🎁 장비 지급</b><div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:6px"><select id="adjG" style="flex:1 1 100%"><option value="">지급 안 함</option>'+G.map((nm,g)=>'<option value="'+g+'">'+nm+'</option>').join('')+'</select><select id="adjT" style="flex:1">'+['검','도끼','망치','갑옷','투구','신발'].map(t=>'<option>'+t+'</option>').join('')+'<option value="*">6부위 전부</option></select><select id="adjE" style="flex:1">'+Array.from({length:22},(_,e)=>'<option value="'+e+'">+'+e+'</option>').join('')+'</select></div></div>'
  +'<div style="display:flex;gap:8px;margin-top:10px"><button onclick="$(\'adjm\').style.display=\'none\'" style="flex:1">취소</button><button onclick="adjSend(\''+String(u).replace(/[^a-z0-9]/g,'')+'\',\''+esc(n).replace(/'/g,'')+'\')" style="flex:1;background:#7a5a10">보내기</button></div><p style="color:#889;font-size:11px;margin-top:8px">접속 중인 유저에게만 적용돼요.</p></div>';e.style.display='flex'}
 function adjSg(k){const b=$('adjs_'+k);if(!b)return;const s=b.dataset.s=='1'?-1:1;b.dataset.s=String(s);b.textContent=s<0?'－':'＋';b.style.background=s<0?'#7a2a2a':'#2a5a3a'}
 function adjSend(u,n){const d={};let any=0;for(const [k] of ADJF){let v=Math.trunc(+($('adj_'+k).value||0));if($('adjs_'+k).dataset.s=='-1')v=-Math.abs(v);if(v&&Number.isFinite(v)){d[k]=v;any=1}}
  const ig=$('adjG')?$('adjG').value:'';if(ig!==''){d.it={g:+ig,t:$('adjT').value,e:+$('adjE').value};any=1}
+ if($('adj_rx')&&$('adj_rx').checked){d.rx=1;any=1}
  if(!any){toast('바꿀 값을 하나 이상 입력해 주세요','#ffb3b3');return}
- const sum=ADJF.filter(([k])=>d[k]).map(([k,l])=>l+' '+(d[k]>0?'+':'')+d[k].toLocaleString()).concat(d.it?['🎁 '+G[d.it.g]+' '+(d.it.t=='*'?'6부위':d.it.t)+' +'+d.it.e]:[]).join(', ');
+ const sum=ADJF.filter(([k])=>d[k]).map(([k,l])=>l+' '+(d[k]>0?'+':'')+d[k].toLocaleString()).concat(d.it?['🎁 '+G[d.it.g]+' '+(d.it.t=='*'?'6부위':d.it.t)+' +'+d.it.e]:[]).concat(d.rx?['🏆 순위표 복귀']:[]).join(', ');
  if(!confirm(n+'님에게 적용할까요?\n'+sum))return;
  if(u===P.uid){adjApply(d,1);$('adjm').style.display='none';return}
  admSend({k:'adj',u,d,id:Math.random().toString(36).slice(2,10)}).then(ok=>{toast(ok?'🛠 '+n+'님에게 보냈어요: '+sum:'⚠️ 전송 실패 (온라인 연결 확인)',ok?'#ffd34d':'#ffb3b3');if(ok)$('adjm').style.display='none'})}
@@ -2397,6 +2404,7 @@ function adjApply(d,self){const C=(v,a,b)=>Math.max(a,Math.min(b,v)),msg=[];
   const dv=b0===null?v:(P[k]||0)-b0;if(dv||b0===null)msg.push(l+' '+(dv>0?'+':'')+dv.toLocaleString())}
  const it=d.it;if(it&&typeof it==='object'){const g=Math.trunc(+it.g),e=Math.trunc(+it.e),TS=['검','도끼','망치','갑옷','투구','신발'],ts=it.t==='*'?TS:TS.includes(it.t)?[it.t]:[];
   if(g>=0&&g<G.length&&e>=0&&e<=21&&ts.length){for(const ty of ts){const x=mk(ty,g,Math.round(rnd(6,10)+zmax()*9),ZL[zmax()]);x.e=e;P.inv.push(x);P.top=Math.max(P.top||0,g)}msg.push('🎁 '+G[g]+' '+(it.t==='*'?'6부위':it.t)+' +'+e+' 지급 (가방 확인)')}}
+ if(d.rx&&!self){rankBack();msg.push('🏆 순위표에 다시 올라가요')}
  if(!msg.length)return;P.hp=Math.min(P.hp,MHP());try{save(1)}catch(e){}try{ren()}catch(e){}
  toast((self?'🛠 ':'👑 관리자가 조정했어요: ')+msg.join(', '),'#ffd34d');log('👑 관리자 조정: '+msg.join(', '),'#ffd34d')}
 function adjRecv(o){if(!o||o.u!==P.uid||!started||!o.d||typeof o.d!=='object')return;if(o.id){P.adjIds=Array.isArray(P.adjIds)?P.adjIds:[];if(P.adjIds.includes(o.id))return;P.adjIds.push(o.id);if(P.adjIds.length>40)P.adjIds.shift()}adjApply(o.d,0)}
@@ -2433,13 +2441,14 @@ function punApply(o){const lines=[],I=(v,a,b)=>{v=Math.trunc(+v);return Number.i
   lines.push('장비 삭제: 가방 '+nb+'개'+(nw?' · 착용 중 '+nw+'개':'')+' ('+names.slice(0,5).join(', ')+(names.length>5?' 외 '+(names.length-5)+'개':'')+')')}
  if(o.ab){mxG().ab=1;try{mxBan()}catch(e){}lines.push('보상 정지')}
  if(o.it&&typeof o.it==='object'){const n0=P.inv.length;adjApply({it:o.it},0);if(P.inv.length>n0)lines.push('🎁 장비 지급: '+G[Math.trunc(+o.it.g)]+' '+(o.it.t==='*'?'6부위':o.it.t)+' +'+Math.trunc(+o.it.e)+' (가방 확인)')}
- const gift=!!o.it&&!o.d&&!o.ab&&!o.r&&!(Array.isArray(o.x)&&o.x.length);
+ if(o.rx){rankBack();lines.push('🏆 순위표에 다시 올라가요')}
+ const gift=!!(o.it||o.rx)&&!o.d&&!o.ab&&!o.r&&!(Array.isArray(o.x)&&o.x.length);
  P.hp=Math.min(P.hp,MHP())||MHP();try{save(1)}catch(e){}try{ren()}catch(e){}
  const why=String(o.m||'').slice(0,40);
  lines.forEach(t=>log((gift?'🎁 관리자 보상: ':'👑 관리자 조치: ')+t,gift?'#8f8':'#ffb3b3'));try{chAdd('',gift?'🎁 관리자 보상이 지급됐어요':'👑 관리자 조치가 적용됐어요',0,1)}catch(e){}
  big=gift?{s:'🎁 관리자 보상이 도착했어요',c:'#8f8',t:4}:{s:'⚠️ 관리자 조치가 적용됐어요',c:'#ffb3b3',t:4};
  let w=$('punm');if(!w){w=document.createElement('div');w.id='punm';w.style.cssText='position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center';document.body.appendChild(w)}
- if(gift){w.innerHTML='<div style="background:#16281a;border:2px solid #8f8;border-radius:14px;padding:16px;width:min(340px,92vw);color:#efe;font-size:13px"><b style="font-size:17px">🎁 관리자 보상 안내</b>'+(why?'<p style="margin:8px 0 4px;color:#cfc">사유: '+esc(why)+'</p>':'')+'<div style="margin:8px 0;line-height:1.7">'+lines.map(t=>'• '+esc(t)).join('<br>')+'</div><button onclick="$(\'punm\').style.display=\'none\'" style="width:100%;margin-top:6px">확인</button></div>';w.style.display='flex';return}
+ if(gift){w.innerHTML='<div style="background:#16281a;border:2px solid #8f8;border-radius:14px;padding:16px;width:min(340px,92vw);color:#efe;font-size:13px"><b style="font-size:17px">🎁 관리자 안내</b>'+(why?'<p style="margin:8px 0 4px;color:#cfc">사유: '+esc(why)+'</p>':'')+'<div style="margin:8px 0;line-height:1.7">'+lines.map(t=>'• '+esc(t)).join('<br>')+'</div><button onclick="$(\'punm\').style.display=\'none\'" style="width:100%;margin-top:6px">확인</button></div>';w.style.display='flex';return}
  w.innerHTML='<div style="background:#2a1a1a;border:2px solid #ff8a8a;border-radius:14px;padding:16px;width:min(340px,92vw);color:#fee;font-size:13px"><b style="font-size:17px">⚠️ 관리자 조치 안내</b>'+(why?'<p style="margin:8px 0 4px;color:#ffd0d0">사유: '+esc(why)+'</p>':'')+'<div style="margin:8px 0;line-height:1.7">'+(lines.length?lines.map(t=>'• '+esc(t)).join('<br>'):'• 적용된 변경이 없어요')+'</div><p style="color:#c99;font-size:12px">억울한 점이 있으면 관리자에게 문의해 주세요.</p><button onclick="$(\'punm\').style.display=\'none\'" style="width:100%;margin-top:6px">확인</button></div>';w.style.display='flex'}
 setInterval(()=>{try{if(started&&RM&&RM.punSub&&P&&P.uid&&window._psu!==RM){if(RM.punSub(P.uid))window._psu=RM}}catch(e){}},1500);
 
@@ -2471,6 +2480,7 @@ function punOpen(u,n){if(!ADM)return;u=String(u||'');if(!PUN_RE.test(u)){toast('
 <div style="${sec}">💰 재화 · 레벨 (－를 눌러 빼기)</div>
 ${row('gold','💰 코인')}${row('st','💎 강화석')}${row('lv','⭐ 레벨')}
 <label style="display:flex;gap:6px;align-items:center;margin:8px 0 0"><input type="checkbox" id="pn_ab"> ⛔ 보상 정지도 함께 걸기</label>
+<label style="display:flex;gap:6px;align-items:center;margin:6px 0 0;color:#9fdcff"><input type="checkbox" id="pn_rx"> 🏆 순위표 복귀 (관리자 기록·권한 해제)</label>
 <div style="${sec}">🗡 장비 삭제 · 규칙 (가방·착용 모두 찾아서 지워요)</div>
 <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="pn_ru"> 규칙으로 삭제 사용</label>
 <div style="margin:6px 0;line-height:1.9">${PT.map(t=>`<label style="margin-right:8px;white-space:nowrap"><input type="checkbox" class="pnt" value="${t}"> ${t}</label>`).join('')}</div>
@@ -2493,6 +2503,7 @@ async function punSend(){const w=$('punw');if(!w)return;const u=w.dataset.u,n=w.
  const d={};for(const k of ['gold','st','lv']){const v=I(k);if(v)d[k]=v}
  if(Object.keys(d).length){o.d=d;sm.push(...[['gold','코인'],['st','강화석'],['lv','레벨']].filter(([k])=>d[k]).map(([k,l])=>l+' '+(d[k]>0?'+':'')+d[k].toLocaleString()))}
  if($('pn_ab').checked){o.ab=1;sm.push('보상 정지')}
+ if($('pn_rx')&&$('pn_rx').checked){o.rx=1;sm.push('🏆 순위표 복귀')}
  if($('pn_ru').checked){const t=[...document.querySelectorAll('.pnt:checked')].map(c=>c.value),g=+$('pn_rg').value,e=Math.max(0,Math.trunc(+$('pn_re').value||0)),nn=Math.max(0,Math.trunc(+$('pn_rn').value||0));
   if(!t.length&&!g&&!e){toast('삭제 조건을 하나 이상 정해 주세요 (종류·등급·강화)','#ffb3b3');return}
   o.r={t,g,e,n:nn,w:$('pn_rw').checked?1:0};sm.push('장비 삭제 규칙: '+(t.length?t.join('·'):'모든 종류')+(g?' · '+G[g]+' 이상':'')+(e?' · +'+e+' 이상':'')+(nn?' · 최대 '+nn+'개':' · 해당하는 모두')+(o.r.w?' · 착용 포함':' · 가방만'))}
@@ -2510,10 +2521,13 @@ function punCancel(){const w=$('punw');if(!w)return;if(!confirm(w.dataset.n+'님
 (function(){const st=document.createElement('style');st.textContent='#punw,#punw *,#adjm,#adjm *,#punf,#punf *{touch-action:pan-y}#punw,#adjm,#punf{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#punm,#punm *{touch-action:manipulation}';document.head.appendChild(st)})();
 const pfAgo=ts=>{const s=Math.max(0,(Date.now()-ts)/1000);return s<90?'방금':s<3600?Math.floor(s/60)+'분 전':s<86400?Math.floor(s/3600)+'시간 전':Math.floor(s/86400)+'일 전'};
 function punFind(){if(!ADM)return;let e=$('punf');if(!e){e=document.createElement('div');e.id='punf';e.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:10px 0';document.body.appendChild(e)}
- e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(360px,94vw);color:#eef;font-size:13px;margin:auto 0"><b style="font-size:16px">🔎 유저 찾기 · 처벌 예약</b><p style="color:#9ab;margin:4px 0 8px">랭킹에 기록이 있는 유저는 <b>지금 접속하지 않아도</b> 찾을 수 있어요. 유저를 누르면 처벌 예약 창이 열려요.</p><input id="pf_q" placeholder="닉네임 일부 (비우면 최근 기록 순)" maxlength="12" oninput="punFindList()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #567;background:#0f141c;color:#fff;box-sizing:border-box;user-select:text;-webkit-user-select:text"><div id="pf_l" style="margin-top:8px"></div><button onclick="$(\'punf\').style.display=\'none\'" style="width:100%;margin-top:8px">닫기</button></div>';e.style.display='flex';punFindList()}
+ e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(360px,94vw);color:#eef;font-size:13px;margin:auto 0"><b style="font-size:16px">🔎 유저 찾기 · 처벌 예약</b><p style="color:#9ab;margin:4px 0 8px">랭킹에 기록이 있는 유저는 <b>지금 접속하지 않아도</b> 찾을 수 있어요. 유저를 누르면 처벌 예약 창이 열려요.</p><input id="pf_q" placeholder="닉네임 일부 (비우면 최근 기록 순)" maxlength="12" oninput="punFindList()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #567;background:#0f141c;color:#fff;box-sizing:border-box;user-select:text;-webkit-user-select:text"><div id="pf_s" style="font-size:11px;color:#9ab;margin-top:6px"></div><div id="pf_l" style="margin-top:8px"></div><button onclick="$(\'punf\').style.display=\'none\'" style="width:100%;margin-top:8px">닫기</button></div>';e.style.display='flex';punFindList();try{window.fbDirLoad&&fbDirLoad()}catch(x){}}
 function punFindList(){const box=$('pf_l');if(!box)return;const q=String(($('pf_q')||{}).value||'').trim().toLowerCase(),now=Date.now();
- const A=[];for(const u in LB){const o=LB[u];if(!o||!PUN_RE.test(u))continue;A.push({u,n:String(o.n||'?'),lv:o.lv,ts:o.ts,c:o.c})}
- const L=A.filter(x=>!q||x.n.toLowerCase().includes(q)).sort((a,b)=>b.ts-a.ts).slice(0,40);box.textContent='';
+ const M={};for(const u in LB){const o=LB[u];if(!o||!PUN_RE.test(u))continue;M[u]={u,n:String(o.n||'?'),lv:o.lv,ts:o.ts,c:o.c}}
+ const FD=window.FBDIR||{};for(const u in FD){const o=FD[u];if(!o||!PUN_RE.test(u)||u===P.uid)continue;if(!M[u]||(o.ts||0)>(M[u].ts||0))M[u]=Object.assign({},o,{ts:Math.max(o.ts||0,(M[u]&&M[u].ts)||0)})}
+ const A=Object.values(M);
+ const L=A.filter(x=>!q||x.n.toLowerCase().includes(q)).sort((a,b)=>b.ts-a.ts).slice(0,300);box.textContent='';
+ const ps=$('pf_s');if(ps)ps.textContent='전체 '+A.length+'명'+(q?' · 검색 결과 '+L.length+'명':'')+(window.FBDIRMSG?' · '+window.FBDIRMSG:'');
  if(!L.length){const d=document.createElement('div');d.style.cssText='color:#9ab;padding:8px';d.textContent=A.length?'검색 결과가 없어요':'아직 불러온 기록이 없어요 (잠시 뒤 다시 열어 보세요)';box.appendChild(d);return}
  for(const x of L){const on=now-x.ts<9e4,d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:8px;padding:9px 8px;margin:3px 0;border-radius:8px;background:#232c3d;border:1px solid #2a3344;cursor:pointer';
   const a=document.createElement('span');a.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';a.textContent=(on?'🟢 ':'⚪ ')+(CLS[x.c]?CLS[x.c].i+' ':'')+x.n+'  Lv'+x.lv;
@@ -2994,6 +3008,9 @@ window.fbOut=async function(){if(!auth)return;try{if(started)await fbSave(1,1)}c
 window.fbUI=function(){if(FB.st==='test')return'';var u=FB.user;if(!u)return'<div style="border:1px solid #4a7;border-radius:8px;padding:8px;margin:8px 0"><b>👤 계정</b><br><small style="color:#aab">로그인되어 있지 않아요</small></div>';
  var ago=FB.last?Math.max(0,Math.round((Date.now()-FB.last)/60000)):null;
  return'<div style="border:1px solid #4a7;border-radius:8px;padding:8px;margin:8px 0"><b>👤 계정</b><br>'+esc(FB.name())+'<br><small style="color:#aab">서버 저장: '+(ago==null?'아직 없음':ago<1?'방금 전':ago+'분 전')+' · 몇 분마다 자동 저장돼요</small><br><small style="color:#778;user-select:text;-webkit-user-select:text">계정 번호: '+esc(u.uid)+'</small><p style="margin:6px 0 0"><button onclick="fbOut()">로그아웃</button></p></div>'};
+window.fbDirLoad=async function(){if(!db||!FB.user){window.FBDIRMSG='계정 서버 목록: 로그인 필요';try{punFindList()}catch(e){}return}window.FBDIRMSG='계정 서버 목록 불러오는 중…';try{punFindList()}catch(e){}
+ try{var q=await db.collection('users').get(),D={};q.docs.forEach(function(d){var x=d.data(),o=null;try{o=JSON.parse(x.s)}catch(e){}if(!o||!o.uid)return;var ts=0;try{ts=x.t&&x.t.toMillis?x.t.toMillis():+x.t||0}catch(e){}D[o.uid]={u:o.uid,n:String(o.nick||x.n||'?'),lv:+x.lv||+o.lv||1,ts:ts,c:o.cls||''}});window.FBDIR=D;window.FBDIRMSG='계정 서버 '+q.docs.length+'명 포함'}
+ catch(e){window.FBDIRMSG=(e&&e.code)==='permission-denied'?'계정 서버 목록은 Firebase 관리자 등록 후에 보여요':'계정 서버 목록 실패 ('+((e&&e.code)||'오류')+')'}try{punFindList()}catch(e){}};
 window.fbAdmUI=function(){if(FB.st==='test'||!FB.user)return'';var h='<div style="border:1px solid #ffd70066;border-radius:8px;padding:8px;margin-top:8px"><b style="color:#ffd700">🧾 계정 이전 검토</b><br><small style="color:#ccb">처음 옮길 때 코인 3천만·강화석 100만을 넘은 기록이에요</small><p style="margin:6px 0"><button onclick="fbRev()">목록 불러오기</button></p>';
  if(FB.rvMsg)h+='<small style="color:#ffb3b3">'+esc(FB.rvMsg)+'</small>';
  if(FB.rv){if(!FB.rv.length)h+='<small style="color:#aab">검토할 기록이 없어요</small>';FB.rv.forEach(function(r){h+='<div style="background:#0005;border-radius:6px;padding:6px;margin:4px 0;font-size:13px"><b>'+esc(r.n||'?')+'</b> Lv '+r.lv+'<br>코인 '+(+r.g).toLocaleString()+' · 강화석 '+(+r.st).toLocaleString()+'<div style="display:flex;gap:6px;margin-top:4px"><button onclick="fbRvOk(\''+esc(r.id)+'\')">승인</button><button onclick="fbRvNo(\''+esc(r.id)+'\')">거절</button></div></div>'})}
@@ -3011,5 +3028,9 @@ function start(){if(!LIVE){FB.ok=1;FB.st='test';box();return}
 setInterval(function(){try{if(typeof started!=='undefined'&&started&&!document.hidden)fbSave(0)}catch(e){}},30000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
+</script>
+<script>
+/* v134: 받을 수 있는 퀘스트가 있으면 퀘스트 버튼에 빨간 점 */
+setInterval(function(){try{var b=document.getElementById('qbtn');if(!b)return;var on=false;if(typeof started!=='undefined'&&started&&P&&P.q){qday();on=QD().concat(QN()).some(function(q){return !q.done&&!P.q.c[q.id]&&q.w()>=q.m})}b.classList.toggle('unread',on)}catch(e){}},1000);
 </script>
 </body></html>
