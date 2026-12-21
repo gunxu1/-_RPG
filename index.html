@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=142 */
-(function(){var MY=142;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=146 */
+(function(){var MY=146;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -409,7 +409,7 @@ let SVS={ok:null,at:0};
 const TAB=Math.random().toString(36).slice(2,10);let MTL=0;
 function mtLock(why){if(MTL)return;MTL=1;window._noSave=1;const show=()=>{if(document.hidden)return;let e=$('mtl');if(!e){e=document.createElement('div');e.id='mtl';e.style.cssText='position:fixed;inset:0;z-index:99;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';document.body.appendChild(e)}e.innerHTML='<div style="max-width:360px;background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:18px;text-align:center;color:#fff"><div style="font-size:34px">🪟</div><b style="font-size:17px">다른 창에서 게임이 열려 있어요</b><p style="font-size:13px;color:#cbd;line-height:1.6">기록이 섞이지 않도록 이 창은 저장을 멈췄어요.<br>이 창에서 계속하려면 새로고침해서 최신 기록을 불러오세요.</p><button onclick="location.reload()" style="font-size:16px;padding:10px 22px">🔄 최신 기록 불러오기</button></div>'};show();document.addEventListener('visibilitychange',show)}
 addEventListener('storage',e=>{if(e.key==='jgrpg1'&&e.newValue&&started)mtLock('other')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&started)save(1)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){save(1);try{window.fbCommit&&fbCommit()}catch(e){}}});
 function save(force){if(window._noSave||MTL)return;if(document.hidden&&force!==1)return;/* v54: 캐릭터를 다 불러오기 전에는 절대 저장하지 않음 (빈 값으로 덮어쓰기 방지) */if(!P||typeof P!=='object'||!P.tt||!P.uid)return;try{try{const cur=localStorage.getItem('jgrpg1');if(cur){const o=JSON.parse(cur);if(o&&o.uid&&o.uid!==P.uid){mtLock('uid');return}if(o&&o.tab&&o.tab!==TAB&&(o.svt||0)>(P.svt||0)){mtLock('newer');return}}}catch(x){}P.svt=Date.now();P.tab=TAB;const js=JSON.stringify(P);if(!js||js.length<50)return;localStorage.setItem('jgrpg1',js);try{window.fbSave&&fbSave(force===1)}catch(x){}try{const now=Date.now(),lb=+localStorage.getItem('jgbk_t')||0;if(now-lb>600000&&P.lv>=2){const prev=localStorage.getItem('jgbk1');if(prev)localStorage.setItem('jgbk2',prev);localStorage.setItem('jgbk1',js);localStorage.setItem('jgbk_t',String(now))}}catch(x){}SVS={ok:1,at:Date.now(),warned:SVS.warned}}catch(e){SVS={ok:0,at:Date.now(),err:String(e&&e.name||e),warned:SVS.warned};if(!SVS.warned){SVS.warned=1;try{toast('⚠️ 저장에 실패했습니다. 시크릿 모드이거나 브라우저 저장 공간이 부족할 수 있어요 (설정 > 저장)','#ffb3b3')}catch(x){}}}}
 function load(){let s=null;try{s=localStorage.getItem('jgrpg1');if(s){const o=JSON.parse(s);if(o&&typeof o==='object')return o}}catch(e){}
 /* 읽을 수 없는 기록은 지우지 않고 따로 보관, 자동 백업이 있으면 그걸로 복구 */try{if(s)localStorage.setItem('jgrpg1_bad_'+Date.now(),s);for(const k of ['jgbk1','jgbk2']){const b=localStorage.getItem(k);if(b){const o=JSON.parse(b);if(o&&typeof o==='object'&&o.uid){setTimeout(()=>{try{toast('🛟 저장 기록을 읽지 못해 자동 백업(최대 10분 전)으로 복구했어요','#ffd34d')}catch(x){}},4000);return o}}}}catch(e){}return null}
@@ -2115,9 +2115,10 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-21',v:'v142',lab:'',t:'🆕 12월 21일 업데이트',pages:[
+{day:'2026-12-21',v:'v146',lab:'',t:'🆕 12월 21일 업데이트',pages:[
  {h:'🛠 수정',items:[
  ['☁️','서버 저장 수정','레벨이 빨리 오르거나 코인을 많이 벌면 서버 저장이 막혀, 다시 접속할 때 기록이 되돌아가던 문제 수정'],
+ ['🎁','뽑기 저장 수정','뽑기 직후 게임을 껐다 켜면 코인이 그대로 돌아오던 문제 수정 · 뽑으면 바로 서버에 저장돼요'],
  ['⚠️','저장 알림','서버 저장이 계속 안 되면 화면에 알려 줘요'],
  ['🌐','온라인 서버 통일','모두 같은 온라인 서버에 연결돼요 · 순위표·명예의 전당·채팅에서 일부 유저가 안 보이던 문제 수정']]},
  {h:'⚖️ 밸런스',items:[
@@ -2125,6 +2126,7 @@ const NOTES=[
  ['🏹','궁수 강화','궁수의 모든 공격 피해가 1.5배로 올랐어요 (기본 공격·스킬 모두) · 연속 사격 화살 3발 → 7발'],
  ['🏰','파티 던전 난이도','보스·몬스터 체력 배율: 2명 ×1.9 · 3명 ×2.8 · 4명 ×3.6 (3·4명 파티가 쉬워졌어요)']]},
  {h:'✨ 편의',items:[
+ ['🤝','거래소 레벨 제한 해제','150레벨 제한이 없어져 누구나 거래소를 쓸 수 있어요 · 레벨 차이 ±15 이내끼리 거래는 그대로'],
  ['🔴','퀘스트 알림','받을 수 있는 퀘스트 보상이 있으면 오른쪽 📜 퀘스트 버튼에 빨간 점이 떠요']]}]},
 {day:'2026-12-20',v:'v129',lab:'',t:'🆕 12월 20일 업데이트',pages:[
  {h:'🔐 계정 로그인',items:[
@@ -2291,7 +2293,7 @@ for(let i=0;i<(top>=4?70:top>=2?25:0);i++)h+='<i class=sp style="left:'+ri(0,100
 g.innerHTML=h+'<p><button onclick="event.stopPropagation();gcx()" style="font-size:16px;padding:8px 26px">확인</button></p><p style="color:#aaa">탭하여 닫기</p>';gcok=1;if(top==6)mythSnd();
 if(top>=3){document.body.classList.add('shk');setTimeout(()=>document.body.classList.remove('shk'),600)}
 for(let i=0;i<=top;i++)setTimeout(()=>snd(330+i*110,.25,'triangle',.09),i*110);
-if(top>=5)setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(()=>snd(660+i*120,.3,'sine',.1),i*80)},700)},1500)}
+if(top>=5)setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(()=>snd(660+i*120,.3,'sine',.1),i*80)},700)},1500);try{window.fbCommit&&fbCommit()}catch(e){}}
 addEventListener('keydown',e=>{if(!started||e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA')return;if(MC.open)return;if(PL.open){if(e.key=='Escape')plClose();return}if(e.key=='Enter'&&!e.isComposing){e.preventDefault();chOpen();return}const k=e.key.toLowerCase();if(k==' '||k.startsWith('arrow'))e.preventDefault();keys[k]=1;
 if(k=='q')castSlot(0);if(k=='e')castSlot(1);if(k=='f')castSlot(2);if(k=='r')pot(1);if(k=='t')useBuf();if(k=='i')op(1);if(k=='b')op(2)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
@@ -2765,7 +2767,7 @@ Object.defineProperty(window,'_T',{get:function(){return T}});
 function pub(s,o,r){try{return !!(RM&&RM.trdPub&&RM.trdPub(s,o,r))}catch(e){return false}}
 function sub(s){try{return !!(RM&&RM.trdSub&&RM.trdSub(s))}catch(e){return false}}
 function unsub(s){try{RM&&RM.trdUnsub&&RM.trdUnsub(s)}catch(e){}}
-function inR(l){l=+l||0;return l>=150&&Math.abs(l-P.lv)<=15}
+function inR(l){l=+l||0;return l>=1&&Math.abs(l-P.lv)<=15}
 function rnd(){return Math.random().toString(36).slice(2,10)}
 function san(x){if(!x||typeof x!=='object')return null;var t=String(x.t||'');if(PT.indexOf(t)<0)return null;var g=Math.trunc(+x.g),e=Math.trunc(+x.e||0),l=Math.trunc(+x.l),b=+x.b;if(!(g>=0&&g<=9)||!(e>=0&&e<=EMAX)||!(l>=1&&l<=999)||!isFinite(b)||b<=0||b>1e7)return null;return{t:t,g:g,b:b,l:l,e:e}}
 function same(a,b){if(!a||!b)return !a&&!b;return a.t===b.t&&a.g===b.g&&a.l===b.l&&(a.e||0)===(b.e||0)&&Math.abs(a.b-b.b)<1e-6}
@@ -2782,7 +2784,7 @@ function locked(){var f=fs();return T.stage==='neg'&&f&&f!==ms()&&!T.off[f]}
 function telog(s){var d=P.trdp;if(!d)return;pub('log/'+d.tid+'/'+P.uid,{tid:d.tid,u:P.uid,n:String(P.nick||'').slice(0,12),pu:d.peer,pn:d.pn,g:[d.give.it?[d.give.it.t,d.give.it.g,d.give.it.e,d.give.it.l]:0,d.give.st],r:[d.expect.it?[d.expect.it.t,d.expect.it.g,d.expect.it.e,d.expect.it.l]:0,d.expect.st],s:s,ts:Date.now()},1)}
 /* ===== 열기/닫기 ===== */
 window.trOpen=function(){if(!started||!P)return;if(ui==10){ui=0;ren();return}if(ui)return;
- if(P.lv<150){toast('🤝 거래소는 150레벨 이상부터 이용할 수 있어요','#ffb3b3');return}
+ 
  if(DG){toast('던전 안에서는 거래소를 이용할 수 없어요','#ffb3b3');return}
  if(P.dead){toast('쓰러진 상태에서는 거래할 수 없어요','#ffb3b3');return}
  if(window._noSave){toast('지금은 거래할 수 없어요','#ffb3b3');return}
@@ -2802,7 +2804,7 @@ function colH(mine){var s=mine?ms():3-ms(),o=T.off[s],nmx=mine?(P.nick||'모험�
  return '<div class="tc'+(mine?' me':'')+'">'+(f===s?'<div class=tbg>선제시</div>':'')+(b?'<div class=trbub>'+esc(bubTx(b))+'</div>':'')+'<div class=tch><div class=av>'+(mine?'🧑':(T.peer?'🧔':'⏳'))+'</div><div><b>'+esc(nmx)+(mine?' (나)':'')+'</b><small>Lv.'+lv+'</small></div></div>'+slotH(o)+st+'</div>'}
 function boardH(){return '<div class=brd>'+colH(0)+colH(1)+'</div>'}
 function head(sub){return '<div class=trh><div class=tt><b>🤝 거래소</b>'+(sub?'<small>'+sub+'</small>':'')+'</div><button class=gh onclick="trClose()">닫기 ✕</button></div>'}
-function lobH(){var h='<div class=card><div class=mt>내 레벨 <b style="color:#e8c872">Lv.'+P.lv+'</b> · 상대 <b>Lv.'+Math.max(150,P.lv-15)+'~'+(P.lv+15)+'</b><br>물물교환 전용 · 아이템 1개 / 강화석 최대 500개<br>아이템 등급 차이 ±2까지 · 강화석끼리 교환 ✕</div>';
+function lobH(){var h='<div class=card><div class=mt>내 레벨 <b style="color:#e8c872">Lv.'+P.lv+'</b> · 상대 <b>Lv.'+Math.max(1,P.lv-15)+'~'+(P.lv+15)+'</b><br>물물교환 전용 · 아이템 1개 / 강화석 최대 500개<br>아이템 등급 차이 ±2까지 · 강화석끼리 교환 ✕</div>';
  if(P.trdp)h+='<div class="note w">⏳ 이전 거래 정산 중이에요. 끝나면 새 거래를 할 수 있어요.</div>';
  h+='<div class=row style="margin-top:10px"><button class=pri onclick="trQuick()"'+(P.trdp?' disabled':'')+'>⚡ 빠른 매칭</button><button onclick="trMake()"'+(P.trdp?' disabled':'')+'>➕ 방 만들기</button></div></div>';
  var now=Date.now(),L=Object.values(TRO).filter(function(a){return a.u!==P.uid&&now-a.ts<360000&&inR(a.lv)}).sort(function(x,y){return Math.abs(x.lv-P.lv)-Math.abs(y.lv-P.lv)});
@@ -2820,7 +2822,7 @@ function makeH(){var h='<div class=card><h4>➕ 방 만들기</h4><label class=l
 function roomH(){var sub2='<span class="bdg'+(T.mode==='c'?' c':'')+'">'+(T.mode==='c'?'🪙 동전':'선제시')+'</span>'+esc(T.ti||'');
  if(T.stage==='make')return makeH();
  if(T.stage==='join')return {b:'<div class=note>입장하는 중…</div>',f:'<div class=row><button class=gh onclick="trLeave()">취소</button></div>',s:sub2};
- if(T.stage==='wait')return {b:boardH()+'<div class=note>⏳ 상대가 들어오길 기다리는 중… (Lv.'+Math.max(150,P.lv-15)+'~'+(P.lv+15)+')</div>'+(T.mode==='p'?'<button style="width:100%" onclick="trSheet(\'pick\')">✏️ 내 제시 바꾸기</button>':''),f:'<div class=row><button class=dg onclick="trLeave()">방 닫기</button></div>',s:sub2};
+ if(T.stage==='wait')return {b:boardH()+'<div class=note>⏳ 상대가 들어오길 기다리는 중… (Lv.'+Math.max(1,P.lv-15)+'~'+(P.lv+15)+')</div>'+(T.mode==='p'?'<button style="width:100%" onclick="trSheet(\'pick\')">✏️ 내 제시 바꾸기</button>':''),f:'<div class=row><button class=dg onclick="trLeave()">방 닫기</button></div>',s:sub2};
  if(T.stage==='flip')return {b:'<div class=card style="text-align:center"><h4>🪙 누가 먼저 제시할까요?</h4><div class=coinw><div class="coin '+(T.first===P.uid?'r1':'r2')+'"><div class=cfc>나</div><div class="cfc b">'+esc(T.peer.n)+'</div></div></div><div class=mt>동전을 던지는 중…</div></div>',f:'',s:sub2};
  if(T.stage==='ready'||T.stage==='pay')return {b:boardH()+'<div class=note>🔐 교환을 처리하는 중… 창을 닫지 말고 잠시만 기다려 주세요</div>',f:'',s:sub2};
  if(T.stage==='done'){var d=T.res||{};return {b:'<div class=card style="text-align:center"><div style="font-size:34px">✅</div><h4 style="margin-top:4px">거래 완료!</h4><div class=mt>준 것: '+esc(d.give||'-')+'<br>받은 것: '+esc(d.get||'-')+'</div></div>',f:'<div class=row><button class=pri onclick="trLeave()">확인</button></div>',s:sub2}}
@@ -3006,18 +3008,22 @@ async function sync(){var u=FB.user,ref=db.collection('users').doc(u.uid);FB.st=
    if(L.g!==x.g||L.st!==x.st||L.lv!==x.lv||L.uid!==o.uid||L.fbu!==u.uid){
     if(L.fbu!==u.uid)keep('pre');try{localStorage.setItem('jgrpg1',JSON.stringify(o))}catch(e){FB.msg='이 브라우저에 기록을 저장할 수 없어요';FB.st='fail';box();return}
     FB.st='sync';box();reloadOnce(u.uid);return}
-   FB.last=Date.now();okIn();return}
+   FB.last=Date.now();FB.sv={g:x.g,st:x.st,lv:x.lv};okIn();return}
   if(!P||!P.uid){FB.msg='캐릭터를 불러오지 못했어요. 새로고침해 주세요';FB.st='fail';box();return}
   if(P.fbu&&P.fbu!==u.uid){keep('acct');try{['jgrpg1','jgbk1','jgbk2','jgbk_t'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}reloadOnce(u.uid);return}
   P.fbu=u.uid;var n=nums(P),js=JSON.stringify(P);
   if(js.length>290000){FB.msg='기록이 너무 커서 옮기지 못했어요. 관리자에게 알려 주세요';FB.st='fail';box();return}
   if(false){await db.collection('review').doc(u.uid).set({s:js,g:n.g,st:n.st,lv:n.lv,n:String(P.nick||'').slice(0,12),at:firebase.firestore.FieldValue.serverTimestamp()});FB.st='review';box();return}
-  await ref.set(mkDoc(js,n.g,n.st,n.lv));try{save()}catch(e){}FB.last=Date.now();okIn();try{toast('☁️ 이 기기의 기록을 계정으로 옮겼어요','#8f8')}catch(e){}
+  await ref.set(mkDoc(js,n.g,n.st,n.lv));try{save()}catch(e){}FB.last=Date.now();FB.sv={g:n.g,st:n.st,lv:n.lv};okIn();try{toast('☁️ 이 기기의 기록을 계정으로 옮겼어요','#8f8')}catch(e){}
  }catch(e){FB.msg='서버 연결 오류 ('+((e&&e.code)||'오류')+')';FB.st='fail';box()}}
 window.fbSave=function(force,hard){if(!FB.ok||!FB.user||!db||window._noSave||!P||P.fbu!==FB.user.uid)return Promise.resolve(0);var now=Date.now();
  if(FB.busy&&now-FB.busyAt<60000)return Promise.resolve(0);if(!hard){if(now-FB.last<(force?25000:180000))return Promise.resolve(0);if(now<FB.wait)return Promise.resolve(0)}
  var n=nums(P),js=JSON.stringify(P);if(js.length>290000)return Promise.resolve(0);FB.busy=1;FB.busyAt=now;
- return db.collection('users').doc(FB.user.uid).set(mkDoc(js,n.g,n.st,n.lv)).then(function(){FB.busy=0;FB.last=Date.now();FB.deny=0;FB.wait=0;return 1}).catch(function(e){FB.busy=0;FB.deny++;FB.wait=Date.now()+60000;try{console.warn('fbSave',e&&e.code)}catch(x){}if(FB.deny===3){try{toast('⚠️ 서버 저장이 잠시 안 되고 있어요. 관리자에게 알려 주세요','#ffb3b3')}catch(x){}}return 0})};
+ return db.collection('users').doc(FB.user.uid).set(mkDoc(js,n.g,n.st,n.lv)).then(function(){FB.busy=0;FB.last=Date.now();FB.sv={g:n.g,st:n.st,lv:n.lv};FB.deny=0;FB.wait=0;return 1}).catch(function(e){FB.busy=0;FB.deny++;FB.wait=Date.now()+60000;try{console.warn('fbSave',e&&e.code)}catch(x){}if(FB.deny===3){try{toast('⚠️ 서버 저장이 잠시 안 되고 있어요. 관리자에게 알려 주세요','#ffb3b3')}catch(x){}}return 0})};
+var CM={p:null,need:0};
+window.fbCommit=function(){if(!FB.ok||!FB.user||!db||window._noSave||!P||P.fbu!==FB.user.uid)return Promise.resolve(1);CM.need=Date.now();if(CM.p)return CM.p;
+ CM.p=new Promise(function(res){var n=0;function go(){if(FB.busy&&Date.now()-FB.busyAt<60000){setTimeout(go,1500);return}var w=FB.last+21000-Date.now(),q=nums(P),v=FB.sv;if(w>0&&!(v&&q.g<=v.g&&q.st<=v.st&&q.lv===v.lv)){setTimeout(go,w);return}var st=Date.now();
+  fbSave(1,1).then(function(ok){if(ok&&st>=CM.need){CM.p=null;res(1)}else if(ok){go()}else if(++n<5){setTimeout(go,Math.max(3000,FB.last+21000-Date.now()))}else{CM.p=null;res(0)}})}go()});return CM.p};
 window.fbNeed=function(){FB.msg=FB.st==='review'?'관리자 확인이 끝난 뒤 시작할 수 있어요':FB.st==='fail'?'계정 서버에 연결되지 않았어요. 새로고침해 주세요':'먼저 위에서 로그인해 주세요';box();var e=$e('fbx');if(e){e.style.transition='transform .1s';e.style.transform='translateX(6px)';setTimeout(function(){e.style.transform=''},120)}};
 window.fbOut=async function(){if(!auth)return;try{if(started)await fbSave(1,1)}catch(e){}window._noSave=1;try{await auth.signOut()}catch(e){}setTimeout(function(){location.reload()},200)};
 window.fbUI=function(){if(FB.st==='test')return'';var u=FB.user;if(!u)return'<div style="border:1px solid #4a7;border-radius:8px;padding:8px;margin:8px 0"><b>👤 계정</b><br><small style="color:#aab">로그인되어 있지 않아요</small></div>';
@@ -3054,12 +3060,18 @@ setInterval(function(){try{var b=document.getElementById('qbtn');if(!b)return;va
 function hit(k){try{if(!P||!P.tt)return;P.tt.sx=(P.tt.sx||0)+1;P.tt.sxk=String(k).slice(0,10);P.tt.sxt=Date.now();if(RM&&RM.hb)RM.hb(hbMe())}catch(e){}}
 var PX=new WeakSet();
 function wrapA(a){if(!Array.isArray(a)||PX.has(a))return a;var p=new Proxy(a,{set:function(t,k,val){if(JGX()){hit('inv');return true}return Reflect.set(t,k,val)},deleteProperty:function(t,k){if(JGX()){hit('inv');return true}return Reflect.deleteProperty(t,k)},defineProperty:function(t,k,d){if(JGX()){hit('inv');return true}return Reflect.defineProperty(t,k,d)}});PX.add(p);return p}
+var DP=new WeakMap(),DPS=new WeakSet(),DEEP={bsk:1,sk:1,tt:1,kc:1,dtr:1,q:1,pnd:1};
+function wrapD(o){if(!o||typeof o!=='object'||DPS.has(o)||PX.has(o))return o;var e=DP.get(o);if(e)return e;
+ var p=new Proxy(o,{get:function(t,k){var v=Reflect.get(t,k);if(v&&typeof v==='object'&&typeof k!=='symbol')return wrapD(v);return v},
+  set:function(t,k,v){if(JGX()){hit('d:'+String(k));return true}return Reflect.set(t,k,v)},
+  deleteProperty:function(t,k){if(JGX()){hit('d:'+String(k));return true}return Reflect.deleteProperty(t,k)},
+  defineProperty:function(t,k,d){if(JGX()){hit('d:'+String(k));return true}return Reflect.defineProperty(t,k,d)}});DP.set(o,p);DPS.add(p);return p}
 function guard(o,keys){if(!o||typeof o!=='object')return;var done=GD.get(o);if(!done){done={};GD.set(o,done)}
- keys.forEach(function(k){if(done[k])return;var d=Object.getOwnPropertyDescriptor(o,k);if(!d||!('value' in d)||!d.configurable)return;var W=k==='inv'?wrapA:function(x){return x};var v=W(d.value);done[k]=1;
+ keys.forEach(function(k){if(done[k])return;var d=Object.getOwnPropertyDescriptor(o,k);if(!d&&o===P)d={value:undefined,configurable:true};if(!d||!('value' in d)||!d.configurable)return;var W=k==='inv'?wrapA:(o===P&&DEEP[k])?wrapD:function(x){return x};var v=W(d.value);done[k]=1;
   Object.defineProperty(o,k,{enumerable:true,configurable:false,get:function(){return v},set:function(n){if(JGX()){hit(k);return}v=W(n)}})})}
-var PK=['gold','st','lv','xp','prot','pts','pot','pot2','ctk','bfp','mcb','w','a','h','f','inv','bx','ban'],IK=['g','e','t','b','l'],MK=['block','hunt','fake','next','ints'];
+var PK=['gold','st','lv','xp','prot','pts','pot','pot2','ctk','bfp','mcb','w','a','h','f','inv','bx','ban','bsk','sk','tt','kc','bc','dtr','q','pnd','inf','hp','mp','scd','acd','pcd','pcd2','top','cls'],IK=['g','e','t','b','l'],MK=['block','hunt','fake','next','ints'];
 function sweep(){try{if(typeof started==='undefined'||!started||!P)return;guard(P,PK);if(P.tt){if(P.tt.sx==null)P.tt.sx=0;guard(P.tt,['sx','adx'])}
- [P.w,P.a,P.h,P.f].concat(P.inv||[]).forEach(function(i){guard(i,IK)});if(typeof MC!=='undefined')guard(MC,MK)}catch(e){}}
+ [P.w,P.a,P.h,P.f].concat(P.inv||[]).forEach(function(i){guard(i,IK)});if(typeof MC!=='undefined')guard(MC,MK);if(typeof SKCD!=='undefined')guard(SKCD,Object.keys(SKCD))}catch(e){}}
 setInterval(sweep,700);window.JGsweep=sweep;})();
 </script>
 <script>
