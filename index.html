@@ -263,8 +263,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=155 */
-(function(){var MY=155;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=156 */
+(function(){var MY=156;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -488,7 +488,7 @@ const POT={1:{c:'pot',cd:'pcd',T:15,r:.3,n:'체력 포션',col:'#ff6a6a'},2:{c:'
 /* v78: 강화 물약 — 사서 보관했다가 버튼/T 키로 사용 */const BUFT=60;function useBuf(){if(!P||P.dead)return false;if(P.buf>0){toast('💪 강화 물약 효과가 아직 '+Math.ceil(P.buf)+'초 남았어요','#ffe9a8');return false}if(!((P.bfp||0)>0)){toast('💪 강화 물약이 없어요 · 상점에서 살 수 있어요','#ffb3b3');return false}P.bfp--;P.buf=BUFT;toast('💪 강화 물약! 60초 동안 공격력 ×1.5 · 방어 +3','#ffd34d');fx.push({k:'r',x:P.x,y:P.y,r:80,c:'#ffd34d',t:.5,T:.5,w:8});snd(520,.15,'triangle',.08);setTimeout(()=>snd(780,.15,'triangle',.08),90);save();return true}
 function pot(k){if(P.dead)return false;const o=POT[k===2?2:1];if((P[o.cd]||0)>0||!((P[o.c]||0)>0)||P.hp>=MHP())return false;P[o.c]--;P[o.cd]=o.T;P.tt.lpu=Date.now();const h=Math.min(MHP()-P.hp,Math.round(MHP()*o.r));P.hp=Math.min(MHP(),P.hp+h);if(DG&&DG.pt&&h>0)ptSend({k:'heal',id:DG.pt.id,r:+(h/MHP()).toFixed(3)});fx.push({k:'t',x:P.x,y:P.y-20,s:'+'+h,c:k===2?'#ffd34d':'#4f4',t:.8});burst(P.x,P.y,o.col,14,160);snd(k===2?700:520,.2,'sine',.07);btnUI();save();return true}
 function cdSet(b,rem,T,dis){const v=b.querySelector('.cdv');if(rem>0){v.style.display='flex';v.style.background='conic-gradient(#000b '+(rem/T*360)+'deg,#0004 0)';v.textContent=rem>=10?Math.ceil(rem):rem.toFixed(1)}else{v.style.display='none'}b.classList.toggle('off',rem>0||!!dis)}
-function btnUI(){if(!P)return;{const o=POT[1],b=$('bp');if(b){b.querySelector('.cnt').textContent=P[o.c]||0;cdSet(b,P[o.cd]||0,o.T,!(P[o.c]>0));b.title=o.n+' (회복 '+Math.round(o.r*100)+'%, 쿨타임 '+o.T+'초) · R'}}{const b=$('bp2');if(b){b.querySelector('.cnt').textContent=P.bfp||0;cdSet(b,Math.max(0,P.buf||0),BUFT,!(P.bfp>0));b.title='강화 물약 (60초 공격력 ×1.5 · 방어 +3) · T'}}if(window.skUI)skUI()}
+function btnUI(){if(!P)return;{const o=POT[1],b=$('bp');if(b){b.querySelector('.cnt').textContent=P[o.c]||0;cdSet(b,P[o.cd]||0,o.T,!(P[o.c]>0));b.title=o.n+' (회복 '+Math.round(o.r*100)+'%, 쿨타임 '+o.T+'초) · R'}}{const b=$('bp2');if(b){b.querySelector('.cnt').textContent=P.bfp||0;cdSet(b,Math.max(0,P.buf||0),BUFT,!(P.bfp>0));b.title='강화 물약 (60초 공격력 ×1.5 · 방어 +3) · T'}}skUI()}
 setInterval(()=>{if(started)btnUI()},100);
 
 const pz=()=>DG?DZ:P.x<SAFE?-1:Math.min(NZ-1,Math.floor((P.x-SAFE)/ZW));
@@ -2153,8 +2153,9 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-22',v:'v155',lab:'',t:'🆕 12월 22일 업데이트',pages:[
+{day:'2026-12-22',v:'v156',lab:'',t:'🆕 12월 22일 업데이트',pages:[
  {h:'🛠 수정',items:[
+ ['🌀','스킬 버튼 수정','장착한 스킬이 빈칸으로 보이고, 쿨타임 숫자가 멈춰 있던 문제 수정'],
  ['💰','골드 사라짐 수정','게임을 나갔다 들어오면 그사이 번 골드·강화석·레벨이 사라질 수 있던 문제 수정'],
  ['🤝','거래 안정화','거래 도중 연결이 끊기거나 취소되면 물건이 사라질 수 있던 문제 수정'],
  ['🏆','순위표 수정','던전 15단계 클리어가 순위와 정보창에 안 나오던 문제 수정'],
