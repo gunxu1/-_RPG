@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>종결RPG</title>
 <meta name="claude:search" content="종결RPG는 대자연 판타지 배경의 탑다운 액션 RPG입니다. 몬스터를 사냥해 레벨업하고, 7등급 장비를 얻고, 상점과 강화로 성장해 지역 보스를 잡습니다. PC 키보드와 모바일 조이스틱 모두 지원하며 진행 상황은 자동 저장됩니다.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="manifest" id="mnf" href="manifest.json"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="manifest" id="mnf" href="manifest.json?v=2"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png?v=2">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="종결RPG"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b1024">
 <script>
 /* v157: 방 링크로 들어오면 방 이름 저장 → 홈 화면 아이콘(주소에 방 없음)으로 열면 저장된 방으로. 새 링크가 항상 우선 */
@@ -299,8 +299,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=158 */
-(function(){var MY=158;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=159 */
+(function(){var MY=159;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2189,13 +2189,14 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-23',v:'v158',lab:'',t:'🆕 12월 23일 업데이트',pages:[
+{day:'2026-12-23',v:'v159',lab:'',t:'🆕 12월 23일 업데이트',pages:[
  {h:'📱 전체화면',items:[
  ['🖥️','전체화면으로 즐기기','주소창 없이 넓은 화면으로 할 수 있어요 · 안내창에서 바로 켜기'],
  ['📲','홈 화면 앱','홈 화면에 추가하면 종결RPG 아이콘으로 바로 열 수 있어요'],
  ['🚪','같은 방으로 접속','아이콘으로 열어도 마지막에 들어간 방으로 이어져요'],
  ['⚙️','설정 버튼','⚙️ 설정 → 🔭 화면에서 전체화면을 켜고 끌 수 있어요']]},
  {h:'🔭 화면',items:[
+ ['👹','새 로고','홈 화면 아이콘이 뿔 투구 그림으로 바뀌었어요'],
  ['🔄','가로 화면 버튼 정리','가로로 하면 메뉴가 위쪽 한 줄로 나와서 공격·스킬 버튼과 안 겹쳐요'],
  ['🔭','시야 더 넓게','⚙️ 설정 → 🔭 화면에서 시야 크기를 ×2.0까지 넓힐 수 있어요']]}]},
 {day:'2026-12-22',v:'v156',lab:'',t:'🆕 12월 22일 업데이트',pages:[
@@ -2362,7 +2363,7 @@ function fsBtn(){if(fsOn()){try{const p=(document.exitFullscreen||document.webki
 function fsShow(next){if(FSV.open)return;FSV.open=1;FSV.err=0;FSV.next=next||null;FSV.tab=FSI?'i':'a';FSV.ui=ui;ui=9;for(const k in keys)keys[k]=0;hold=0;let no=0;try{no=localStorage.getItem('jgfsno')==='1'}catch(e){}FSV.no=no;fsDraw()}
 function fsClose(){if(!FSV.open)return;FSV.open=0;clearTimeout(FSV.tm);try{FSV.no?localStorage.setItem('jgfsno','1'):localStorage.removeItem('jgfsno')}catch(e){}$('fsg').style.display='none';ui=FSV.ui;ren();const n=FSV.next;FSV.next=null;n&&n()}
 function fsDraw(){const g=(p,f)=>'<svg viewBox="0 0 24 24" fill="'+(f?'#fff':'none')+'" stroke="'+(f?'none':'#fff')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>',
- IC={m:g('<circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>',1),s:g('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),p:g('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),g:'<img src="icon-192.png" alt="">'},
+ IC={m:g('<circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/>',1),s:g('<path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/>'),p:g('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/>'),g:'<img src="icon-192.png?v=2" alt="">'},
  row=(n,t,i)=>'<div class=fsr><i>'+n+'</i><span>'+t+'</span><em>'+IC[i]+'</em></div>',nt=t=>'<p class=fsm>※ '+t+'</p>',a=FSV.tab=='a';
  $('fsg').innerHTML='<div class=fsb role=dialog aria-label="전체화면으로 즐기기"><div class=fsh><h2>전체화면으로 즐기기</h2><div class=fst><button id=fsti'+(a?'':' class=on')+'>아이폰</button><button id=fsta'+(a?' class=on':'')+'>안드로이드</button></div></div>'+
  (a?(FSI?'':'<button id=fsgo class=fsgo>지금 바로 전체화면</button>')+(FSV.err?'<p class=fse>이 브라우저는 안 돼요. 홈 화면에 추가해 주세요</p>':'')+'<p class=fsn>앱처럼 쓰려면 (추천)</p>'+row(1,'Chrome 오른쪽 위의 메뉴 버튼을 눌러요','m')+row(2,"'홈 화면에 추가' 또는 '앱 설치'를 눌러요",'p')+row(3,'홈 화면의 종결RPG 아이콘으로 열면 항상 전체화면이에요','g')+nt('지금 전체화면은 앱을 나갔다 오면 풀릴 수 있어요. 그땐 다시 눌러요.')+nt('카카오톡·인스타 안에서 열었다면 먼저 Chrome으로 열어 주세요.')
