@@ -254,7 +254,7 @@ button{touch-action:manipulation}
 <div id="tp"><button onclick="tc()">💬<small>채팅</small></button><button onclick="op(1)">🎒<small>가방</small></button><button onclick="op(2)">🛒<small>상점</small></button><button id="qbtn" onclick="op(4)" style="position:relative">📜<small>퀘스트</small></button><button onclick="op(5)">🏅<small>칭호</small></button><button onclick="op(6)">🔨<small>대장간</small></button><button id="trbtn" onclick="trOpen()">🤝<small>거래소</small></button><button onclick="op(7)">⚙️<small>설정</small></button></div><div id="et" onclick="plOpen()" title="접속자 목록"></div><div id="pl" onclick="if(event.target===this)plClose()"><div class="plb" id="plb"></div></div><div id="dgm" onclick="if(event.target===this)dgClose()"><div class="plb" id="dgmb"></div></div>
 <div id="cb"><div id="chh"><div style="color:#888">채팅 기록이 여기에 표시돼요</div></div><input id="ci" maxlength="60" placeholder="채팅" onkeydown="ciKey(event)"><button onclick="sendc()">전송</button></div>
 <div id="lg"></div><button id="tpb" onclick="tpOpen()"></button><button id="homb" onclick="goHome()">🏠 로비</button><div id="tpm" onclick="if(event.target===this)tpClose()"><div class="tpw"></div></div><button id="dgb" onclick="dgOpen()">🏰 종결의 던전 입장</button><div id="mc"><div class="mcb"></div></div><button id="mcban" onclick="mcStart('다시 확인')">🤖 자동사냥 확인이 필요해요 · 눌러서 확인<br><small>확인 전까지 사냥 보상(경험치·골드·강화석)이 멈춰요</small></button><div id="hof" onclick="lbTab=HOF.i;op(8)"></div><div id="toast"></div><div id="cls"></div><div id="ntc"></div><div id="cfm"></div>
-<div id="fg"><div class="fh"><b>🔨 대장간</b><button onclick="F.tab='forge';fRen()">⚔️ 장비</button><button onclick="F.tab='log';fRen()">기록</button><button onclick="op(0)">닫기 ✕</button></div>
+<div id="fg"><div class="fh"><b>🔨 대장간</b><button onclick="fTab('forge')">⚔️ 장비</button><button onclick="fTab('log')">기록</button><button onclick="op(0)">닫기 ✕</button></div>
 <div class="fb"><div class="pn cL"><h4>⚔️ 보유 장비</h4><div id="fl"></div></div>
 <div class="pn cC"><canvas id="fcv"></canvas><div id="fsay" style="margin-top:8px"></div></div>
 <div class="pn cR" id="fi2"></div></div>
@@ -263,8 +263,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=152 */
-(function(){var MY=152;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=153 */
+(function(){var MY=153;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -288,6 +288,15 @@ p.innerHTML='카톡에서 실행 중 <button style="background:#191919;color:#fe
 p.children[0].onclick=go;p.children[1].onclick=function(){p.remove();try{sessionStorage.setItem('jgKkHide','1')}catch(e){}};document.body.appendChild(p)}})})();
 </script>
 <script>
+/* v153: 게임 코드 전체를 비공개 공간에 넣음 — 콘솔·확장 프로그램이 캐릭터 데이터를 직접 못 건드리게 */
+(function(){var FB,FBDIR,FBDIRMSG,fbSave,fbCommit,fbDirLoad,JGsweep,__ld0,_noSave,trdIn,sessIn,_lz,_psu,_sst,NETDONE;var NATK=0;
+var NATL=[[Object,'defineProperty'],[Object,'assign'],[Object,'keys'],[JSON,'parse'],[JSON,'stringify'],[Reflect,'apply'],[Reflect,'get'],[Reflect,'set'],[Reflect,'defineProperty'],[Math,'random'],[Function.prototype,'toString'],[Function.prototype,'call'],[Function.prototype,'apply'],[Array.prototype,'filter'],[Array.prototype,'map'],[Array.prototype,'forEach'],[Array.prototype,'find'],[Array.prototype,'some'],[Array.prototype,'push'],[Array.prototype,'splice'],[Array.prototype,'includes'],[Array.prototype,'indexOf'],[Array.prototype,'concat']].map(function(a){return[a[0],a[1],a[0][a[1]]]});
+var natGpd=Object.getOwnPropertyDescriptor;
+function natOk(){for(var i=0;i<NATL.length;i++)if(NATL[i][0][NATL[i][1]]!==NATL[i][2])return false;return!('toJSON' in Object.prototype)&&!('toJSON' in Array.prototype)}
+function natStop(){_noSave=1;try{started=0}catch(e){}var d=document.getElementById('natw');if(d)return;d=document.createElement('div');d.id='natw';d.style.cssText='position:fixed;inset:0;z-index:2147483647;background:#000e;display:flex;align-items:center;justify-content:center;padding:20px';d.innerHTML='<div style="max-width:340px;background:#1c1416;border:2px solid #ff5a5a;border-radius:14px;padding:20px;text-align:center;color:#fff"><div style="font-size:40px">🛡️</div><b style="font-size:17px">게임을 바꾸는 프로그램이 감지됐어요</b><p style="font-size:13px;color:#dcc;line-height:1.6;margin:10px 0">확장 프로그램이나 스크립트를 끄고 새로고침해 주세요.<br>서버에 저장된 기록은 그대로예요.</p><button onclick="location.reload()">새로고침</button></div>';document.body.appendChild(d)}
+/* 게임보다 먼저 실행돼 브라우저 기본 기능을 바꿔치기했는지 새 창틀의 깨끗한 기능으로 확인 */
+if((function(){var f=null,bad=false;try{f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);var w=f.contentWindow,ts=w.Function.prototype.toString,ap=w.Reflect.apply,nt=function(x){return ap(w.String.prototype.indexOf,ap(ts,x,[]),['[native code]'])>=0};
+for(var i=0;i<NATL.length;i++)if(!nt(NATL[i][2]))bad=true;var d=w.Object.getOwnPropertyDescriptor(Error.prototype,'stack');if(d&&d.get&&!nt(d.get))bad=true;if('toJSON' in Object.prototype||'toJSON' in Array.prototype)bad=true}catch(e){}try{f&&f.remove()}catch(e){}return bad})()){natStop();return}
 /* =====================================================================
    닉네임 검열 (NF) — 목록과 검사 로직을 이 블록에서만 관리합니다.
    ---------------------------------------------------------------------
@@ -363,8 +372,8 @@ const NF=(function(){
  const safe=n=>{n=String(n||'?').slice(0,12);return check(n).ok?n:'(닉네임 검열)'};
  return{check,msg,safe,variants}})();
 
-</script>
-<script>
+;
+
 const $=id=>document.getElementById(id),cv=$('c'),cx=cv.getContext('2d');
 const hx=c=>{c=String(c||'#ffffff');return /^#[0-9a-fA-F]{3}$/.test(c)?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:c};/* v99: 3자리 색(#6cf)에 투명도를 붙여도 깨지지 않게 */
 const rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1));
@@ -420,22 +429,25 @@ function dayBonus(){if(!SRVD)return;const t=dayNow();if(P.day===t)return;if(P.da
 let SVS={ok:null,at:0};
 /* v54: 여러 창(탭) 보호 — 다른 창이 저장하면 이 창은 저장을 멈춤, 숨겨진 창은 자동 저장 안 함, 다른 캐릭터 기록은 절대 덮어쓰지 않음 */
 const TAB=Math.random().toString(36).slice(2,10);let MTL=0;
-function mtLock(why){if(MTL)return;MTL=1;window._noSave=1;const show=()=>{if(document.hidden)return;let e=$('mtl');if(!e){e=document.createElement('div');e.id='mtl';e.style.cssText='position:fixed;inset:0;z-index:99;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';document.body.appendChild(e)}e.innerHTML='<div style="max-width:360px;background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:18px;text-align:center;color:#fff"><div style="font-size:34px">🪟</div><b style="font-size:17px">다른 창에서 게임이 열려 있어요</b><p style="font-size:13px;color:#cbd;line-height:1.6">기록이 섞이지 않도록 이 창은 저장을 멈췄어요.<br>이 창에서 계속하려면 새로고침해서 최신 기록을 불러오세요.</p><button onclick="location.reload()" style="font-size:16px;padding:10px 22px">🔄 최신 기록 불러오기</button></div>'};show();document.addEventListener('visibilitychange',show)}
+function mtLock(why){if(MTL)return;MTL=1;_noSave=1;const show=()=>{if(document.hidden)return;let e=$('mtl');if(!e){e=document.createElement('div');e.id='mtl';e.style.cssText='position:fixed;inset:0;z-index:99;background:#000d;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';document.body.appendChild(e)}e.innerHTML='<div style="max-width:360px;background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:18px;text-align:center;color:#fff"><div style="font-size:34px">🪟</div><b style="font-size:17px">다른 창에서 게임이 열려 있어요</b><p style="font-size:13px;color:#cbd;line-height:1.6">기록이 섞이지 않도록 이 창은 저장을 멈췄어요.<br>이 창에서 계속하려면 새로고침해서 최신 기록을 불러오세요.</p><button onclick="location.reload()" style="font-size:16px;padding:10px 22px">🔄 최신 기록 불러오기</button></div>'};show();document.addEventListener('visibilitychange',show)}
 addEventListener('storage',e=>{if(e.key==='jgrpg1'&&e.newValue&&started)mtLock('other')});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){save(1);try{window.fbCommit&&fbCommit()}catch(e){}}});
-function save(force){if(window._noSave||MTL)return;if(document.hidden&&force!==1)return;/* v54: 캐릭터를 다 불러오기 전에는 절대 저장하지 않음 (빈 값으로 덮어쓰기 방지) */if(!P||typeof P!=='object'||!P.tt||!P.uid)return;try{try{const cur=localStorage.getItem('jgrpg1');if(cur){const o=JSON.parse(cur);if(o&&o.uid&&o.uid!==P.uid){mtLock('uid');return}if(o&&o.tab&&o.tab!==TAB&&(o.svt||0)>(P.svt||0)){mtLock('newer');return}}}catch(x){}P.svt=Date.now();P.svn=(P.svn||0)+1;P.tab=TAB;P.sg=svSig(P);const js=JSON.stringify(P);if(!js||js.length<50)return;localStorage.setItem('jgrpg1',js);try{window.fbSave&&fbSave(force===1)}catch(x){}try{const now=Date.now(),lb=+localStorage.getItem('jgbk_t')||0;if(now-lb>600000&&P.lv>=2){const prev=localStorage.getItem('jgbk1');if(prev)localStorage.setItem('jgbk2',prev);localStorage.setItem('jgbk1',js);localStorage.setItem('jgbk_t',String(now))}}catch(x){}SVS={ok:1,at:Date.now(),warned:SVS.warned}}catch(e){SVS={ok:0,at:Date.now(),err:String(e&&e.name||e),warned:SVS.warned};if(!SVS.warned){SVS.warned=1;try{toast('⚠️ 저장에 실패했습니다. 시크릿 모드이거나 브라우저 저장 공간이 부족할 수 있어요 (설정 > 저장)','#ffb3b3')}catch(x){}}}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){save(1);try{fbCommit&&fbCommit()}catch(e){}}});
+function save(force){if(_noSave||MTL)return;if(document.hidden&&force!==1)return;/* v54: 캐릭터를 다 불러오기 전에는 절대 저장하지 않음 (빈 값으로 덮어쓰기 방지) */if(!P||typeof P!=='object'||!P.tt||!P.uid)return;try{try{const cur=localStorage.getItem('jgrpg1');if(cur){const o=JSON.parse(cur);if(o&&o.uid&&o.uid!==P.uid){mtLock('uid');return}if(o&&o.tab&&o.tab!==TAB&&(o.svt||0)>(P.svt||0)){mtLock('newer');return}}}catch(x){}P.svt=Date.now();P.svn=(P.svn||0)+1;P.tab=TAB;const js=sgPut(P);if(!js||js.length<50)return;localStorage.setItem('jgrpg1',js);try{fbSave&&fbSave(force===1)}catch(x){}try{const now=Date.now(),lb=+localStorage.getItem('jgbk_t')||0;if(now-lb>600000&&P.lv>=2){const prev=localStorage.getItem('jgbk1');if(prev)localStorage.setItem('jgbk2',prev);localStorage.setItem('jgbk1',js);localStorage.setItem('jgbk_t',String(now))}}catch(x){}SVS={ok:1,at:Date.now(),warned:SVS.warned}}catch(e){SVS={ok:0,at:Date.now(),err:String(e&&e.name||e),warned:SVS.warned};if(!SVS.warned){SVS.warned=1;try{toast('⚠️ 저장에 실패했습니다. 시크릿 모드이거나 브라우저 저장 공간이 부족할 수 있어요 (설정 > 저장)','#ffb3b3')}catch(x){}}}}
 function load(){let s=null;try{s=localStorage.getItem('jgrpg1');if(s){const o=JSON.parse(s);if(o&&typeof o==='object')return o}}catch(e){}
 /* 읽을 수 없는 기록은 지우지 않고 따로 보관, 자동 백업이 있으면 그걸로 복구 */try{if(s)localStorage.setItem('jgrpg1_bad_'+Date.now(),s);for(const k of ['jgbk1','jgbk2']){const b=localStorage.getItem(k);if(b){const o=JSON.parse(b);if(o&&typeof o==='object'&&o.uid){setTimeout(()=>{try{toast('🛟 저장 기록을 읽지 못해 자동 백업(최대 10분 전)으로 복구했어요','#ffd34d')}catch(x){}},4000);return o}}}}catch(e){}return null}
-function bkRestore(k){try{const b=localStorage.getItem(k);const o=JSON.parse(b);if(!o||!o.uid)throw 0;if(!confirm('자동 백업(Lv '+(+o.lv||1)+')으로 되돌릴까요? 지금 기록은 덮어써져요.'))return;localStorage.setItem('jgrpg1',b);window._noSave=1;started=0;setTimeout(()=>location.reload(),300)}catch(e){toast('백업을 읽을 수 없어요','#ffb3b3')}}
-function bkUI(){if(window.FB&&FB.user)return'';/* v148: 계정 기록은 서버가 기준이라 옛 백업으로 되돌릴 수 없음 */let h='';try{for(const k of ['jgbk1','jgbk2']){const b=localStorage.getItem(k);if(!b)continue;const o=JSON.parse(b),t=+localStorage.getItem('jgbk_t')||0;h+='<button onclick="bkRestore(\''+k+'\')" style="margin:3px 3px 0 0">🛟 '+(k=='jgbk1'?'최근':'이전')+' 백업 · '+esc(o.nick||'?')+' Lv '+(+o.lv||1)+'</button>'}}catch(e){}return h?'<p style="margin:6px 0 0"><small style="color:#aab">자동 백업 (10분마다 이 브라우저에 2개 보관)</small><br>'+h+'</p>':''}
+function bkRestore(k){try{const b=localStorage.getItem(k);const o=JSON.parse(b);if(!o||!o.uid)throw 0;if(!confirm('자동 백업(Lv '+(+o.lv||1)+')으로 되돌릴까요? 지금 기록은 덮어써져요.'))return;localStorage.setItem('jgrpg1',b);_noSave=1;started=0;setTimeout(()=>location.reload(),300)}catch(e){toast('백업을 읽을 수 없어요','#ffb3b3')}}
+function bkUI(){if(FB&&FB.user)return'';/* v148: 계정 기록은 서버가 기준이라 옛 백업으로 되돌릴 수 없음 */let h='';try{for(const k of ['jgbk1','jgbk2']){const b=localStorage.getItem(k);if(!b)continue;const o=JSON.parse(b),t=+localStorage.getItem('jgbk_t')||0;h+='<button onclick="bkRestore(\''+k+'\')" style="margin:3px 3px 0 0">🛟 '+(k=='jgbk1'?'최근':'이전')+' 백업 · '+esc(o.nick||'?')+' Lv '+(+o.lv||1)+'</button>'}}catch(e){}return h?'<p style="margin:6px 0 0"><small style="color:#aab">자동 백업 (10분마다 이 브라우저에 2개 보관)</small><br>'+h+'</p>':''}
 let LQ=null;function log(s,c){if(LQ){LQ.push(['l',s,c]);return}logs.push([s,c||'#fff']);setTimeout(()=>{logs.shift();rl()},4500);rl()}
 function rl(){$('lg').innerHTML=logs.slice(-5).map(l=>'<div style="color:'+l[1]+'">'+l[0]+'</div>').join('')}
 function spawn(d){const z=d.z,b=d.b,W=zwd(z),sp=z>=0&&z<NZ?spawnPt(z,b):null;return{d,x:sp?sp.x:b?zlo(z)+W*.8:zlo(z)+rnd(150,W-50),y:sp?sp.y:b?500:rnd(80,920),hp:d.hp*4,mhp:d.hp*4,r:b?40:16,boss:b,at:0,warn:0,st:4,dead:0,rt:0,wx:0,wy:0,wt:0,hit:0,ap:0}}
 function mig(){if(P.gv>=2)return;const f=i=>{if(i&&i.g>=2)i.g++;return i};P.inv.forEach(f);f(P.w);f(P.a);if(P.top>=2)P.top++;P.hist=(P.hist||[]).map(x=>String(x).replace('종건급','중간급'));let r=0;for(let k=0;k<(P.lc||0);k++)r+=LP[k];P.gold+=r;P.lc=0;delete P.ac;delete P.tr;P.gv=2;save()}
 function mig3(){if(P.gv>=3)return;const f=i=>{if(i&&Number.isInteger(i.g)&&i.g>=6)i.g++};(P.inv||[]).forEach(f);f(P.w);f(P.a);f(P.h);f(P.f);if((P.top||0)>=6)P.top++;if(P.fr){if(P.fr.best)f(P.fr.best);(P.fr.log||[]).forEach(f)}P.gv=3;save()}
+/* v153: 저장 기록 전체(장비·스탯 포함)에 표시 → 게임 밖에서 고친 기록은 쓰지 않고 서버 기록으로 되돌림 */const sgH=t=>{let a=0x9e3779b1^t.length,b=0x85ebca6b;t='j2~'+t+'~q9';for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);a^=b>>>15;b^=a>>>13}return'2'+(a>>>0).toString(36)+'.'+(b>>>0).toString(36)};
+const sgPut=o=>{o.sg='';o.sg=sgH(JSON.stringify(o));return JSON.stringify(o)};
+/* 1 정상 · 2 옛 버전(v149~152) 표시 · 0 표시 없음 · -1 고쳐진 기록 */const sgChk=o=>{const g=o.sg;if(!g)return 0;if(!/^2[a-z0-9]+\.[a-z0-9]+$/.test(g))return g===svSig(o)?2:-1;o.sg='';const k=sgH(JSON.stringify(o));o.sg=g;return k===g?1:-1};let LSG=0;
 /* v149: 게임이 저장한 골드·강화석·레벨인지 확인하는 표시 → 직접 고친 저장 기록만 서버 값으로 제한 */const svSig=o=>{let a=0x9e3779b1,b=0x85ebca6b;const t=['jr',o.uid,o.fbu||'',o.gold,o.st,o.lv,o.svn,o.svt,o.trs||0,'k7'].join('~');for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);a^=b>>>15;b^=a>>>13}return(a>>>0).toString(36)+(b>>>0).toString(36)};
-/* v148: svn=저장 순번, cv=서버 저장 번호 — 이 기기 기록이 서버 기록에서 그대로 이어진 것인지 확인 */const ldSnap=o=>({g:o.gold,st:o.st,lv:o.lv,uid:o.uid,fbu:o.fbu,svt:+o.svt||0,svn:+o.svn||0,trs:+o.trs||0,sg:o.sg?(o.sg===svSig(o)?1:-1):0,ids:[o.cvc].concat(Array.isArray(o.cvl)?o.cvl:[]).filter(Boolean)});
-function init(){const sv=load();P=Object.assign(def(),sv||{});window.__ld0=ldSnap(P);if(!P.uid||!/^[a-z0-9]{6,16}$/.test(P.uid))P.uid=(Math.random().toString(36).slice(2,8)+Date.now().toString(36)).slice(0,14);if(!sv){P.gold=500;P.day=new Date().toISOString().slice(0,10);P.gv=3;save()}else{mig();mig3()}tinit();skInit();qday();P.x=SAFE*.45;P.y=500;P.dead=0;P.slow=0;/* v96: 파티 던전에서 쓰러진 채 저장된 경우 로비에서 못 움직이던 문제 */for(let z=0;z<NZ;z++){D.filter(d=>d.z==z).forEach(d=>{for(let i=0;i<32;i++)Ms.push(spawn(d))});Ms.push(spawn(B.find(b=>b.z==z)))}Ms.push(...DUMS);
+/* v148: svn=저장 순번, cv=서버 저장 번호 — 이 기기 기록이 서버 기록에서 그대로 이어진 것인지 확인 */const ldSnap=(o,sg)=>({g:o.gold,st:o.st,lv:o.lv,uid:o.uid,fbu:o.fbu,svt:+o.svt||0,svn:+o.svn||0,trs:+o.trs||0,sg:sg===undefined?1:sg,ids:[o.cvc].concat(Array.isArray(o.cvl)?o.cvl:[]).filter(Boolean)});
+function init(){const sv=load();LSG=sv?sgChk(sv):1;P=Object.assign(def(),sv||{});__ld0=ldSnap(P,LSG);if(!P.uid||!/^[a-z0-9]{6,16}$/.test(P.uid))P.uid=(Math.random().toString(36).slice(2,8)+Date.now().toString(36)).slice(0,14);if(!sv){P.gold=500;P.day=new Date().toISOString().slice(0,10);P.gv=3;save()}else{mig();mig3()}tinit();skInit();qday();P.x=SAFE*.45;P.y=500;P.dead=0;P.slow=0;/* v96: 파티 던전에서 쓰러진 채 저장된 경우 로비에서 못 움직이던 문제 */for(let z=0;z<NZ;z++){D.filter(d=>d.z==z).forEach(d=>{for(let i=0;i<32;i++)Ms.push(spawn(d))});Ms.push(spawn(B.find(b=>b.z==z)))}Ms.push(...DUMS);
 /* v148: 새로고침으로 필드 보스가 바로 되살아나지 않게 */for(const m of Ms)if(m.boss&&P.brt){const w=((+P.brt[m.d.z]||0)-Date.now())/1000;if(w>0){m.dead=1;m.dth=0;m.rt=Math.min(60,w)}}
 P.hp=Math.min(P.hp,MHP())||MHP();rs();admLoad();if(P.mcb){MC.block=1;setTimeout(()=>{$('mcban').style.display='block'},500)}try{mxBoot()}catch(e){console.error(e)}requestAnimationFrame(loop)}
 /* v152: VW·VH = 화면 좌표(예전 그대로), DQ = 실제로 그리는 배율. 느린 기기는 자동으로 낮춤 */
@@ -609,7 +621,7 @@ dx+=joy.x;dy+=joy.y;if(P.dead){dx=0;dy=0}const l=Math.hypot(dx,dy);if(l>1){dx/=l
 if(l>.1){P.fx=dx/(Math.min(l,1)||1);P.fy=dy/(Math.min(l,1)||1)}
 if(P.slow>0)P.slow-=dt;const MS=175*(1+SPD())*(P.slow>0?.55:1);const px0=P.x,py0=P.y;P.x+=dx*MS*dt;P.y+=dy*MS*dt;const mx=SAFE+(zmax()+1)*ZW-15;
 if(!DG&&P.x>mx){P.x=mx;if(zmax()<NZ-1&&(hint-=dt)<=0){hint=3;log('다음 지역은 Lv '+ZL[zmax()+1]+' 이상부터 입장할 수 있습니다','#fa8')}}
-P.x=Math.max(DG?15:-TRW+15,P.x);P.y=Math.max(15,Math.min(DG?985:FH-15,P.y));if(!DG){if(P.x<SAFE+16&&P.y>LH-15){if(px0>=SAFE+16)P.x=SAFE+16;else P.y=LH-15}if(P.x>=SAFE)obsPush(P,Math.min(NZ-1,Math.floor((P.x-SAFE)/ZW)),14)}/* v85: 로비·훈련장 아래 산맥 · 구역 장애물 충돌 */if(DG)P.x=Math.max(DX+20,Math.min(DX+980,P.x));if(!DG){const zz=pz();if(zz>=0){if(!P.zv.includes(zz))P.zv.push(zz);if(!P.q.z.includes(zz))P.q.z.push(zz)}else{P.hp=Math.min(MHP(),P.hp+MHP()*.04*dt);P.mp=Math.min(MMP(),P.mp+8*dt)}if(zz!==window._lz){if(window._lz!==undefined&&started){big={s:zz<0?'🏡 안전 지대':'⚔️ '+ZN[zz],c:zz<0?'#9effc2':'#ffd34d',t:1.6}}window._lz=zz}}
+P.x=Math.max(DG?15:-TRW+15,P.x);P.y=Math.max(15,Math.min(DG?985:FH-15,P.y));if(!DG){if(P.x<SAFE+16&&P.y>LH-15){if(px0>=SAFE+16)P.x=SAFE+16;else P.y=LH-15}if(P.x>=SAFE)obsPush(P,Math.min(NZ-1,Math.floor((P.x-SAFE)/ZW)),14)}/* v85: 로비·훈련장 아래 산맥 · 구역 장애물 충돌 */if(DG)P.x=Math.max(DX+20,Math.min(DX+980,P.x));if(!DG){const zz=pz();if(zz>=0){if(!P.zv.includes(zz))P.zv.push(zz);if(!P.q.z.includes(zz))P.q.z.push(zz)}else{P.hp=Math.min(MHP(),P.hp+MHP()*.04*dt);P.mp=Math.min(MMP(),P.mp+8*dt)}if(zz!==_lz){if(_lz!==undefined&&started){big={s:zz<0?'🏡 안전 지대':'⚔️ '+ZN[zz],c:zz<0?'#9effc2':'#ffd34d',t:1.6}}_lz=zz}}
 
 if(dt>0){P.vx=(P.x-px0)/dt;P.vy=(P.y-py0)/dt}dgUpd(dt);P.acd-=dt;P.scd-=dt;P.buf-=dt;P.sw=(P.sw||0)-dt;P.hp=Math.min(MHP(),P.hp+2*dt);
 ev-=dt;xb-=dt;if(ev<=0){ev=120;if(Math.random()<.5){xb=30;log('이벤트: 30초간 경험치 2배!','#fd0')}else{const g=20*P.lv;P.gold+=g;log('이벤트: 떠돌이 상인의 선물! +'+g+'골드','#fd0')}}
@@ -909,7 +921,7 @@ for(const m of Ms)if(m.boss&&!m.dead&&Math.hypot(m.x-P.x,m.y-P.y)<600){const bx=
 if(DG){cx.textAlign='left';cx.font='bold 13px JGF,sans-serif';cx.fillStyle='#b9a7ff';cx.fillText((DG.ph=='b'?'🏰 '+ROM[DG.st-1]+'단계 '+DS[DG.st-1].n+' 소환 중... '+Math.ceil(DG.bt)+'초':'🏰 던전 '+ROM[DG.st-1]+'단계 · 남은 시간 '+Math.ceil(DG.t)+'초')+(DG.pt?' · 👥'+DG.pt.mem.length+'명':'')+(P.dead?' · 👻 관전 중':''),10,by);if(DG.pt){let yy=by+16;cx.font='bold 11px JGF,sans-serif';for(const mm of DG.pt.mem){const me_=mm.p===(RM&&RM.me),o=me_?null:pm_(mm.p),hp=me_?(P.dead?0:P.hp/MHP()):(o?(o.presence.dd?0:(+o.presence.php||0)/100):0);cx.fillStyle='#0008';cx.fillRect(10,yy-8,150,13);cx.fillStyle=hp>0?'#3c3':'#555';cx.fillRect(10,yy-8,150*Math.max(0,Math.min(1,hp)),13);cx.fillStyle='#fff';cx.fillText((hp>0?'':'💀 ')+mm.n+(me_?' (나)':''),14,yy);yy+=16}}}
 cx.restore();cx.textAlign='center';
 if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);cx.fillStyle=fl.c;cx.fillRect(0,0,w,h);cx.globalAlpha=1}if(big){cx.textAlign='center';cx.globalAlpha=Math.min(1,big.t);cx.fillStyle=big.c;{let fs=34;cx.font='bold 34px JGT,JGF,sans-serif';const mw=cx.measureText(big.s).width*1.12+([...big.s].filter(c=>c.codePointAt(0)>0x2000&&c.codePointAt(0)<0xAC00||c.codePointAt(0)>0x1F000).length*14);if(mw>w-24){fs=Math.max(13,Math.floor(34*(w-24)/mw));cx.font='bold '+fs+'px JGT,JGF,sans-serif'}cx.lineWidth=4;cx.strokeStyle='#000a';cx.strokeText(big.s,w/2,h/3);cx.fillText(big.s,w/2,h/3)}cx.globalAlpha=1}}
-let tct=0;function loop(t){dqTick(t);if(started&&t-tct>1000){tct=t;tck()}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(started&&P&&P.tt){if(!document.hidden)P.tt.pt+=dt;if(LGd==null)LGd=P.gold;if(P.gold>LGd&&!P.inf)P.tt.gg+=P.gold-LGd;LGd=P.gold}const pui=ui&&DG&&DG.pt&&DG.pt.mem.length>1;if(pui){for(const k in keys)keys[k]=0;hold=0}/* v148: 파티 던전은 창을 열어도 멈추지 않음 */if((!ui||pui)&&started&&!MC.open){try{upd(dt)}catch(e){console.error(e)}}if(DG&&DG.pt&&DG.pt.host)ptHostTick(dt);shake-=dt;if(fl&&(fl.t-=dt)<=0)fl=null;et();if(RM&&started&&t-lp>120){lp=t;RM.presence({n:P.nick,x:Math.round(P.x),y:Math.round(P.y),lv:P.lv,tt:P.tt.eq,eq:peq(),c:P.cls||'',gv:3,u:P.uid,ee:[P.w?P.w.e:0,P.a?P.a.e:0,P.h?P.h.e:0,P.f?P.f.e:0],cp:CP(),dm:(P.tt.dmax||0),dc:(P.tt.dg||0),mc:mcNoRw()?1:0,mx:mxPres(),pid:(DG&&DG.pt)?DG.pt.id:'',dg:dgKey(),dd:P.dead?1:0,php:Math.max(0,Math.round(P.hp/MHP()*100))}).catch(()=>{})}try{draw()}catch(e){console.error(e);try{if(cx.reset)cx.reset();else cx.restore()}catch(x){}}try{hofUpd();tpUpd();homUpd();dgbUpd()}catch(e){console.error(e)}requestAnimationFrame(loop)}/* v99: 그리기 오류가 나도 화면이 멈추지 않게 */
+let tct=0;function loop(t){dqTick(t);if(++NATK>150){NATK=0;if(!natOk())return natStop()}if(started&&t-tct>1000){tct=t;tck()}const dt=Math.min(.05,(t-last)/1000||0);last=t;if(started&&P&&P.tt){if(!document.hidden)P.tt.pt+=dt;if(LGd==null)LGd=P.gold;if(P.gold>LGd&&!P.inf)P.tt.gg+=P.gold-LGd;LGd=P.gold}const pui=ui&&DG&&DG.pt&&DG.pt.mem.length>1;if(pui){for(const k in keys)keys[k]=0;hold=0}/* v148: 파티 던전은 창을 열어도 멈추지 않음 */if((!ui||pui)&&started&&!MC.open){try{upd(dt)}catch(e){console.error(e)}}if(DG&&DG.pt&&DG.pt.host)ptHostTick(dt);shake-=dt;if(fl&&(fl.t-=dt)<=0)fl=null;et();if(RM&&started&&t-lp>120){lp=t;RM.presence({n:P.nick,x:Math.round(P.x),y:Math.round(P.y),lv:P.lv,tt:P.tt.eq,eq:peq(),c:P.cls||'',gv:3,u:P.uid,ee:[P.w?P.w.e:0,P.a?P.a.e:0,P.h?P.h.e:0,P.f?P.f.e:0],cp:CP(),dm:(P.tt.dmax||0),dc:(P.tt.dg||0),mc:mcNoRw()?1:0,mx:mxPres(),pid:(DG&&DG.pt)?DG.pt.id:'',dg:dgKey(),dd:P.dead?1:0,php:Math.max(0,Math.round(P.hp/MHP()*100))}).catch(()=>{})}try{draw()}catch(e){console.error(e);try{if(cx.reset)cx.reset();else cx.restore()}catch(x){}}try{hofUpd();tpUpd();homUpd();dgbUpd()}catch(e){console.error(e)}requestAnimationFrame(loop)}/* v99: 그리기 오류가 나도 화면이 멈추지 않게 */
 function op(n){if(ui==9)return;$('o').scrollTop=0;SKS=null;ui=ui==n?0:n;bsel=null;if(ui!=5)tsel=-1;ren()}
 function sp(k){if(P.pts>0){P.pts--;P[k]++;ren()}}
 /* v63: 스탯 여러 개 한 번에 찍기 */let SPQ=1;function spQ(v){SPQ=Math.max(1,Math.min(Math.max(1,P.pts),Math.floor(+v)||1));ren()}
@@ -1258,7 +1270,7 @@ return h+'<p><small style="color:#889">🟢 지금 플레이 중 · 통산 기�
 function chAdd(n,t,me,sys){CH.push({n,t,me,sys});if(CH.length>40)CH.shift();const h=$('chh');if(h){h.innerHTML=CH.map(c=>c.sys?'<div style="color:#8f8">'+esc(c.t)+'</div>':'<div><b style="color:'+(c.me?'#fd0':'#9df')+'">'+esc(c.n)+'</b>: '+esc(c.t)+'</div>').join('');h.scrollTop=1e6}
 if(!me&&$('cb').style.display!='flex'){const b=document.querySelector('#tp button');b&&b.classList.add('unread')}}
 function toast(t,c){if(LQ){LQ.push(['t',t,c]);return}const e=$('toast');e.textContent=t;e.style.background=c||'#ffd34d';e.style.color='#191919';e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',4500)}
-async function net(){try{RM=await mkRoom()}catch(e){RM=null}window.NETDONE=1;if(!RM)return;
+async function net(){try{RM=await mkRoom()}catch(e){RM=null}NETDONE=1;if(!RM)return;
 RMQ.forEach(f=>{try{f()}catch(e){console.error(e)}});setTimeout(()=>{if(started&&P&&P.nkp)nkCheck(P.nick).then(r=>{if(r.ok)nkClaim(P.nick,r.k)}).catch(()=>{})},3000);RM.onPeers(c=>{onl=c.peers.filter(p=>!p.isMe&&p.presence&&p.presence.n);const now=new Set(onl.map(p=>p.peer));
 for(const p of onl)if(!KN[p.peer]){KN[p.peer]=String(p.presence.n).slice(0,12);chAdd('', '👋 '+KN[p.peer]+'님이 입장했습니다',0,1);log('👋 '+esc(KN[p.peer])+'님이 입장했습니다','#8f8')}
 for(const k in KN)if(!now.has(k)){chAdd('','🚪 '+KN[k]+'님이 나갔습니다',0,1);delete KN[k]}});
@@ -1283,11 +1295,11 @@ const nkKey=n=>encodeURIComponent(String(n||'').replace(/\s+/g,'').toLowerCase()
 const nkShake=()=>{const e=$('ni');e.focus();e.animate&&e.animate([{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],{duration:240,iterations:2})};
 function nkErr(t){const e=$('nerr');e.textContent=t;e.style.display='block';$('ni').style.borderColor='#f55';nkShake()}
 /* v79: 닉네임 중복 확인 — 등록부 + 순위표(기존 유저)에서 다른 계정이 쓰는지 확인 */
-async function nkCheck(nv){const k=nkKey(nv);if(ADM){for(let i=0;i<30&&!RM&&!window.NETDONE;i++)await new Promise(r=>setTimeout(r,100));return RM&&RM.nickSet?{ok:1,k}:{off:1}}/* v91: 관리자는 중복 검사 없이 닉네임을 가져감 (다른 기기·옛 계정에 같은 이름이 있어도) */for(let i=0;i<30&&!RM&&!window.NETDONE;i++)await new Promise(r=>setTimeout(r,100));if(!RM||!RM.nickGet)return{off:1};
+async function nkCheck(nv){const k=nkKey(nv);if(ADM){for(let i=0;i<30&&!RM&&!NETDONE;i++)await new Promise(r=>setTimeout(r,100));return RM&&RM.nickSet?{ok:1,k}:{off:1}}/* v91: 관리자는 중복 검사 없이 닉네임을 가져감 (다른 기기·옛 계정에 같은 이름이 있어도) */for(let i=0;i<30&&!RM&&!NETDONE;i++)await new Promise(r=>setTimeout(r,100));if(!RM||!RM.nickGet)return{off:1};
  const o=await RM.nickGet(k);if(o===undefined)return{off:1};if(o&&o.u&&o.u!==P.uid)return{taken:1};if(o&&o.u===P.uid)return{ok:1,k};
  for(const u in LB){if(u!==P.uid&&LB[u]&&nkKey(LB[u].n)===k)return{taken:1}}return{ok:1,k}}
 function nkClaim(nv,k){if(!RM||!RM.nickSet)return;if(P.nkk&&P.nkk!==k)RM.nickSet(P.nkk,null);RM.nickSet(k,{u:P.uid,n:nv,ts:Date.now()});P.nkk=k;P.nkp=0}
-let goBusy=0;async function go(){if(started||goBusy)return;if(!window.FB||!FB.ok){if(window.fbNeed)fbNeed();return}if(P&&P.ban){banScreen();return}const nv=$('ni').value.trim().slice(0,12)||'모험가';if(!nickLive()){nkShake();return}
+let goBusy=0;async function go(){if(started||goBusy)return;if(!FB||!FB.ok){if(window.fbNeed)fbNeed();return}if(P&&P.ban){banScreen();return}const nv=$('ni').value.trim().slice(0,12)||'모험가';if(!nickLive()){nkShake();return}
  goBusy=1;const gb=document.querySelector('#ln button[onclick^="go"]');const gt=gb?gb.textContent:'';if(gb){gb.disabled=true;gb.textContent='닉네임 확인 중...'}
  let r;try{r=await nkCheck(nv)}catch(e){r={off:1}}goBusy=0;if(gb){gb.disabled=false;gb.textContent=gt}
  if(r.taken){nkErr('⚠️ 이미 다른 사람이 쓰고 있는 닉네임이에요. 다른 닉네임으로 바꿔 주세요.');return}
@@ -1517,11 +1529,11 @@ function fAll(){const eqd=['w','a','h','f'].filter(k=>P[k]).map(k=>({it:P[k],eq:
 function fValid(){return F.it&&([P.w,P.a,P.h,P.f].includes(F.it)||P.inv.includes(F.it))}
 function fStat(i){const k=['w','a','h','f'].find(k=>P[k]===i);if(k=='w')return{l:'공격력',v:()=>ATK()};if(k=='a'||k=='h')return{l:'방어력',v:()=>Math.round(DEF())};if(k=='f')return{l:'이동속도',v:()=>'+'+Math.round(SPD()*100)+'%'};return null}
 function fPick(i){if(F.busy)return;if(!i){fRen();return}F.it=i;F.res=null;fSay(FL.sel[fTier(i.g)]);snd(220,.12,'triangle',.06);fRen()}
-function fShow(){if(!F.open){F.open=1;try{window.fbCommit&&fbCommit()}catch(e){}$('fg').style.display='block';if(!fValid())F.it=P.w||P.inv[0]||null;F.it?fSay(FL.sel[fTier(F.it.g)]):fSay(FL.none);fRen();cancelAnimationFrame(F.raf);let lt=0;const L=t=>{if(!F.open)return;const dt=Math.min(.05,(t-lt)/1000||0);lt=t;fDraw(dt);F.raf=requestAnimationFrame(L)};F.raf=requestAnimationFrame(L)}}
+function fShow(){if(!F.open){F.open=1;try{fbCommit&&fbCommit()}catch(e){}$('fg').style.display='block';if(!fValid())F.it=P.w||P.inv[0]||null;F.it?fSay(FL.sel[fTier(F.it.g)]):fSay(FL.none);fRen();cancelAnimationFrame(F.raf);let lt=0;const L=t=>{if(!F.open)return;const dt=Math.min(.05,(t-lt)/1000||0);lt=t;fDraw(dt);F.raf=requestAnimationFrame(L)};F.raf=requestAnimationFrame(L)}}
 function fHide(){F.open=0;$('fg').style.display='none';cancelAnimationFrame(F.raf)}
 function fSkRen(){const own=skOwned().slice().sort((a,b)=>(SKM[a].cls=='boss')-(SKM[b].cls=='boss')||(SKM[a].lv||0)-(SKM[b].lv||0));if(!F.sk||!own.includes(F.sk))F.sk=(P.sk.slots.find(x=>x&&own.includes(x)))||own[0]||null;
  document.querySelector('#fg .cL h4').textContent='✨ 보유 스킬';
- $('fl').innerHTML=own.map(id=>{const k=SKM[id],L=skLv(id),eq=P.sk.slots.includes(id);return'<div class="fi'+(id===F.sk?' on':'')+'" style="border-color:'+(k.cls=='boss'?'#ffd700':L>=SKLMAX?'#ff9ee6':'#6a5acd')+'" onclick="if(!F.busy){F.sk=\''+id+'\';snd(330,.1,\'triangle\',.05);fRen()}">'+(eq?'<span class=tg>장착</span>':'')+'<span style="font-size:26px;line-height:1.2">'+k.i+'</span><small>'+k.n+'</small><small><b style="color:#ffcf6a">+'+L+'</b></small></div>'}).join('')||'<small>스킬이 없습니다</small>';
+ $('fl').innerHTML=own.map(id=>{const k=SKM[id],L=skLv(id),eq=P.sk.slots.includes(id);return'<div class="fi'+(id===F.sk?' on':'')+'" style="border-color:'+(k.cls=='boss'?'#ffd700':L>=SKLMAX?'#ff9ee6':'#6a5acd')+'" onclick="fSk(\''+id+'\')">'+(eq?'<span class=tg>장착</span>':'')+'<span style="font-size:26px;line-height:1.2">'+k.i+'</span><small>'+k.n+'</small><small><b style="color:#ffcf6a">+'+L+'</b></small></div>'}).join('')||'<small>스킬이 없습니다</small>';
  $('fmat').innerHTML='💎 강화석 <b>'+P.st.toLocaleString()+'</b>개 &nbsp; 🛡️ 보호권 <b>'+(P.prot||0)+'</b>장<br><small style="color:#cbb">+5부터 실패하면 1단계 하락 · 보호권으로 막을 수 있어요</small>';{const pb=$('fprot'),L0=F.sk?skLv(F.sk):0,nd=skPN(L0);pb.style.display='';if(!((P.prot||0)>=nd)||L0<5)F.skP=0;pb.className=F.skP?'on':'';pb.disabled=!!F.busy||L0<5||!((P.prot||0)>=nd);pb.innerHTML=L0<5?'🛡️ 보호권<br><small>+5부터</small>':(F.skP?'🛡️ 보호권 '+nd+'장<br><b>사용 ON</b>':'🛡️ 보호권 '+nd+'장<br>사용 OFF');pb.onclick=()=>{if(F.busy)return;F.skP=!F.skP;snd(F.skP?660:330,.08,'triangle',.06);fRen()}}
  const go=$('fgo'),id=F.sk;if(!id){$('fi2').innerHTML='<h4>✨ 스킬 강화</h4><small>스킬을 먼저 배워 주세요.</small>';go.disabled=true;go.textContent='스킬 없음';return}
  const k=SKM[id],L=skLv(id),c=L<SKLMAX?skCost(L):0,pct=n=>'+'+Math.round(n*6)+'%';
@@ -1573,7 +1585,7 @@ else if(useP){kind='prot';to=from}else if(from>0&&Math.random()<FDES(from)){kind
 P.gold-=c;P.st-=sn;if(kind=='prot'){P.prot-=PRN(from);P.tt.pu=(P.tt.pu||0)+PRN(from)}if(to>(P.tt.emx||0))P.tt.emx=to;if(kind=='zero')P.tt.fz=(P.tt.fz||0)+1;i.e=to;
 if(ok){P.tt.es++;P.tt.ec++;P.tt.eb=Math.max(P.tt.eb,P.tt.ec);if(kind=='crit')P.tt.fcr=(P.tt.fcr||0)+1;if(kind=='sup')P.tt.fsc=(P.tt.fsc||0)+1}else P.tt.ec=0;const after=st?st.v():iv(i);
 P.fr=P.fr||{n:0,best:null,log:[]};P.fr.log.push({w:nm(Object.assign({},i,{e:0})),g:i.g,f:from,t:i.e,ok,k:kind,ts:Date.now()});if(P.fr.log.length>30)P.fr.log.shift();
-if(ok){P.fr.n++;if(!P.fr.best||i.e>P.fr.best.e||(i.e==P.fr.best.e&&i.g>P.fr.best.g))P.fr.best={w:G[i.g]+' '+i.t,g:i.g,e:i.e}}save();if(from>=8)try{window.fbCommit&&fbCommit()}catch(e){}
+if(ok){P.fr.n++;if(!P.fr.best||i.e>P.fr.best.e||(i.e==P.fr.best.e&&i.g>P.fr.best.g))P.fr.best={w:G[i.g]+' '+i.t,g:i.g,e:i.e}}save();if(from>=8)try{fbCommit&&fbCommit()}catch(e){}
 F.an={t:0,dur:1.5+Math.min(1.1,from*.08),ok,kind,from,to:i.e,b:before,a:after,lab:st?st.l:'장비 수치',hit:0,g:i.g};F.res=null;if(useP)fSayBag(FL.mock);else fSay(FL.start[from<5?0:from<10?1:2]);fRen()}
 const FCRIT=.001,FSUP=.00001;
 function fBuyP(n){if(F.busy)return;n=Math.min(n,4999-(P.prot||0));if(n<1){toast('보호권은 최대 4,999장까지 가질 수 있어요','#ffb3b3');return}if(P.st<20*n){toast('강화석이 부족해요 ('+(20*n)+'개 필요)','#ffb3b3');return}P.st-=20*n;P.prot=(P.prot||0)+n;save();snd(880,.1,'triangle',.06);toast('🛡️ 강화보호권 +'+n+' (💎-'+(20*n)+')','#8cf');fRen()}
@@ -2101,8 +2113,8 @@ function svShow(){const t=$('svt');if(!t)return;t.value=svExp();t.select();$('sv
 function svFile(){try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svExp()],{type:'text/plain'}));a.download='jonggyeol-save-'+new Date().toISOString().slice(0,10)+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);$('svm').textContent='✅ 저장 파일을 내려받았습니다.'}catch(e){$('svm').textContent='파일 저장이 안 되는 환경입니다. 코드 복사를 이용하세요.'}}
 function svImp(){const o=svParse($('svt').value),msg=$('svm');if(!o){msg.textContent='❌ 올바른 저장 코드가 아닙니다. 코드 전체를 빠짐없이 붙여넣었는지 확인하세요.';svArm=0;return}
 if(!svArm){svArm=1;msg.innerHTML='⚠️ Lv '+(+o.lv)+' · 💰'+(+o.gold||0).toLocaleString()+' · '+esc(String(o.nick||'모험가').slice(0,12))+' 기록을 불러오면 <b>현재 기록이 덮어써집니다.</b> 한 번 더 누르면 불러옵니다.';return}
-try{localStorage.setItem('jgrpg1',JSON.stringify(o))}catch(e){msg.textContent='❌ 이 브라우저에 저장할 수 없습니다.';return}window._noSave=1;started=0;msg.textContent='✅ 불러오기 완료! 다시 시작합니다...';setTimeout(()=>location.reload(),600)}
-function lsImp(){$('lsm').textContent='이제 계정 로그인으로 기록이 저장돼요. 저장 코드는 더 이상 쓰지 않아요.';return;const o=svParse($('lst').value);if(!o){$('lsm').textContent='❌ 올바른 저장 코드가 아닙니다.';return}try{localStorage.setItem('jgrpg1',JSON.stringify(o))}catch(e){$('lsm').textContent='❌ 저장할 수 없는 환경입니다.';return}window._noSave=1;$('lsm').textContent='✅ Lv '+(+o.lv)+' 기록을 불러왔습니다. 다시 시작합니다...';setTimeout(()=>location.reload(),600)}
+try{localStorage.setItem('jgrpg1',JSON.stringify(o))}catch(e){msg.textContent='❌ 이 브라우저에 저장할 수 없습니다.';return}_noSave=1;started=0;msg.textContent='✅ 불러오기 완료! 다시 시작합니다...';setTimeout(()=>location.reload(),600)}
+function lsImp(){$('lsm').textContent='이제 계정 로그인으로 기록이 저장돼요. 저장 코드는 더 이상 쓰지 않아요.';return;const o=svParse($('lst').value);if(!o){$('lsm').textContent='❌ 올바른 저장 코드가 아닙니다.';return}try{localStorage.setItem('jgrpg1',JSON.stringify(o))}catch(e){$('lsm').textContent='❌ 저장할 수 없는 환경입니다.';return}_noSave=1;$('lsm').textContent='✅ Lv '+(+o.lv)+' 기록을 불러왔습니다. 다시 시작합니다...';setTimeout(()=>location.reload(),600)}
 function svUI(){return'';return'<div style="border:1px solid #4a7;border-radius:8px;padding:8px;margin:8px 0"><b>💾 저장 코드</b><br><small style="color:#aaa">기기·주소가 바뀌어도 이 코드로 기록을 옮길 수 있습니다.</small><br><button onclick="svShow()">코드 복사</button> <button onclick="svFile()">파일로 저장</button> <button onclick="svImp()">불러오기</button><textarea id=svt rows=3 placeholder="불러올 때는 여기에 저장 코드를 붙여넣고 [불러오기]를 누르세요" style="width:100%;margin-top:6px;font-size:11px;background:#0008;color:#fff;border:1px solid #456;border-radius:6px;touch-action:auto;user-select:text;-webkit-user-select:text" oninput="svArm=0"></textarea><p id=svm style="font-size:12px;margin:4px 0;color:#ccd"></p></div>'}
 
 /* ===== 보상 코드 시스템 =====
@@ -2141,13 +2153,14 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-22',v:'v152',lab:'',t:'🆕 12월 22일 업데이트',pages:[
+{day:'2026-12-22',v:'v153',lab:'',t:'🆕 12월 22일 업데이트',pages:[
  {h:'🛠 수정',items:[
  ['💰','골드 사라짐 수정','게임을 나갔다 들어오면 그사이 번 골드·강화석·레벨이 사라질 수 있던 문제 수정'],
  ['🤝','거래 안정화','거래 도중 연결이 끊기거나 취소되면 물건이 사라질 수 있던 문제 수정'],
  ['🏆','순위표 수정','던전 15단계 클리어가 순위와 정보창에 안 나오던 문제 수정'],
  ['📣','강화 소식 수정','16강 이상 강화 성공 소식이 안 뜨던 문제 수정'],
- ['🚫','부정 이용 방지','버그를 이용해 이득을 볼 수 있던 여러 문제를 막았어요']]},
+ ['🚫','부정 이용 방지','버그를 이용해 이득을 볼 수 있던 여러 문제를 막았어요'],
+ ['🛡️','해킹 프로그램 차단','골드·레벨·장비를 고치거나 자동 사냥을 하는 외부 프로그램을 막았어요']]},
  {h:'🎨 화면',items:[
  ['🖼️','화질 개선','캐릭터·몬스터·배경·정보창이 훨씬 선명해졌어요'],
  ['🔤','새 글씨체','게임 전체 글씨체가 바뀌었어요'],
@@ -2293,25 +2306,27 @@ let bsel=null;const BSM={on:0,sel:new Set()};
 const prot=it=>!!(it.lk||it.g>=6||it.e>0);
 function bsTog(it){if(it.lk){toast('🔒 잠긴 아이템은 판매할 수 없습니다. 잠금을 먼저 해제하세요','#ffb3b3');return}BSM.sel.has(it)?BSM.sel.delete(it):BSM.sel.add(it);ren()}
 function bsAll(){P.inv.forEach(it=>{if(!prot(it))BSM.sel.add(it)});ren()}
+function sellAllGo(){sellList(P.inv.filter(it=>!prot(it)));bsel=null;ren()}function srtSet(k){P.srt=k==='t'?'t':'g';bsel=null;ren()}function bsmTog(){BSM.on=BSM.on?0:1;BSM.sel.clear();bsel=null;ren()}function bsmClr(){BSM.sel.clear();ren()}function bsTogI(i){const it=P.inv[i];if(it)bsTog(it)}
+function fTab(t){F.tab=t==='log'?'log':'forge';fRen()}function fSk(id){if(!F.busy){F.sk=String(id);snd(330,.1,'triangle',.05);fRen()}}
 function sellList(list){list=list.filter(it=>P.inv.includes(it)&&!it.lk);if(!list.length)return 0;let g=0;for(const it of list)g+=val(it);P.inv=P.inv.filter(it=>!list.includes(it));P.gold+=g;list.forEach(it=>BSM.sel.delete(it));save();log('판매: '+list.length+'개 (+'+g.toLocaleString()+'g)','#ffd34d');snd(990,.12,'triangle',.07);toast('💰 '+list.length+'개 판매 · +'+g.toLocaleString()+'g','#ffd34d');return g}
 function bsSell(){const l=[...BSM.sel];if(!l.length){toast('판매할 아이템을 선택하세요','#ffb3b3');return}sellList(l);bsel=null;ren()}
 function bsAllAsk(){const l=P.inv.filter(it=>!prot(it)),pr=P.inv.length-l.length,g=l.reduce((a,it)=>a+val(it),0);if(!l.length){toast('판매할 수 있는 아이템이 없습니다 (보호 '+pr+'개)','#ffb3b3');return}
-const c=$('cfm');c.innerHTML='<div class=cfb><h3 style="margin:0 0 8px">정말 모든 아이템을 판매하시겠습니까?</h3><p>판매 대상 <b>'+l.length+'개</b> · 총 <b style="color:#ffd34d">'+g.toLocaleString()+'g</b></p><p style="color:#9df;font-size:13px">🛡 보호되어 제외: '+pr+'개 (잠금 · 전설급 이상 · 강화된 장비)<br>장착 중인 장비는 판매되지 않습니다</p><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button onclick="$(\'cfm\').style.display=\'none\'">취소</button><button style="background:#a33;border-color:#f88" onclick="$(\'cfm\').style.display=\'none\';sellList(P.inv.filter(it=>!prot(it)));bsel=null;ren()">모두 판매</button></div></div>';c.style.display='flex'}
+const c=$('cfm');c.innerHTML='<div class=cfb><h3 style="margin:0 0 8px">정말 모든 아이템을 판매하시겠습니까?</h3><p>판매 대상 <b>'+l.length+'개</b> · 총 <b style="color:#ffd34d">'+g.toLocaleString()+'g</b></p><p style="color:#9df;font-size:13px">🛡 보호되어 제외: '+pr+'개 (잠금 · 전설급 이상 · 강화된 장비)<br>장착 중인 장비는 판매되지 않습니다</p><div style="display:flex;gap:8px;justify-content:center;margin-top:10px"><button onclick="$(\'cfm\').style.display=\'none\'">취소</button><button style="background:#a33;border-color:#f88" onclick="$(\'cfm\').style.display=\'none\';sellAllGo()">모두 판매</button></div></div>';c.style.display='flex'}
 function lkTog(v){const it=P.inv[v];if(!it)return;it.lk=it.lk?0:1;if(it.lk)BSM.sel.delete(it);save();ren()}
 function bsort(){const TO=['검','도끼','망치','갑옷','투구','신발'],ix=P.inv.map((it,i)=>i);
 if((P.srt||'g')=='t')ix.sort((a,b)=>TO.indexOf(P.inv[a].t)-TO.indexOf(P.inv[b].t)||P.inv[b].g-P.inv[a].g||iv(P.inv[b])-iv(P.inv[a]));
 else ix.sort((a,b)=>P.inv[b].g-P.inv[a].g||iv(P.inv[b])-iv(P.inv[a])||TO.indexOf(P.inv[a].t)-TO.indexOf(P.inv[b].t));return ix}
 function bs(k,v){bsel=k==null?null:{k,v};ren()}
 function bagui(){if(BT=='skill')return bagTabs()+skBag();let h=bagTabs()+'<div class=bst><span>Lv '+P.lv+' ('+Math.floor(P.xp/need(P.lv)*100)+'%)</span><span>⚔️ '+ATK()+'</span><span>🛡 '+DEF().toFixed(0)+'</span><span>❤️ '+MHP()+'</span><span>💥 '+(CRT()*100).toFixed(1)+'%</span><span>👟 +'+Math.round(SPD()*100)+'%</span></div>';
-if(P.pts){const q=Math.max(1,Math.min(SPQ,P.pts));h+='<div class=bst><span style="border-color:#fd0">포인트 '+P.pts+'</span></div><div class=qty onclick="event.stopPropagation()" style="margin:4px 0"><button onclick="spQ(SPQ-1)">−</button><input type=number min=1 max='+P.pts+' value="'+q+'" onchange="spQ(this.value)" inputmode=numeric><button onclick="spQ(SPQ+1)">+</button><button onclick="spQ(10)">10</button><button onclick="spQ(P.pts)">최대</button></div><div class=bst><button onclick="spN(\'pa\')">⚔️ 공격 +'+(q*2)+'</button><button onclick="spN(\'ph\')">❤️ 체력 +'+(q*10)+'</button><button onclick="spN(\'pd\')">🛡 방어 +'+q+'</button><button onclick="spN(\'pcr\')"'+((P.pcr||0)>=PCMAX?' disabled':'')+'>💥 치명 '+((P.pcr||0)>=PCMAX?'MAX':'+'+(Math.min(q,PCMAX-(P.pcr||0))*.2).toFixed(1)+'%')+'</button></div><p style="font-size:11px;color:#889;margin:2px 0 6px">포인트 '+q+'개를 한 번에 찍어요 (1포인트 = 공격 +2 · 체력 +10 · 방어 +1 · 치명타 +0.2%, 치명은 최대 10포인트)</p>'}
+if(P.pts){const q=Math.max(1,Math.min(SPQ,P.pts));h+='<div class=bst><span style="border-color:#fd0">포인트 '+P.pts+'</span></div><div class=qty onclick="event.stopPropagation()" style="margin:4px 0"><button onclick="spQ(SPQ-1)">−</button><input type=number min=1 max='+P.pts+' value="'+q+'" onchange="spQ(this.value)" inputmode=numeric><button onclick="spQ(SPQ+1)">+</button><button onclick="spQ(10)">10</button><button onclick="spQ(1e9)">최대</button></div><div class=bst><button onclick="spN(\'pa\')">⚔️ 공격 +'+(q*2)+'</button><button onclick="spN(\'ph\')">❤️ 체력 +'+(q*10)+'</button><button onclick="spN(\'pd\')">🛡 방어 +'+q+'</button><button onclick="spN(\'pcr\')"'+((P.pcr||0)>=PCMAX?' disabled':'')+'>💥 치명 '+((P.pcr||0)>=PCMAX?'MAX':'+'+(Math.min(q,PCMAX-(P.pcr||0))*.2).toFixed(1)+'%')+'</button></div><p style="font-size:11px;color:#889;margin:2px 0 6px">포인트 '+q+'개를 한 번에 찍어요 (1포인트 = 공격 +2 · 체력 +10 · 방어 +1 · 치명타 +0.2%, 치명은 최대 10포인트)</p>'}
 h+='<div class=bst style="align-items:center"><span style="font-size:12px">배분: ⚔️'+(P.pa||0)+' · ❤️'+(P.ph||0)+' · 🛡'+(P.pd||0)+' · 💥'+(P.pcr||0)+'/'+PCMAX+'</span><button onclick="statReset()" style="margin-left:auto">🔄 스탯 초기화</button></div>'+asellUI();
 const SN={w:'무기',a:'갑옷',h:'투구',f:'신발'};
 const idet=v=>{const it=P.inv[v],c=P[SL(it.t)],d=iv(it)-(c?iv(c):0);return'<div class=bdt data-det style="grid-column:1/-1;margin:0"><img src="'+icon(it.t,it.g)+'" width=36 style="vertical-align:middle;float:left;margin-right:6px"><b style="color:'+GC[it.g]+'">'+nm(it)+'</b><br><small>능력치 '+iv(it)+' <span style="color:'+(d>=0?'#8f8':'#f88')+'">('+(d>=0?'▲+':'▼')+d+')</span> · 필요 Lv'+it.l+'</small><div style="clear:both;margin-top:6px"><button onclick="eq('+v+')">장착</button> <button onclick="sl('+v+')"'+(it.lk?' disabled':'')+'>판매 '+val(it)+'g</button> <button onclick="lkTog('+v+')">'+(it.lk?'🔓 잠금 해제':'🔒 잠금')+'</button> <button onclick="bs(null)">닫기</button></div></div>'};
 h+='<div class=eqg>'+['w','a','h','f'].map(k=>{const i=P[k],sel=bsel&&bsel.k=='e'&&bsel.v==k;return i?'<div class="it'+(sel?' sel':'')+(i.g==6?' myth':i.g>=7?' hg'+i.g:'')+'" style="border-color:'+GC[i.g]+'" onclick="bs(\'e\',\''+k+'\')">'+(i.e?'<span class=en>+'+i.e+'</span>':'')+'<img src="'+icon(i.t,i.g)+'"><small style="color:'+GC[i.g]+'">'+SN[k]+'</small></div>':'<div class=it style="border-style:dashed;opacity:.5"><small>'+SN[k]+'<br>없음</small></div>'}).join('')+'</div>';
 if(bsel&&bsel.k=='e'&&P[bsel.v]){const i=P[bsel.v],c=EC(i.e);h+='<div class=bdt><b style="color:'+GC[i.g]+'">'+nm(i)+'</b><br><small>능력치 '+iv(i)+' · 강화 +'+i.e+'</small><br><button onclick="bs(null)">닫기</button></div>'}
-h+='<div class=srt style="display:flex;align-items:center;gap:6px;margin:10px 0 6px"><b style="flex:1">가방 '+P.inv.length+'/'+(30+(P.bx||0))+'</b><button class="'+((P.srt||'g')=='g'?'on':'')+'" onclick="P.srt=\'g\';bsel=null;ren()">희귀도순</button><button class="'+(P.srt=='t'?'on':'')+'" onclick="P.srt=\'t\';bsel=null;ren()">장비순</button><button class="'+(BSM.on?'on':'')+'" onclick="BSM.on=BSM.on?0:1;BSM.sel.clear();bsel=null;ren()">🏷 판매 모드</button></div>';
-if(BSM.on){const sl=[...BSM.sel].filter(it=>P.inv.includes(it)),sg=sl.reduce((a,it)=>a+val(it),0);h+='<div class=sellbar><span style="flex:1 1 100%">🏷 판매 모드: 아이템을 눌러 선택 · 선택 <b>'+sl.length+'</b>개 · 합계 <b style="color:#ffd34d">'+sg.toLocaleString()+'g</b><br><small style="color:#9df">🛡 보호(잠금·신화급 이상·강화된 장비)는 모두 선택/모두 판매에서 제외 · 장착 장비는 판매 불가</small></span><button onclick="bsAll()">모두 선택</button><button onclick="BSM.sel.clear();ren()">선택 해제</button><button onclick="bsSell()" style="background:#7a5a10;border-color:#ffd34d">선택 판매</button><button onclick="bsAllAsk()" style="background:#7a1f1f;border-color:#f88">모두 판매</button></div>'}
-h+='<div class=ivg>'+bsort().map(i=>{const it=P.inv[i],c=P[SL(it.t)],d=iv(it)-(c?iv(c):0),sel=bsel&&bsel.k=='i'&&bsel.v==i;return'<div class="it'+(sel?' sel':'')+(it.g==6?' myth':it.g>=7?' hg'+it.g:'')+'" style="border-color:'+GC[it.g]+'" onclick="'+(BSM.on?'bsTog(P.inv['+i+'])':(sel?'bs(null)':'bs(\'i\','+i+')'))+'">'+(it.e?'<span class=en>+'+it.e+'</span>':'')+'<span class=cp style="color:'+(d>0?'#8f8':d<0?'#f66':'#aaa')+'">'+(d>0?'▲':d<0?'▼':'=')+'</span><img src="'+icon(it.t,it.g)+'"><small style="color:'+GC[it.g]+'">'+G[it.g].replace('급','')+'</small>'+(it.lk?'<span class=pr>🔒</span>':prot(it)?'<span class=pr>🛡</span>':'')+(BSM.on&&BSM.sel.has(it)?'<span class=ck>✔</span>':'')+'</div>'+(sel&&!BSM.on?idet(i):'')}).join('')+(P.inv.length?'':'<small style="color:#888;grid-column:1/-1">비어 있음 · 상점 뽑기로 장비를 얻으세요</small>')+'</div>';
+h+='<div class=srt style="display:flex;align-items:center;gap:6px;margin:10px 0 6px"><b style="flex:1">가방 '+P.inv.length+'/'+(30+(P.bx||0))+'</b><button class="'+((P.srt||'g')=='g'?'on':'')+'" onclick="srtSet(\'g\')">희귀도순</button><button class="'+(P.srt=='t'?'on':'')+'" onclick="srtSet(\'t\')">장비순</button><button class="'+(BSM.on?'on':'')+'" onclick="bsmTog()">🏷 판매 모드</button></div>';
+if(BSM.on){const sl=[...BSM.sel].filter(it=>P.inv.includes(it)),sg=sl.reduce((a,it)=>a+val(it),0);h+='<div class=sellbar><span style="flex:1 1 100%">🏷 판매 모드: 아이템을 눌러 선택 · 선택 <b>'+sl.length+'</b>개 · 합계 <b style="color:#ffd34d">'+sg.toLocaleString()+'g</b><br><small style="color:#9df">🛡 보호(잠금·신화급 이상·강화된 장비)는 모두 선택/모두 판매에서 제외 · 장착 장비는 판매 불가</small></span><button onclick="bsAll()">모두 선택</button><button onclick="bsmClr()">선택 해제</button><button onclick="bsSell()" style="background:#7a5a10;border-color:#ffd34d">선택 판매</button><button onclick="bsAllAsk()" style="background:#7a1f1f;border-color:#f88">모두 판매</button></div>'}
+h+='<div class=ivg>'+bsort().map(i=>{const it=P.inv[i],c=P[SL(it.t)],d=iv(it)-(c?iv(c):0),sel=bsel&&bsel.k=='i'&&bsel.v==i;return'<div class="it'+(sel?' sel':'')+(it.g==6?' myth':it.g>=7?' hg'+it.g:'')+'" style="border-color:'+GC[it.g]+'" onclick="'+(BSM.on?'bsTogI('+i+')':(sel?'bs(null)':'bs(\'i\','+i+')'))+'">'+(it.e?'<span class=en>+'+it.e+'</span>':'')+'<span class=cp style="color:'+(d>0?'#8f8':d<0?'#f66':'#aaa')+'">'+(d>0?'▲':d<0?'▼':'=')+'</span><img src="'+icon(it.t,it.g)+'"><small style="color:'+GC[it.g]+'">'+G[it.g].replace('급','')+'</small>'+(it.lk?'<span class=pr>🔒</span>':prot(it)?'<span class=pr>🛡</span>':'')+(BSM.on&&BSM.sel.has(it)?'<span class=ck>✔</span>':'')+'</div>'+(sel&&!BSM.on?idet(i):'')}).join('')+(P.inv.length?'':'<small style="color:#888;grid-column:1/-1">비어 있음 · 상점 뽑기로 장비를 얻으세요</small>')+'</div>';
 h+=svUI()+'<details style="margin-top:10px"><summary>⚙️ 설정 · 기록</summary><p><button onclick="op(7)">⚙️ 소리·저장·코드 설정 열기</button></p><p style="color:#aaa;font-size:12px">획득 기록: '+esc(P.hist.slice(-8).reverse().join(', '))+'</p><p style="color:#aaa;font-size:12px">보스 처치: '+(P.bk.join(', ')||'없음')+'</p></details>';
 return h}
 function chk(){}
@@ -2334,7 +2349,7 @@ for(let i=0;i<(top>=4?70:top>=2?25:0);i++)h+='<i class=sp style="left:'+ri(0,100
 g.innerHTML=h+'<p><button onclick="event.stopPropagation();gcx()" style="font-size:16px;padding:8px 26px">확인</button></p><p style="color:#aaa">탭하여 닫기</p>';gcok=1;if(top==6)mythSnd();
 if(top>=3){document.body.classList.add('shk');setTimeout(()=>document.body.classList.remove('shk'),600)}
 for(let i=0;i<=top;i++)setTimeout(()=>snd(330+i*110,.25,'triangle',.09),i*110);
-if(top>=5)setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(()=>snd(660+i*120,.3,'sine',.1),i*80)},700)},1500);try{window.fbCommit&&fbCommit()}catch(e){}}
+if(top>=5)setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(()=>snd(660+i*120,.3,'sine',.1),i*80)},700)},1500);try{fbCommit&&fbCommit()}catch(e){}}
 addEventListener('keydown',e=>{if(!started||e.target.tagName=='INPUT'||e.target.tagName=='TEXTAREA')return;if(MC.open)return;if(PL.open){if(e.key=='Escape')plClose();return}if(e.key=='Enter'&&!e.isComposing){e.preventDefault();chOpen();return}const k=e.key.toLowerCase();if(k==' '||k.startsWith('arrow'))e.preventDefault();keys[k]=1;
 if(k=='q')castSlot(0);if(k=='e')castSlot(1);if(k=='f')castSlot(2);if(k=='r')pot(1);if(k=='t')useBuf();if(k=='i')op(1);if(k=='b')op(2)});
 addEventListener('keyup',e=>{keys[e.key.toLowerCase()]=0});
@@ -2377,7 +2392,8 @@ setp(90,'칭호 기록을 확인하는 중...');await fr();document.querySelecto
 catch(e){console.error(e);setp(100,'일부 데이터를 불러오지 못했지만 시작할 수 있습니다')}
 await new Promise(r=>setTimeout(r,350));$('ln').style.display='block'}
 boot();
-</script><script>
+;
+
 /* ===== v103: 매크로 방지 강화 ===== */
 const MX0=()=>({s:[],d:[],q:[],v:[],h:0,lk:0,nx:0,ok:0,pend:'',cd:0,dgOn:0,dgT:0,ab:0,fl:0});
 function mxG(){if(!P)return MX0();if(!P.mcx||typeof P.mcx!=='object')P.mcx=MX0();const o=P.mcx,d=MX0();for(const k in d)if(o[k]===undefined)o[k]=d[k];['s','d','q','v'].forEach(k=>{if(!Array.isArray(o[k]))o[k]=[]});return o}
@@ -2428,8 +2444,8 @@ function mcBan(u,nm,on){if(!ADM)return;admSend({k:'mcban',u,on:on?1:0}).then(ok=
 function mxRecv(o){if(o.u!==P.uid||!started)return;mxG().ab=o.on?1:0;try{save(1)}catch(e){}mxBan();toast(o.on?'⛔ 관리자가 보상을 정지했어요':'✅ 관리자가 보상 정지를 풀었어요',o.on?'#ffb3b3':'#8f8');if(o.on&&DG){try{dgEnd(0,'관리자 보상 정지');ren()}catch(e){}}}
 const mxPres=()=>{const t=mxStat();return{s:t.s,d:t.d,q:t.q,v:t.v,sus:mxSus()?1:0,ab:P.mcx&&P.mcx.ab?1:0}};
 
-</script>
-<script>
+;
+
 function rankBack(){try{localStorage.removeItem('jgadm')}catch(e){}try{ADM=0;ADMK=null;admSync()}catch(e){}if(P&&P.tt)P.tt.adx=0;try{lbPush.cl=0;lbLast=''}catch(e){}setTimeout(()=>{try{lbPush(1)}catch(e){}},1500)}
 /* ===== v104: 관리자 재화·아이템 조절 ===== */
 const ADJF=[['gold','💰 코인',1e13],['st','💎 강화석',1e9],['xp','✨ 경험치',1e12],['lv','⭐ 레벨',0],['pot','🧪 체력 포션',99],['bfp','💪 강화 물약',99],['prot','🛡️ 강화보호권',4999],['ctk','🎫 직업 변경권',99]];
@@ -2461,8 +2477,8 @@ function adjApply(d,self){if(JGX())return;const C=(v,a,b)=>Math.max(a,Math.min(b
  toast((self?'🛠 ':'👑 관리자가 조정했어요: ')+msg.join(', '),'#ffd34d');log('👑 관리자 조정: '+msg.join(', '),'#ffd34d')}
 function adjRecv(o){if(!o||o.u!==P.uid||!started||!o.d||typeof o.d!=='object')return;if(o.id){P.adjIds=Array.isArray(P.adjIds)?P.adjIds:[];if(P.adjIds.includes(o.id))return;P.adjIds.push(o.id);if(P.adjIds.length>40)P.adjIds.shift()}adjApply(o.d,0)}
 
-</script>
-<script>
+;
+
 /* ===== v109: 처벌 예약(접속 시 자동 적용) · 가방 장비 선택/규칙 삭제 ===== */
 const PUN_RE=/^[a-z0-9]{6,16}$/,PT=['검','도끼','망치','갑옷','투구','신발'],PSL=['w','a','h','f'];
 let PUNINV=null;
@@ -2495,7 +2511,7 @@ function punApply(o){if(JGX())return;if(o&&o.del){accDel(o);return}const lines=[
  if(o.it&&typeof o.it==='object'){const n0=P.inv.length;adjApply({it:o.it},0);if(P.inv.length>n0)lines.push('🎁 장비 지급: '+G[Math.trunc(+o.it.g)]+' '+(o.it.t==='*'?'6부위':o.it.t)+' +'+Math.trunc(+o.it.e)+' (가방 확인)')}
  if(o.rx){rankBack();lines.push('🏆 순위표에 다시 올라가요')}
  if(o.ub){P.ban=0;lines.push('✅ 영구 정지가 해제됐어요')}
- if(o.ban){P.ban=Date.now();P.banm=String(o.m||'').slice(0,40);lines.push('🚫 영구 정지');try{save(1)}catch(e){}try{window.fbSave&&fbSave(1,1)}catch(e){}try{if(RM&&RM.rankClear)RM.rankClear()}catch(e){}setTimeout(banScreen,300)}
+ if(o.ban){P.ban=Date.now();P.banm=String(o.m||'').slice(0,40);lines.push('🚫 영구 정지');try{save(1)}catch(e){}try{fbSave&&fbSave(1,1)}catch(e){}try{if(RM&&RM.rankClear)RM.rankClear()}catch(e){}setTimeout(banScreen,300)}
  const gift=!!(o.it||o.rx||o.ub)&&!o.ban&&!o.d&&!o.ab&&!o.r&&!(Array.isArray(o.x)&&o.x.length);
  P.hp=Math.min(P.hp,MHP())||MHP();try{save(1)}catch(e){}try{ren()}catch(e){}
  const why=String(o.m||'').slice(0,40);
@@ -2504,7 +2520,7 @@ function punApply(o){if(JGX())return;if(o&&o.del){accDel(o);return}const lines=[
  let w=$('punm');if(!w){w=document.createElement('div');w.id='punm';w.style.cssText='position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center';document.body.appendChild(w)}
  if(gift){w.innerHTML='<div style="background:#16281a;border:2px solid #8f8;border-radius:14px;padding:16px;width:min(340px,92vw);color:#efe;font-size:13px"><b style="font-size:17px">🎁 관리자 안내</b>'+(why?'<p style="margin:8px 0 4px;color:#cfc">사유: '+esc(why)+'</p>':'')+'<div style="margin:8px 0;line-height:1.7">'+lines.map(t=>'• '+esc(t)).join('<br>')+'</div><button onclick="$(\'punm\').style.display=\'none\'" style="width:100%;margin-top:6px">확인</button></div>';w.style.display='flex';return}
  w.innerHTML='<div style="background:#2a1a1a;border:2px solid #ff8a8a;border-radius:14px;padding:16px;width:min(340px,92vw);color:#fee;font-size:13px"><b style="font-size:17px">⚠️ 관리자 조치 안내</b>'+(why?'<p style="margin:8px 0 4px;color:#ffd0d0">사유: '+esc(why)+'</p>':'')+'<div style="margin:8px 0;line-height:1.7">'+(lines.length?lines.map(t=>'• '+esc(t)).join('<br>'):'• 적용된 변경이 없어요')+'</div><p style="color:#c99;font-size:12px">억울한 점이 있으면 관리자에게 문의해 주세요.</p><button onclick="$(\'punm\').style.display=\'none\'" style="width:100%;margin-top:6px">확인</button></div>';w.style.display='flex'}
-setInterval(()=>{try{if(started&&RM&&RM.punSub&&P&&P.uid&&window._psu!==RM){if(RM.punSub(P.uid))window._psu=RM}}catch(e){}},1500);
+setInterval(()=>{try{if(started&&RM&&RM.punSub&&P&&P.uid&&_psu!==RM){if(RM.punSub(P.uid))_psu=RM}}catch(e){}},1500);
 
 /* ----- 접속 중인 유저의 가방 목록 불러오기 ----- */
 function invReply(id){if(!RM||!RM.hb||!P)return;const f=it=>it?[PT.indexOf(it.t),it.g,it.e||0,Math.round(it.b),it.lk?1:0].join(','):'';
@@ -2573,26 +2589,26 @@ async function punSend(){const w=$('punw');if(!w)return;const u=w.dataset.u,n=w.
  const ok=!!(RM&&RM.punSet&&RM.punSet(u,sg));toast(ok?'⏳ '+n+'님 처벌을 예약했어요 (접속하면 적용돼요)':'⚠️ 전송 실패 (온라인 연결 확인)',ok?'#ffd34d':'#ffb3b3');if(ok)w.style.display='none'}
 function punCancel(){const w=$('punw');if(!w)return;if(!confirm(w.dataset.n+'님의 대기 중인 처벌 예약을 취소할까요?'))return;const ok=!!(RM&&RM.punSet&&RM.punSet(w.dataset.u,null));toast(ok?'예약을 취소했어요 (이미 적용된 건 되돌아가지 않아요)':'⚠️ 전송 실패',ok?'#ccc':'#ffb3b3')}
 
-</script>
-<script>
+;
+
 /* ===== v110: 처벌 예약 창 스크롤 수정 · 접속하지 않은 유저 찾기 ===== */
 (function(){const st=document.createElement('style');st.textContent='#punw,#punw *,#adjm,#adjm *,#punf,#punf *{touch-action:pan-y}#punw,#adjm,#punf{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}#punm,#punm *{touch-action:manipulation}';document.head.appendChild(st)})();
 const pfAgo=ts=>{const s=Math.max(0,(Date.now()-ts)/1000);return s<90?'방금':s<3600?Math.floor(s/60)+'분 전':s<86400?Math.floor(s/3600)+'시간 전':Math.floor(s/86400)+'일 전'};
 function punFind(){if(!ADM)return;let e=$('punf');if(!e){e=document.createElement('div');e.id='punf';e.style.cssText='position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:10px 0';document.body.appendChild(e)}
- e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(360px,94vw);color:#eef;font-size:13px;margin:auto 0"><b style="font-size:16px">🔎 유저 찾기 · 처벌 예약</b><p style="color:#9ab;margin:4px 0 8px">랭킹에 기록이 있는 유저는 <b>지금 접속하지 않아도</b> 찾을 수 있어요. 유저를 누르면 처벌 예약 창이 열려요.</p><input id="pf_q" placeholder="닉네임 일부 (비우면 최근 기록 순)" maxlength="12" oninput="punFindList()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #567;background:#0f141c;color:#fff;box-sizing:border-box;user-select:text;-webkit-user-select:text"><div id="pf_s" style="font-size:11px;color:#9ab;margin-top:6px"></div><div id="pf_l" style="margin-top:8px"></div><button onclick="$(\'punf\').style.display=\'none\'" style="width:100%;margin-top:8px">닫기</button></div>';e.style.display='flex';punFindList();try{window.fbDirLoad&&fbDirLoad()}catch(x){}}
+ e.innerHTML='<div style="background:#1c2330;border:2px solid #ffd34d;border-radius:14px;padding:14px;width:min(360px,94vw);color:#eef;font-size:13px;margin:auto 0"><b style="font-size:16px">🔎 유저 찾기 · 처벌 예약</b><p style="color:#9ab;margin:4px 0 8px">랭킹에 기록이 있는 유저는 <b>지금 접속하지 않아도</b> 찾을 수 있어요. 유저를 누르면 처벌 예약 창이 열려요.</p><input id="pf_q" placeholder="닉네임 일부 (비우면 최근 기록 순)" maxlength="12" oninput="punFindList()" style="width:100%;padding:8px;border-radius:8px;border:1px solid #567;background:#0f141c;color:#fff;box-sizing:border-box;user-select:text;-webkit-user-select:text"><div id="pf_s" style="font-size:11px;color:#9ab;margin-top:6px"></div><div id="pf_l" style="margin-top:8px"></div><button onclick="$(\'punf\').style.display=\'none\'" style="width:100%;margin-top:8px">닫기</button></div>';e.style.display='flex';punFindList();try{fbDirLoad&&fbDirLoad()}catch(x){}}
 function punFindList(){const box=$('pf_l');if(!box)return;const q=String(($('pf_q')||{}).value||'').trim().toLowerCase(),now=Date.now();
  const M={};for(const u in LB){const o=LB[u];if(!o||!PUN_RE.test(u))continue;M[u]={u,n:String(o.n||'?'),lv:o.lv,ts:o.ts,c:o.c}}
- const FD=window.FBDIR||{};for(const u in FD){const o=FD[u];if(!o||!PUN_RE.test(u)||u===P.uid)continue;const sx0=Math.max((M[u]&&M[u].sx)||0,o.sx||0);if(!M[u]||(o.ts||0)>(M[u].ts||0))M[u]=Object.assign({},o,{ts:Math.max(o.ts||0,(M[u]&&M[u].ts)||0)});M[u].sx=sx0}
+ const FD=FBDIR||{};for(const u in FD){const o=FD[u];if(!o||!PUN_RE.test(u)||u===P.uid)continue;const sx0=Math.max((M[u]&&M[u].sx)||0,o.sx||0);if(!M[u]||(o.ts||0)>(M[u].ts||0))M[u]=Object.assign({},o,{ts:Math.max(o.ts||0,(M[u]&&M[u].ts)||0)});M[u].sx=sx0}
  const A=Object.values(M);
  const L=A.filter(x=>!q||x.n.toLowerCase().includes(q)).sort((a,b)=>b.ts-a.ts).slice(0,300);box.textContent='';
- const ps=$('pf_s');if(ps)ps.textContent='전체 '+A.length+'명'+(q?' · 검색 결과 '+L.length+'명':'')+(window.FBDIRMSG?' · '+window.FBDIRMSG:'');
+ const ps=$('pf_s');if(ps)ps.textContent='전체 '+A.length+'명'+(q?' · 검색 결과 '+L.length+'명':'')+(FBDIRMSG?' · '+FBDIRMSG:'');
  if(!L.length){const d=document.createElement('div');d.style.cssText='color:#9ab;padding:8px';d.textContent=A.length?'검색 결과가 없어요':'아직 불러온 기록이 없어요 (잠시 뒤 다시 열어 보세요)';box.appendChild(d);return}
  for(const x of L){const on=now-x.ts<9e4,d=document.createElement('div');d.style.cssText='display:flex;align-items:center;gap:8px;padding:9px 8px;margin:3px 0;border-radius:8px;background:#232c3d;border:1px solid #2a3344;cursor:pointer';
   const a=document.createElement('span');a.style.cssText='flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap';a.textContent=(on?'🟢 ':'⚪ ')+(CLS[x.c]?CLS[x.c].i+' ':'')+x.n+'  Lv'+x.lv+(x.sx?'  ⚠️조작의심 '+x.sx+'회':'');if(x.sx)a.style.color='#ff9b9b';
   const b=document.createElement('small');b.style.color='#9ab';b.textContent=on?'접속 중':pfAgo(x.ts);d.append(a,b);d.onclick=()=>punOpen(x.u,x.n);box.appendChild(d)}}
 
-</script>
-<script>
+;
+
 /* ===== v113: 펫 "감자욱" (외형·움직임만 — 획득/효과/먹이 시스템은 아직 없음, 관리자 미리보기) ===== */
 const PET={on:null,x:0,y:0,vx:0,vy:0,st:'stand',t:0,idle:0,rot:0,face:1,hop:0,bury:0,g:0,hole:null,holes:[],pp:[],blink:3,nextPerk:8,perk:0,hap:0,tx:0,ty:0,last:0,roll:0,sq:0,sprT:0,jump:0};
 const petOn=()=>!!(typeof ADM!=='undefined'&&ADM&&P&&!(P.pet&&P.pet.on===0));
@@ -2710,19 +2726,19 @@ function drawPetParts(X0,Y0){const c=cx;for(const p of PET.pp){const px=p.x-cam.
 {const a0=aura;aura=function(){a0.apply(this,arguments);try{petDraw()}catch(e){if(!petDraw.er){petDraw.er=1;console.error('pet',e)}}}}
 {const k0=kill;kill=function(m){k0.apply(this,arguments);try{if(petOn()&&Math.random()<(m&&m.boss?.6:.06))petHappy()}catch(e){}}}
 {const e0=fEnd;fEnd=function(){const a=F.an;e0.apply(this,arguments);try{if(a&&a.ok)petHappy()}catch(e){}}}
-</script>
-<script>
+;
+
 /* v115: 중복접속 차단 — 같은 계정(uid)으로 다른 기기에서 접속하면 먼저 접속한 쪽이 종료됨 */
 (function(){
 var SID=Math.random().toString(36).slice(2,12),sub=null,claimAt=0,claimTs=0,kicked=0;
 function kick(){
- if(kicked)return;kicked=1;window._noSave=1;try{MTL=1}catch(e){}
+ if(kicked)return;kicked=1;_noSave=1;try{MTL=1}catch(e){}
  try{if(RM&&RM.sessKill)RM.sessKill()}catch(e){}
  var e=document.createElement('div');e.id='dupl';e.style.cssText='position:fixed;inset:0;z-index:100;background:#000e;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';
  e.innerHTML='<div style="max-width:360px;background:#1c2330;border:2px solid #ff6b6b;border-radius:14px;padding:18px;text-align:center;color:#fff"><div style="font-size:34px">📵</div><b style="font-size:17px">다른 기기에서 접속했어요</b><p style="font-size:13px;color:#cbd;line-height:1.6">같은 계정은 한 곳에서만 접속할 수 있어요.<br>이 화면은 종료되었고 기록은 새 기기에서 이어져요.</p><button onclick="location.reload()" style="font-size:15px;padding:10px 20px">🔄 여기서 다시 접속</button><div style="font-size:11px;color:#99a;margin-top:8px">누르면 다른 기기가 종료돼요</div></div>';
  document.body.appendChild(e);try{save(1)}catch(x){}
 }
-window.sessIn=function(o){
+sessIn=function(o){
  try{if(kicked||!claimAt||!o||typeof o.s!=='string'||o.s===SID)return;
   if(Date.now()<claimAt)return;
   if((+o.ts||0)<claimTs-20000)return;
@@ -2730,12 +2746,12 @@ window.sessIn=function(o){
   kick()}catch(e){}};
 setInterval(function(){try{
  if(kicked||!started||!RM||!RM.sessSub||!P||!P.uid)return;
- if(sub!==RM){if(RM.sessSub(P.uid)){sub=RM;claimAt=0;window._sst=Date.now()}return}
- if(!claimAt&&Date.now()-window._sst>2500){claimTs=Date.now();if(RM.sessSet({s:SID,ts:claimTs})){claimAt=claimTs}}
+ if(sub!==RM){if(RM.sessSub(P.uid)){sub=RM;claimAt=0;_sst=Date.now()}return}
+ if(!claimAt&&Date.now()-_sst>2500){claimTs=Date.now();if(RM.sessSet({s:SID,ts:claimTs})){claimAt=claimTs}}
 }catch(e){}},1000);
 })();
-</script>
-<script>
+;
+
 /* v119: 거래소 — 150레벨 이상 · 레벨 ±15 · 물물교환(아이템 1개 / 강화석 최대 500) · 아이템 등급 차 ±2 · 선제시/동전 모드 */
 (function(){
 var TRO={},T=null,QM=null,TLOG={},TRI={open:0,lob:0,box:null},lastBox=0;
@@ -2829,7 +2845,7 @@ window.trOpen=function(){if(!started||!P)return;if(ui==10){ui=0;ren();return}if(
  
  if(DG){toast('던전 안에서는 거래소를 이용할 수 없어요','#ffb3b3');return}
  if(P.dead){toast('쓰러진 상태에서는 거래할 수 없어요','#ffb3b3');return}
- if(window._noSave){toast('지금은 거래할 수 없어요','#ffb3b3');return}
+ if(_noSave){toast('지금은 거래할 수 없어요','#ffb3b3');return}
  if(!RM||!RM.trdPub){toast('서버에 연결 중이에요. 잠시 후 다시 눌러 주세요','#ffb3b3');return}
  ui=10;ren()};
 window.trShow=function(){var e=$('trd');if(!e){e=document.createElement('div');e.id='trd';document.body.appendChild(e)}e.style.display='flex';TRI.open=1;if(!TRI.lob){TRI.lob=1;sub('open/+')}trRender()};
@@ -2916,7 +2932,7 @@ function qNext(){var now=Date.now(),c=Object.values(TRO).filter(function(a){retu
 window.trLeave=function(silent,why){if(!T)return;if(T.stage==='ready'||T.stage==='pay'){return}var t=T;T=null;if(t.ft)clearTimeout(t.ft);if(t.stage==='make'){if(!silent)trRender();return}try{pub('room/'+t.rid,{k:'bye',f:P.uid,why:why||''},0)}catch(e){}unsub('room/'+t.rid);if(t.me==='h'&&!t.peer)pub('open/'+P.uid,null,1);if(!silent)trRender()};
 function setBub(who,r,g){if(!T)return;var b={r:r,g:g};T.bub[who]=b;trRender();var tt=T;setTimeout(function(){if(T===tt&&T.bub[who]===b){T.bub[who]=null;trRender()}},4000)}
 function parseOff(m){var it=m.it?san(m.it):null,st=Math.trunc(+m.st||0);if(m.it&&!it)return null;if(st<0||st>500||(!it&&st<1))return null;return{it:it,st:st}}
-function goNeg(){if(!T)return;try{window.fbCommit&&fbCommit()}catch(e){}if(T.mode==='c'){T.stage='flip';trRender();var tt=T;T.ft=setTimeout(function(){if(T!==tt||T.stage!=='flip')return;T.stage='neg';T.seen=Date.now();trRender();toast('🪙 '+(T.first===P.uid?'내가':T.peer.n+'님이')+' 먼저 제시해요','#ffe9a8')},2700)}else{T.stage='neg';trRender()}}
+function goNeg(){if(!T)return;try{fbCommit&&fbCommit()}catch(e){}if(T.mode==='c'){T.stage='flip';trRender();var tt=T;T.ft=setTimeout(function(){if(T!==tt||T.stage!=='flip')return;T.stage='neg';T.seen=Date.now();trRender();toast('🪙 '+(T.first===P.uid?'내가':T.peer.n+'님이')+' 먼저 제시해요','#ffe9a8')},2700)}else{T.stage='neg';trRender()}}
 function roomIn(m){if(!T||!m||m.f===P.uid||typeof m.k!=='string')return;
  if(m.k==='join'){if(T.me!=='h'||m.to!==P.uid||T.stage==='make')return;if(T.peer||T.stage!=='wait'){pub('room/'+T.rid,{k:'busy',f:P.uid,to:m.f},0);return}
   if(typeof m.f!=='string'||!/^[a-z0-9]{6,16}$/.test(m.f)||!inR(m.lv)){pub('room/'+T.rid,{k:'busy',f:P.uid,to:m.f,why:'lv'},0);return}
@@ -2961,7 +2977,7 @@ function toReady(){var m=ms(),mine=T.off[m],get=T.off[3-m];T.stage='ready';T.sh=
  P.trdp={tid:T.tid,peer:T.peer.u,pn:T.peer.n,give:{it:cl(mine.it),st:mine.st},expect:{it:cl(get.it),st:get.st},paid:0,got:0,acked:0,t:Date.now()};T.ref2=ref;
  /* v148: 내놓은 물건은 동의한 순간 가방에서 빼서 보관 → 처리 중에 팔거나 잠가서 빼돌릴 수 없음 */
  if(mine.it)P.inv.splice(P.inv.indexOf(ref),1);P.st-=mine.st;P.trdp.esc=1;save(1);telog('ready');
- var tt=T;T.rdyAt=Date.now();(window.fbCommit?fbCommit():Promise.resolve(1)).then(function(ok){if(T!==tt||T.stage!=='ready'||!P.trdp||P.trdp.tid!==T.tid)return;
+ var tt=T;T.rdyAt=Date.now();(fbCommit?fbCommit():Promise.resolve(1)).then(function(ok){if(T!==tt||T.stage!=='ready'||!P.trdp||P.trdp.tid!==T.tid)return;
   if(!ok){rs({k:'abt'});trBack();toast('서버에 저장하지 못해서 거래를 취소했어요','#ffb3b3');T.stage='neg';trLeave(1);trRender();return}
   T.rdy.me=1;rs({k:'rdy',tid:T.tid});tryPay()})}
 /* 내기 전(또는 상대가 받지 않은) 물건을 돌려받고 거래 종료 */
@@ -2980,11 +2996,11 @@ function boxIn(tid,o){if(!o||o.tid!==tid||typeof o.f!=='string'||!/^[a-z0-9]{6,1
  pub('ack/'+d.peer+'/'+tid,{tid:tid},1);pub('box/'+P.uid+'/'+tid,null,1);
  toast('🤝 거래 완료! 받은 것: '+nm2(d.expect),'#8f8');log('거래: '+esc(d.pn)+'님에게 받음 — '+nm2(d.expect),'#8f8');try{snd(660,.2,'triangle',.08)}catch(e){}
  if(T&&T.peer&&T.peer.u===d.peer&&T.tid===tid){T.stage='done';T.res={give:nm2(d.give),get:nm2(d.expect),gh:offH(d.give),rh:offH(d.expect)}}
- telog('got');fin();try{window.fbCommit&&fbCommit()}catch(e){}if(TRI.open)trRender()}
+ telog('got');fin();try{fbCommit&&fbCommit()}catch(e){}if(TRI.open)trRender()}
 function ackIn(tid,o){var d=P.trdp;if(!o||!d||d.tid!==tid||!d.paid||d.acked)return;
  if(o.nak){if(d.got)return;pub('ack/'+P.uid+'/'+tid,null,1);pub('box/'+d.peer+'/'+tid,null,1);trBack();toast('↩️ 상대 쪽에서 거래가 취소돼서 물건을 돌려받았어요','#ffcf6a');if(T&&T.tid===tid){T.stage='neg';trLeave(1)}if(TRI.open)trRender();return}d.acked=1;pub('ack/'+P.uid+'/'+tid,null,1);pub('box/'+d.peer+'/'+tid,null,1);save(1);fin()}
 function fin(){var d=P.trdp;if(!d||!(d.paid&&d.got&&d.acked))return;(P.trdh=P.trdh||[]).push({t:Date.now(),pn:d.pn,give:nm2(d.give),get:nm2(d.expect)});P.trdh=P.trdh.slice(-20);P.trdp=null;save(1);telog('done')}
-window.trdIn=function(s,o){try{var a=s.split('/');
+trdIn=function(s,o){try{var a=s.split('/');
  if(a[0]==='open'&&a.length===2){if(!o){delete TRO[a[1]]}else if(/^[a-z0-9]{6,16}$/.test(a[1])&&o.u===a[1]&&typeof o.rid==='string'&&o.rid.length<=12){TRO[a[1]]={u:o.u,n:String(o.n||'').slice(0,12),lv:+o.lv|0,rid:o.rid,m:o.m==='c'?'c':'p',ti:tiSan(o.ti),ts:+o.ts||0,o:adSan(o.o)}}if(TRI.open&&!T)trRender();return}
  if(a[0]==='room'&&a.length===2){if(T&&T.rid===a[1]&&o)roomIn(o);return}
  if(!P||!P.uid)return;
@@ -3017,13 +3033,13 @@ window.trLogRender=function(){var e=$('trlg');if(!e)return;var by={};for(var k i
   h+='<div style="border-top:1px solid #345;padding:6px 0">'+(warn?'⚠️ ':'')+'<b>'+esc(a.n)+'</b> ↔ <b>'+esc(a.pn)+'</b> <span style="color:#9ab">'+new Date(g.ts).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})+'</span><br>'+g.x.map(function(o){return '<div style="color:#cde">'+esc(o.n)+': 준 것 '+esc(tx(o.g)||'-')+' / 받을 것 '+esc(tx(o.r)||'-')+' <b style="color:'+(o.s==='done'?'#8f8':'#fc6')+'">['+esc(o.s)+']</b></div>'}).join('')+'</div>'});
  e.innerHTML=h+'<div style="text-align:center;margin-top:8px"><button onclick="$(\'trlg\').style.display=\'none\'">닫기</button></div></div>'};
 })();
-</script>
-<script>
+;
+
 /* v128: 계정 로그인(Firebase) — 기록을 서버에 저장, 저장 코드 종료 */
 (function(){
 var CFG={apiKey:"AIzaSyB_QDbF5lEgpqnSV2FYF3WUTMem5eQSX8w",authDomain:"jongyeol-rpg-deeb7.firebaseapp.com",projectId:"jongyeol-rpg-deeb7",storageBucket:"jongyeol-rpg-deeb7.firebasestorage.app",messagingSenderId:"438763712077",appId:"1:438763712077:web:03670f44167ee6cd5ab604"};
 var SDK='https://www.gstatic.com/firebasejs/10.14.1/',auth=null,db=null;
-var FB=window.FB={ok:0,user:null,st:'load',last:0,busy:0,busyAt:0,wait:0,deny:0,msg:'',rv:null,rvMsg:''};
+FB={ok:0,user:null,st:'load',last:0,busy:0,busyAt:0,wait:0,deny:0,msg:'',rv:null,rvMsg:''};
 var LIVE=location.hostname==='gunxu1.github.io'||!!window.__fbForce;
 function $e(id){return document.getElementById(id)}
 FB.name=function(){var u=FB.user;if(!u)return'';if(u.email&&/@jongyeol\.game$/.test(u.email))return u.email.split('@')[0];return u.displayName||u.email||'구글 계정'};
@@ -3052,54 +3068,57 @@ function mkDoc(js,g,st,lv){return{s:js,g:g,st:st,lv:lv,t:firebase.firestore.Fiel
 function cvNew(){var id=Math.random().toString(36).slice(2,10)+Date.now().toString(36);P.cv=id;P.cvl=(Array.isArray(P.cvl)?P.cvl:[]).concat(id).slice(-8);return id}
 function nums(o){return{g:Math.max(0,Math.floor(+o.gold||0)),st:Math.max(0,Math.floor(+o.st||0)),lv:Math.max(1,Math.min(200,Math.floor(+o.lv||1)))}}
 function keep(tag){try{var t=Date.now();['jgrpg1','jgbk1','jgbk2'].forEach(function(k){var v=localStorage.getItem(k);if(v)localStorage.setItem(k+'_'+tag+'_'+t,v)})}catch(e){}}
-function reloadOnce(uid){var k='jgfbr_'+uid,n=0;try{n=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,n+1)}catch(e){}if(n>=3){FB.msg='기록을 맞추지 못했어요. 새로고침해 주세요';FB.st='fail';box();return false}window._noSave=1;setTimeout(function(){location.reload()},200);return true}
+function reloadOnce(uid){var k='jgfbr_'+uid,n=0;try{n=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,n+1)}catch(e){}if(n>=3){FB.msg='기록을 맞추지 못했어요. 새로고침해 주세요';FB.st='fail';box();return false}_noSave=1;setTimeout(function(){location.reload()},200);return true}
 function okIn(){FB.ok=1;FB.st='in';FB.msg='';try{sessionStorage.removeItem('jgfbr_'+FB.user.uid)}catch(e){}box()}
 async function sync(){var u=FB.user,ref=db.collection('users').doc(u.uid);FB.st='sync';box();
- /* v148: 캐릭터를 다 불러온 뒤에 비교 (먼저 비교하면 이 기기 기록이 옛 서버 기록으로 덮임) */for(var wi=0;wi<300&&!(window.__ld0&&P&&P.uid&&P.sk);wi++)await new Promise(function(r){setTimeout(r,100)});if(FB.user!==u)return;
+ /* v148: 캐릭터를 다 불러온 뒤에 비교 (먼저 비교하면 이 기기 기록이 옛 서버 기록으로 덮임) */for(var wi=0;wi<300&&!(__ld0&&P&&P.uid&&P.sk);wi++)await new Promise(function(r){setTimeout(r,100)});if(FB.user!==u)return;
  try{var d=await ref.get();
   if(d.exists){var x=d.data(),o=null;try{o=JSON.parse(x.s)}catch(e){}
    if(!o||typeof o!=='object'){FB.msg='서버 기록을 읽을 수 없어요. 관리자에게 알려 주세요';FB.st='fail';box();return}
    /* v148: 관리자가 준 빚(음수)은 새로고침해도 유지 */
    var eg=(x.g===0&&o.gold<0)?Math.trunc(o.gold):x.g,es=(x.st===0&&o.st<0)?Math.trunc(o.st):x.st;
    var n0=nums(o),adm=n0.g!==x.g||n0.st!==x.st||n0.lv!==x.lv;/* 관리자가 서버 값을 직접 바꾼 경우 */
-   o.gold=eg;o.st=es;o.lv=x.lv;o.fbu=u.uid;var live=typeof started!=='undefined'&&started&&!!P,L=live?ldSnap(P):(window.__ld0||{});
-   var own=!adm&&(live||L.sg===1||(L.sg===0&&(+x.v||0)<149));/* v149: 게임이 저장한 기록이면 서버 저장 뒤에 번 골드·강화석·레벨도 그대로 유지 */
-   var eq=L.g===eg&&L.st===es&&L.lv===x.lv,mine=L.uid===o.uid&&L.fbu===u.uid&&(o.cv?((L.ids||[]).indexOf(o.cv)>=0&&L.svn>=(+o.svn||0)):((eq||own)&&L.svt>=(+o.svt||0)));
+   o.gold=eg;o.st=es;o.lv=x.lv;o.fbu=u.uid;var live=typeof started!=='undefined'&&started&&!!P,L=live?ldSnap(P):(__ld0||{});
+   var sec=0;try{sec=Math.max(0,(Date.now()-x.t.toMillis())/1000)}catch(e){}
+   var tr2=L.sg===2&&(+x.v||0)<153&&Date.now()<1798675200000&&L.g-eg<=2e6+Math.min(sec,7200)*1000&&L.st-es<=20000+Math.min(sec,7200)*20&&(L.lv<=100||L.lv-x.lv<=3+sec/30);/* 옛 버전 기록은 넘어올 때 한 번만, 벌 수 있는 양까지만 인정 */
+   var okSg=live||L.sg===1||tr2||(L.sg===0&&(+x.v||0)<149),own=!adm&&okSg;/* v149: 게임이 저장한 기록이면 서버 저장 뒤에 번 골드·강화석·레벨도 그대로 유지 */
+   var eq=L.g===eg&&L.st===es&&L.lv===x.lv,mine=L.uid===o.uid&&L.fbu===u.uid&&(o.cv?((L.ids||[]).indexOf(o.cv)>=0&&L.svn>=(+o.svn||0)):((eq||own)&&L.svt>=(+o.svt||0)));if(!okSg)mine=false;
    if(mine&&!eq){/* v148: 서버 기록에서 이어진 더 새로운 기록 → 강화 실패·거래를 새로고침으로 되돌리지 못하게 그대로 이어감. 직접 고친 기록이면 재화·레벨은 서버 값까지만 */
    if(!own){
     P.gold-=Math.max(0,L.g-eg);P.st-=Math.max(0,L.st-es-Math.max(0,Math.min(500,(L.trs||0)-(+o.trs||0))));/* trs=거래로 받은 강화석 누계 */var dl=L.lv-x.lv;
     if(dl>0){P.lv=x.lv;P.xp=Math.max(0,need(P.lv)-1);if(P.pts>=dl*3)P.pts-=dl*3;else{P.pts=Math.max(0,(P.pts||0)+(P.pa||0)+(P.ph||0)+(P.pd||0)+(P.pcr||0)-dl*3);P.pa=P.ph=P.pd=P.pcr=0}}
     P.hp=Math.min(P.hp,MHP())}}
    if(!mine){
-    if(L.fbu!==u.uid)keep('pre');try{localStorage.setItem('jgrpg1',JSON.stringify(o))}catch(e){FB.msg='이 브라우저에 기록을 저장할 수 없어요';FB.st='fail';box();return}
+    if(L.fbu!==u.uid)keep('pre');try{localStorage.setItem('jgrpg1',sgPut(o))}catch(e){FB.msg='이 브라우저에 기록을 저장할 수 없어요';FB.st='fail';box();return}
     FB.st='sync';box();reloadOnce(u.uid);return}
    FB.last=Date.now();FB.sv={g:x.g,st:x.st,lv:x.lv};okIn();if(!eq){try{save(1)}catch(e){}fbCommit()}return}
   if(!P||!P.uid){FB.msg='캐릭터를 불러오지 못했어요. 새로고침해 주세요';FB.st='fail';box();return}
   if(P.fbu&&P.fbu!==u.uid){keep('acct');try{['jgrpg1','jgbk1','jgbk2','jgbk_t'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}reloadOnce(u.uid);return}
+  if((__ld0||{}).sg===-1){keep('bad');try{['jgrpg1','jgbk1','jgbk2','jgbk_t'].forEach(function(k){localStorage.removeItem(k)})}catch(e){}reloadOnce(u.uid);return}
   P.fbu=u.uid;var cv0=cvNew(),n=nums(P),js=JSON.stringify(P);
   if(js.length>290000){FB.msg='기록이 너무 커서 옮기지 못했어요. 관리자에게 알려 주세요';FB.st='fail';box();return}
   if(false){await db.collection('review').doc(u.uid).set({s:js,g:n.g,st:n.st,lv:n.lv,n:String(P.nick||'').slice(0,12),at:firebase.firestore.FieldValue.serverTimestamp()});FB.st='review';box();return}
   await ref.set(mkDoc(js,n.g,n.st,n.lv));P.cvc=cv0;P.cvl=[];try{save()}catch(e){}FB.last=Date.now();FB.sv={g:n.g,st:n.st,lv:n.lv};okIn();try{toast('☁️ 이 기기의 기록을 계정으로 옮겼어요','#8f8')}catch(e){}
  }catch(e){FB.msg='서버 연결 오류 ('+((e&&e.code)||'오류')+')';FB.st='fail';box()}}
-window.fbSave=function(force,hard){if(!FB.ok||!FB.user||!db||window._noSave||!P||P.fbu!==FB.user.uid)return Promise.resolve(0);var now=Date.now();
+fbSave=function(force,hard){if(!FB.ok||!FB.user||!db||_noSave||!P||P.fbu!==FB.user.uid)return Promise.resolve(0);var now=Date.now();
  if(FB.busy&&now-FB.busyAt<60000)return Promise.resolve(0);if(!hard){if(now-FB.last<(force?25000:180000))return Promise.resolve(0);if(now<FB.wait)return Promise.resolve(0)}
  var cv=cvNew(),n=nums(P),js=JSON.stringify(P);if(js.length>290000)return Promise.resolve(0);FB.busy=1;FB.busyAt=now;
  /* v148: 그 사이 다른 기기가 저장했으면 덮어쓰지 않고 멈춤 */var ref=db.collection('users').doc(FB.user.uid),known=[P.cvc].concat(P.cvl||[]);
  return db.runTransaction(function(tx){return tx.get(ref).then(function(d){var o=null;if(d.exists)try{o=JSON.parse(d.data().s)}catch(e){}if(o&&o.cv&&known.indexOf(o.cv)<0)throw{code:'fork'};tx.set(ref,mkDoc(js,n.g,n.st,n.lv))})}).then(function(){FB.busy=0;P.cvc=cv;P.cvl=(P.cvl||[]).filter(function(q){return q!==cv});FB.last=Date.now();FB.sv={g:n.g,st:n.st,lv:n.lv};FB.deny=0;FB.wait=0;return 1}).catch(function(e){FB.busy=0;if(e&&e.code==='fork'){mtLock('fork');return 0}FB.deny++;FB.wait=Date.now()+60000;try{console.warn('fbSave',e&&e.code)}catch(x){}if(FB.deny===3){try{toast('⚠️ 서버 저장이 잠시 안 되고 있어요. 관리자에게 알려 주세요','#ffb3b3')}catch(x){}}return 0})};
 var CM={p:null,need:0};
-window.fbCommit=function(){if(!FB.ok||!FB.user||!db||window._noSave||!P||P.fbu!==FB.user.uid)return Promise.resolve(1);CM.need=Date.now();if(CM.p)return CM.p;
+fbCommit=function(){if(!FB.ok||!FB.user||!db||_noSave||!P||P.fbu!==FB.user.uid)return Promise.resolve(1);CM.need=Date.now();if(CM.p)return CM.p;
  CM.p=new Promise(function(res){var n=0;function go(){if(FB.busy&&Date.now()-FB.busyAt<60000){setTimeout(go,1500);return}var w=FB.last+21000-Date.now(),q=nums(P),v=FB.sv;if(w>0&&!(v&&q.g<=v.g&&q.st<=v.st&&q.lv===v.lv)){setTimeout(go,w);return}var st=Date.now();
   fbSave(1,1).then(function(ok){if(ok&&st>=CM.need){CM.p=null;res(1)}else if(ok){go()}else if(++n<5){setTimeout(go,Math.max(3000,FB.last+21000-Date.now()))}else{CM.p=null;res(0)}})}go()});return CM.p};
 window.fbCopyId=function(){var t=FB.user&&FB.user.uid;if(!t)return;var ok=function(){try{toast('📋 계정 번호를 복사했어요','#8f8')}catch(e){}},fb=function(){try{var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(x);x.focus();x.select();var r=document.execCommand('copy');x.remove();if(r)ok();else prompt('아래 계정 번호를 길게 눌러 복사하세요',t)}catch(e){prompt('아래 계정 번호를 길게 눌러 복사하세요',t)}};
  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}catch(e){fb()}};
 window.fbNeed=function(){FB.msg=FB.st==='review'?'관리자 확인이 끝난 뒤 시작할 수 있어요':FB.st==='fail'?'계정 서버에 연결되지 않았어요. 새로고침해 주세요':'먼저 위에서 로그인해 주세요';box();var e=$e('fbx');if(e){e.style.transition='transform .1s';e.style.transform='translateX(6px)';setTimeout(function(){e.style.transform=''},120)}};
-window.fbOut=async function(){if(!auth)return;try{if(started)await fbSave(1,1)}catch(e){}window._noSave=1;try{await auth.signOut()}catch(e){}setTimeout(function(){location.reload()},200)};
+window.fbOut=async function(){if(!auth)return;try{if(started)await fbSave(1,1)}catch(e){}_noSave=1;try{await auth.signOut()}catch(e){}setTimeout(function(){location.reload()},200)};
 window.fbUI=function(){if(FB.st==='test')return'';var u=FB.user;if(!u)return'<div style="border:1px solid #4a7;border-radius:8px;padding:8px;margin:8px 0"><b>👤 계정</b><br><small style="color:#aab">로그인되어 있지 않아요</small></div>';
  var ago=FB.last?Math.max(0,Math.round((Date.now()-FB.last)/60000)):null;
  return'<div style="border:1px solid #4a7;border-radius:8px;padding:8px;margin:8px 0"><b>👤 계정</b><br>'+esc(FB.name())+'<br><small style="color:#aab">서버 저장: '+(ago==null?'아직 없음':ago<1?'방금 전':ago+'분 전')+' · 몇 분마다 자동 저장돼요</small><br><small style="color:#778;user-select:text;-webkit-user-select:text">계정 번호: '+esc(u.uid)+'</small> <button onclick="fbCopyId()" style="padding:2px 8px;font-size:12px">📋 복사</button><p style="margin:6px 0 0"><button onclick="fbOut()">로그아웃</button></p></div>'};
-window.fbDirLoad=async function(){if(!db||!FB.user){window.FBDIRMSG='계정 서버 목록: 로그인 필요';try{punFindList()}catch(e){}return}window.FBDIRMSG='계정 서버 목록 불러오는 중…';try{punFindList()}catch(e){}
- try{var q=await db.collection('users').get(),D={};q.docs.forEach(function(d){var x=d.data(),o=null;try{o=JSON.parse(x.s)}catch(e){}if(!o||!o.uid)return;var ts=0;try{ts=x.t&&x.t.toMillis?x.t.toMillis():+x.t||0}catch(e){}D[o.uid]={u:o.uid,n:String(o.nick||x.n||'?'),lv:+x.lv||+o.lv||1,ts:ts,c:o.cls||'',sx:+x.x||0}});window.FBDIR=D;window.FBDIRMSG='계정 서버 '+q.docs.length+'명 포함'}
- catch(e){window.FBDIRMSG=(e&&e.code)==='permission-denied'?'계정 서버 목록은 Firebase 관리자 등록 후에 보여요':'계정 서버 목록 실패 ('+((e&&e.code)||'오류')+')'}try{punFindList()}catch(e){}};
+fbDirLoad=async function(){if(!db||!FB.user){FBDIRMSG='계정 서버 목록: 로그인 필요';try{punFindList()}catch(e){}return}FBDIRMSG='계정 서버 목록 불러오는 중…';try{punFindList()}catch(e){}
+ try{var q=await db.collection('users').get(),D={};q.docs.forEach(function(d){var x=d.data(),o=null;try{o=JSON.parse(x.s)}catch(e){}if(!o||!o.uid)return;var ts=0;try{ts=x.t&&x.t.toMillis?x.t.toMillis():+x.t||0}catch(e){}D[o.uid]={u:o.uid,n:String(o.nick||x.n||'?'),lv:+x.lv||+o.lv||1,ts:ts,c:o.cls||'',sx:+x.x||0}});FBDIR=D;FBDIRMSG='계정 서버 '+q.docs.length+'명 포함'}
+ catch(e){FBDIRMSG=(e&&e.code)==='permission-denied'?'계정 서버 목록은 Firebase 관리자 등록 후에 보여요':'계정 서버 목록 실패 ('+((e&&e.code)||'오류')+')'}try{punFindList()}catch(e){}};
 window.fbAdmUI=function(){if(FB.st==='test'||!FB.user)return'';var h='<div style="border:1px solid #ffd70066;border-radius:8px;padding:8px;margin-top:8px"><b style="color:#ffd700">🧾 계정 이전 검토</b><br><small style="color:#ccb">처음 옮길 때 코인 3천만·강화석 100만을 넘은 기록이에요</small><p style="margin:6px 0"><button onclick="fbRev()">목록 불러오기</button></p>';
  if(FB.rvMsg)h+='<small style="color:#ffb3b3">'+esc(FB.rvMsg)+'</small>';
  if(FB.rv){if(!FB.rv.length)h+='<small style="color:#aab">검토할 기록이 없어요</small>';FB.rv.forEach(function(r){h+='<div style="background:#0005;border-radius:6px;padding:6px;margin:4px 0;font-size:13px"><b>'+esc(r.n||'?')+'</b> Lv '+r.lv+'<br>코인 '+(+r.g).toLocaleString()+' · 강화석 '+(+r.st).toLocaleString()+'<div style="display:flex;gap:6px;margin-top:4px"><button onclick="fbRvOk(\''+esc(r.id)+'\')">승인</button><button onclick="fbRvNo(\''+esc(r.id)+'\')">거절</button></div></div>'})}
@@ -3117,12 +3136,12 @@ function start(){if(!LIVE){FB.ok=1;FB.st='test';box();return}
 setInterval(function(){try{if(typeof started!=='undefined'&&started&&!document.hidden)fbSave(0)}catch(e){}},30000);
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
-</script>
-<script>
+;
+
 /* v134: 받을 수 있는 퀘스트가 있으면 퀘스트 버튼에 빨간 점 */
 setInterval(function(){try{var b=document.getElementById('qbtn');if(!b)return;var on=false;if(typeof started!=='undefined'&&started&&P&&P.q){qday();on=QD().concat(QN()).some(function(q){return !q.done&&!P.q.c[q.id]&&q.w()>=q.m})}b.classList.toggle('unread',on)}catch(e){}},1000);
-</script>
-<script>
+;
+
 /* v139: 조작 방지 — 개발자 도구 콘솔 등 게임 밖에서 캐릭터·장비 값을 바꾸면 막고 '조작 의심'으로 기록 */
 (function(){var GD=new WeakMap();
 function hit(k){try{if(!P||!P.tt)return;P.tt.sx=(P.tt.sx||0)+1;P.tt.sxk=String(k).slice(0,10);P.tt.sxt=Date.now();if(RM&&RM.hb)RM.hb(hbMe())}catch(e){}}
@@ -3140,11 +3159,11 @@ function guard(o,keys){if(!o||typeof o!=='object')return;var done=GD.get(o);if(!
 var PK=['gold','st','lv','xp','prot','pts','pot','pot2','ctk','bfp','mcb','w','a','h','f','inv','bx','ban','bsk','sk','tt','kc','bc','dtr','q','pnd','inf','hp','mp','scd','acd','pcd','pcd2','top','cls'],IK=['g','e','t','b','l'],MK=['block','hunt','fake','next','ints'];
 function sweep(){try{if(typeof started==='undefined'||!started||!P)return;guard(P,PK);if(P.tt){if(P.tt.sx==null)P.tt.sx=0;guard(P.tt,['sx','adx'])}
  [P.w,P.a,P.h,P.f].concat(P.inv||[]).forEach(function(i){guard(i,IK)});if(typeof MC!=='undefined')guard(MC,MK);if(typeof SKCD!=='undefined')guard(SKCD,Object.keys(SKCD))}catch(e){}}
-setInterval(sweep,700);window.JGsweep=sweep;})();
-</script>
-<script>
+setInterval(sweep,700);JGsweep=sweep;})();
+;
+
 /* v140: 영구 정지 · 캐릭터 삭제 */
-function banScreen(){try{window._noSave=1;let e=document.getElementById('banw');if(!e){e=document.createElement('div');e.id='banw';e.style.cssText='position:fixed;inset:0;z-index:999;background:#000f;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';document.body.appendChild(e)}
+function banScreen(){try{_noSave=1;let e=document.getElementById('banw');if(!e){e=document.createElement('div');e.id='banw';e.style.cssText='position:fixed;inset:0;z-index:999;background:#000f;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';document.body.appendChild(e)}
  e.innerHTML='<div style="max-width:340px;background:#1c1416;border:2px solid #ff5a5a;border-radius:14px;padding:20px;text-align:center;color:#fff"><div style="font-size:40px">🚫</div><b style="font-size:18px">영구 정지된 계정이에요</b>'+(P&&P.banm?'<p style="color:#ffb3b3;margin:10px 0 0">사유: '+esc(P.banm)+'</p>':'')+'<p style="font-size:12px;color:#bba;line-height:1.6;margin-top:10px">관리자에 의해 이 계정은 더 이상 플레이할 수 없어요.</p></div>';e.style.display='flex'}catch(x){}}
 function accDel(o){if(JGX())return;try{
  let e=document.getElementById('banw');if(!e){e=document.createElement('div');e.id='banw';e.style.cssText='position:fixed;inset:0;z-index:999;background:#000e;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';document.body.appendChild(e)}
@@ -3153,8 +3172,8 @@ function accDel(o){if(JGX())return;try{
  try{if(RM&&RM.rankClear)RM.rankClear()}catch(x){}
  P=Object.assign(def(),{uid:keep.uid,pnd:keep.pnd,fbu:keep.fbu,nick:keep.nick,nkk:keep.nkk},keep.sv);P.gold=500;P.day=new Date().toISOString().slice(0,10);P.gv=3;try{tinit();skInit();qday()}catch(x){}P.tt=P.tt||{};P.tt.sx=keep.sx;P.x=SAFE*.45;P.y=500;P.hp=MHP();
  try{save(1)}catch(x){}
- const done=()=>{const d=document.getElementById('delst');if(d)d.textContent='정리됐어요. 잠시 후 다시 시작해요';window._noSave=1;setTimeout(()=>location.reload(),1500)};
- if(!(window.FB&&FB.user)){done();return}
+ const done=()=>{const d=document.getElementById('delst');if(d)d.textContent='정리됐어요. 잠시 후 다시 시작해요';_noSave=1;setTimeout(()=>location.reload(),1500)};
+ if(!(FB&&FB.user)){done();return}
  let n=0;const tryS=()=>{FB.last=0;FB.wait=0;FB.busy=0;fbSave(1,1).then(ok=>{if(ok)done();else if(++n<20)setTimeout(tryS,5000);else{const d=document.getElementById('delst');if(d)d.textContent='서버 정리가 늦어지고 있어요. 새로고침해 주세요'}})};tryS();
 }catch(x){console.error(x)}}
 async function punQuick(u,n,k){if(!ADM)return;u=String(u||'');if(!PUN_RE.test(u))return;
@@ -3164,5 +3183,11 @@ async function punQuick(u,n,k){if(!ADM)return;u=String(u||'');if(!PUN_RE.test(u)
  const o={k:'pun',u,id:Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4),m:String(m).trim().slice(0,40)};if(k==='del')o.del=1;else o.ban=1;
  const sg=await punSign(o);if(!sg){toast('⚠️ 서명 실패','#ffb3b3');return}
  const ok=!!(RM&&RM.punSet&&RM.punSet(u,sg));toast(ok?(k==='del'?'🗑️ ':'🚫 ')+n+'님 '+(k==='del'?'삭제':'영구 정지')+' 예약 (접속 중이면 바로, 아니면 다음 접속 때 적용)':'⚠️ 전송 실패 (온라인 연결 확인)',ok?'#ffd34d':'#ffb3b3')}
+
+;/* v153: 화면 버튼이 쓰는 것만 밖에 보임 (캐릭터·장비·몬스터 데이터는 밖에서 볼 수 없음) */
+(function(){var D=Object.defineProperty,g=function(n,f,w){try{D(window,n,w?{get:f,set:w}:{get:f,set:function(){}})}catch(e){}};
+g('tc',function(){return tc});g('op',function(){return op});g('plOpen',function(){return plOpen});g('plClose',function(){return plClose});g('dgClose',function(){return dgClose});g('ciKey',function(){return ciKey});g('sendc',function(){return sendc});g('tpOpen',function(){return tpOpen});g('goHome',function(){return goHome});g('tpClose',function(){return tpClose});g('dgOpen',function(){return dgOpen});g('mcStart',function(){return mcStart});g('fTab',function(){return fTab});g('fProt',function(){return fProt});g('fStart',function(){return fStart});g('gcx',function(){return gcx});g('nickLive',function(){return nickLive});g('go',function(){return go});g('bkRestore',function(){return bkRestore});g('ren',function(){return ren});g('skEquip',function(){return skEquip});g('skUnequip',function(){return skUnequip});g('clsShow',function(){return clsShow});g('clsChange',function(){return clsChange});g('clsRen',function(){return clsRen});g('clsPick',function(){return clsPick});g('clsCancel',function(){return clsCancel});g('sqSet',function(){return sqSet});g('sqMax',function(){return sqMax});g('buyQ',function(){return buyQ});g('admAllT',function(){return admAllT});g('punFind',function(){return punFind});g('petTog',function(){return petTog});g('admInf',function(){return admInf});g('admGive',function(){return admGive});g('adbClose',function(){return adbClose});g('mcAsk',function(){return mcAsk});g('mcBan',function(){return mcBan});g('adjOpen',function(){return adjOpen});g('punQuick',function(){return punQuick});g('punOpen',function(){return punOpen});g('admAnn',function(){return admAnn});g('$',function(){return $});g('adbOpen',function(){return adbOpen});g('admRestore',function(){return admRestore});g('admOff',function(){return admOff});g('mcPick',function(){return mcPick});g('plRen',function(){return plRen});g('tpGo',function(){return tpGo});g('claimQ',function(){return claimQ});g('teq',function(){return teq});g('fSk',function(){return fSk});g('fPick',function(){return fPick});g('fAll',function(){return fAll});g('fBuyP',function(){return fBuyP});g('bskHide',function(){return bskHide});g('ptStart',function(){return ptStart});g('ptLeave',function(){return ptLeave});g('dgIn',function(){return dgIn});g('ptCreate',function(){return ptCreate});g('ptJoin',function(){return ptJoin});g('svShow',function(){return svShow});g('svFile',function(){return svFile});g('svImp',function(){return svImp});g('setMute',function(){return setMute});g('setZoom',function(){return setZoom});g('setLfx',function(){return setLfx});g('setGq',function(){return setGq});g('save',function(){return save});g('redeem',function(){return redeem});g('sellAllGo',function(){return sellAllGo});g('spQ',function(){return spQ});g('spN',function(){return spN});g('statReset',function(){return statReset});g('eq',function(){return eq});g('sl',function(){return sl});g('lkTog',function(){return lkTog});g('bs',function(){return bs});g('srtSet',function(){return srtSet});g('bsmTog',function(){return bsmTog});g('bsAll',function(){return bsAll});g('bsmClr',function(){return bsmClr});g('bsSell',function(){return bsSell});g('bsAllAsk',function(){return bsAllAsk});g('pull',function(){return pull});g('asellSet',function(){return asellSet});g('adjSg',function(){return adjSg});g('adjSend',function(){return adjSend});g('punSg',function(){return punSg});g('punLoadInv',function(){return punLoadInv});g('punCancel',function(){return punCancel});g('punSend',function(){return punSend});g('punFindList',function(){return punFindList});g('setVol',function(){return setVol});g('setBgm',function(){return setBgm});g('setSfx',function(){return setSfx});g('bsTogI',function(){return bsTogI});g('toast',function(){return toast});g('started',function(){return started});
+g('lbTab',function(){return lbTab},function(v){lbTab=v});g('HOF',function(){return HOF},function(v){HOF=v});g('BT',function(){return BT},function(v){BT=v});g('SKS',function(){return SKS},function(v){SKS=v});g('clsSel',function(){return clsSel},function(v){clsSel=v});g('clsCf',function(){return clsCf},function(v){clsCf=v});g('SQ',function(){return SQ},function(v){SQ=v});g('PL',function(){return PL},function(v){PL=v});g('tsel',function(){return tsel},function(v){tsel=v});g('svArm',function(){return svArm},function(v){svArm=v});g('MUTE',function(){return MUTE},function(v){MUTE=v});g('LFX',function(){return LFX},function(v){LFX=v});g('UPO',function(){return UPO},function(v){UPO=v});g('SPQ',function(){return SPQ},function(v){SPQ=v});})();
+/*JGEND*/})();
 </script>
 </body></html>
