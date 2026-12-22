@@ -2810,7 +2810,7 @@ window.trClose=function(){if(T&&(T.stage==='ready'||T.stage==='pay')){toast('거
 /* v150: 강화 단계 표시 */function enB(e){e=+e||0;return '<span class="enb'+(e?'':' z')+'">'+(e?'🔨 '+e+'강':'강화 없음')+'</span>'}
 function nm0(it){return nm({t:it.t,g:it.g,e:0})}
 function offH(o){if(!o)return '-';return (o.it?esc(nm0(o.it))+' '+enB(o.it.e):'')+(o.it&&o.st?' + ':'')+(o.st?'강화석 '+o.st+'개':'')}
-function itH(it,c){return '<div class='+(c||'it')+' style="border-color:'+GC[it.g]+'"><b style="color:'+GC[it.g]+'">'+esc(nm0(it))+'</b>'+enB(it.e)+'<br><small>Lv.'+it.l+' · 능력 '+iv(it).toLocaleString()+'</small></div>'}
+function itH(it,c){return '<div class='+(c||'it')+' style="border-color:'+GC[it.g]+'"><b style="color:'+GC[it.g]+'">'+esc(nm0(it))+'</b>'+enB(it.e)+'<small>Lv.'+it.l+' · 능력 '+iv(it).toLocaleString()+'</small></div>'}
 function slotH(o){if(!o)return '<div class=slot><div class=sle>아직 비어 있어요</div></div>';return '<div class="slot f">'+(o.it?itH(o.it):'')+(o.st?'<div class=stn>💎 강화석 <b>'+o.st.toLocaleString()+'</b>개</div>':'')+'</div>'}
 function adTx(a){var o=a.o;if(!o)return '';var h=[];if(o.i)h.push('<b style="color:'+GC[o.i[1]]+'">'+esc(G[o.i[1]]+' '+o.i[0])+'</b> '+enB(o.i[2]));if(o.s)h.push('💎 '+o.s+'개');return h.join(' + ')}
 function bubTx(b){if(!b)return '';var t=RX[b.r]||'';if(b.g>=0&&'wahf'.indexOf(b.r)>=0)t+=' · '+G[b.g]+' 이상';return t}
