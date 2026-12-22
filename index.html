@@ -256,8 +256,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=149 */
-(function(){var MY=149;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=150 */
+(function(){var MY=150;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2773,6 +2773,7 @@ var css=document.createElement('style');css.textContent=
 '#trd .cfc{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-weight:800;font-size:14px;color:#3a2606;border:4px solid #e6c875;background:radial-gradient(circle at 35% 30%,#fff3b8,#c9a24a 60%,#7a5a14);padding:8px;word-break:keep-all;text-align:center}'+
 '#trd .cfc.b{transform:rotateY(180deg)}#trd .coin.r1{animation:trcf1 2.4s cubic-bezier(.2,.7,.3,1) forwards}#trd .coin.r2{animation:trcf2 2.4s cubic-bezier(.2,.7,.3,1) forwards}'+
 '@keyframes trcf1{to{transform:rotateY(1800deg)}}@keyframes trcf2{to{transform:rotateY(1980deg)}}'+
+'#trd .enb{display:inline-block;margin-top:3px;padding:1px 7px;border-radius:7px;font-size:12px;font-weight:800;line-height:1.5;color:#2a1a02;background:linear-gradient(#ffe08a,#e0a92e);white-space:nowrap}#trd .enb.z{color:#97a6c2;background:#1b263a;font-weight:600}'+
 '@media (max-width:360px){#trd .trb{padding:10px 8px}#trd .tc{padding:9px 6px 7px}#trd .rx button{font-size:12px}}';
 document.head.appendChild(css);
 Object.defineProperty(window,'_T',{get:function(){return T}});
@@ -2806,9 +2807,12 @@ window.trShow=function(){var e=$('trd');if(!e){e=document.createElement('div');e
 window.trHide=function(){var e=$('trd');if(e)e.style.display='none';TRI.open=0;if(T)trLeave(1);if(TRI.lob){TRI.lob=0;unsub('open/+')}QM=null};
 window.trClose=function(){if(T&&(T.stage==='ready'||T.stage==='pay')){toast('거래 처리 중에는 닫을 수 없어요','#ffb3b3');return}ui=0;try{trHide()}catch(e){}ren()};
 /* ===== 렌더 조각 ===== */
-function itH(it,c){return '<div class='+(c||'it')+' style="border-color:'+GC[it.g]+'"><b style="color:'+GC[it.g]+'">'+esc(nm(it))+'</b><small>Lv.'+it.l+' · 능력 '+iv(it).toLocaleString()+'</small></div>'}
+/* v150: 강화 단계 표시 */function enB(e){e=+e||0;return '<span class="enb'+(e?'':' z')+'">'+(e?'🔨 '+e+'강':'강화 없음')+'</span>'}
+function nm0(it){return nm({t:it.t,g:it.g,e:0})}
+function offH(o){if(!o)return '-';return (o.it?esc(nm0(o.it))+' '+enB(o.it.e):'')+(o.it&&o.st?' + ':'')+(o.st?'강화석 '+o.st+'개':'')}
+function itH(it,c){return '<div class='+(c||'it')+' style="border-color:'+GC[it.g]+'"><b style="color:'+GC[it.g]+'">'+esc(nm0(it))+'</b>'+enB(it.e)+'<br><small>Lv.'+it.l+' · 능력 '+iv(it).toLocaleString()+'</small></div>'}
 function slotH(o){if(!o)return '<div class=slot><div class=sle>아직 비어 있어요</div></div>';return '<div class="slot f">'+(o.it?itH(o.it):'')+(o.st?'<div class=stn>💎 강화석 <b>'+o.st.toLocaleString()+'</b>개</div>':'')+'</div>'}
-function adTx(a){var o=a.o;if(!o)return '';var h=[];if(o.i)h.push('<b style="color:'+GC[o.i[1]]+'">'+esc(G[o.i[1]]+' '+o.i[0]+(o.i[2]?' +'+o.i[2]:''))+'</b>');if(o.s)h.push('💎 '+o.s+'개');return h.join(' + ')}
+function adTx(a){var o=a.o;if(!o)return '';var h=[];if(o.i)h.push('<b style="color:'+GC[o.i[1]]+'">'+esc(G[o.i[1]]+' '+o.i[0])+'</b> '+enB(o.i[2]));if(o.s)h.push('💎 '+o.s+'개');return h.join(' + ')}
 function bubTx(b){if(!b)return '';var t=RX[b.r]||'';if(b.g>=0&&'wahf'.indexOf(b.r)>=0)t+=' · '+G[b.g]+' 이상';return t}
 function agOk(who){var a=T.ag&&T.ag[who];return !!(a&&a.r1===T.rv[1]&&a.r2===T.rv[2])}
 function colH(mine){var s=mine?ms():3-ms(),o=T.off[s],nmx=mine?(P.nick||'모험가'):(T.peer?T.peer.n:'상대 대기 중'),lv=mine?P.lv:(T.peer?T.peer.lv:'-'),b=T.bub&&T.bub[mine?'me':'peer'],f=fs();
@@ -2837,7 +2841,7 @@ function roomH(){var sub2='<span class="bdg'+(T.mode==='c'?' c':'')+'">'+(T.mode
  if(T.stage==='wait')return {b:boardH()+'<div class=note>⏳ 상대가 들어오길 기다리는 중… (Lv.'+Math.max(1,P.lv-15)+'~'+(P.lv+15)+')</div>'+(T.mode==='p'?'<button style="width:100%" onclick="trSheet(\'pick\')">✏️ 내 제시 바꾸기</button>':''),f:'<div class=row><button class=dg onclick="trLeave()">방 닫기</button></div>',s:sub2};
  if(T.stage==='flip')return {b:'<div class=card style="text-align:center"><h4>🪙 누가 먼저 제시할까요?</h4><div class=coinw><div class="coin '+(T.first===P.uid?'r1':'r2')+'"><div class=cfc>나</div><div class="cfc b">'+esc(T.peer.n)+'</div></div></div><div class=mt>동전을 던지는 중…</div></div>',f:'',s:sub2};
  if(T.stage==='ready'||T.stage==='pay')return {b:boardH()+'<div class=note>🔐 교환을 처리하는 중… 창을 닫지 말고 잠시만 기다려 주세요</div>',f:'',s:sub2};
- if(T.stage==='done'){var d=T.res||{};return {b:'<div class=card style="text-align:center"><div style="font-size:34px">✅</div><h4 style="margin-top:4px">거래 완료!</h4><div class=mt>준 것: '+esc(d.give||'-')+'<br>받은 것: '+esc(d.get||'-')+'</div></div>',f:'<div class=row><button class=pri onclick="trLeave()">확인</button></div>',s:sub2}}
+ if(T.stage==='done'){var d=T.res||{};return {b:'<div class=card style="text-align:center"><div style="font-size:34px">✅</div><h4 style="margin-top:4px">거래 완료!</h4><div class=mt>준 것: '+(d.gh||esc(d.give||'-'))+'<br>받은 것: '+(d.rh||esc(d.get||'-'))+'</div></div>',f:'<div class=row><button class=pri onclick="trLeave()">확인</button></div>',s:sub2}}
  var m=ms(),o1=T.off[1],o2=T.off[2],both=!!(o1&&o2),f=fs(),h=boardH();
  if(locked())h+='<div class=note>🪙 '+esc(T.peer.n)+'님이 먼저 제시할 차례예요</div>';
  else if(!gok(o1,o2))h+='<div class="note w">⚠ 아이템 등급 차이가 2를 넘어서 동의할 수 없어요</div>';
@@ -2853,14 +2857,14 @@ function sheetH(){if(!T||!T.sh)return '';
   var h='<div class=shw onclick="if(event.target===this)trSheet(0)"><div class=sh><h4><span>✏️ 내놓을 것 고르기</span><button class=gh onclick="trSheet(0)">✕</button></h4><div class=shb>';
   h+='<div class=mt style="margin-bottom:6px">아이템 1개 (가방 · 잠금·장착 제외)'+(pg>=0?' · <b style="color:#ffcf8a">'+esc(G[Math.max(0,pg-2)])+' ~ '+esc(G[Math.min(9,pg+2)])+'</b>만 가능':'')+'</div><div class=pkg>';
   h+='<div class="pk'+(!T.ref?' on':'')+'" style="border-color:#445" onclick="trPick(-1)"><b style="color:#97a6c2">아이템 없음</b><small>강화석만</small></div>';
-  inv.forEach(function(x){var no=pg>=0&&Math.abs(x.it.g-pg)>2;h+='<div class="pk'+(T.ref===x.it?' on':'')+(no?' no':'')+'" style="border-color:'+GC[x.it.g]+'"'+(no?'':' onclick="trPick('+x.i+')"')+'><b style="color:'+GC[x.it.g]+'">'+esc(nm(x.it))+'</b><small>Lv.'+x.it.l+(no?' · 등급 차 초과':'')+'</small></div>'});
+  inv.forEach(function(x){var no=pg>=0&&Math.abs(x.it.g-pg)>2;h+='<div class="pk'+(T.ref===x.it?' on':'')+(no?' no':'')+'" style="border-color:'+GC[x.it.g]+'"'+(no?'':' onclick="trPick('+x.i+')"')+'><b style="color:'+GC[x.it.g]+'">'+esc(nm0(x.it))+'</b>'+enB(x.it.e)+' <small>Lv.'+x.it.l+(no?' · 등급 차 초과':'')+'</small></div>'});
   h+='</div></div><label class=lb>💎 강화석 (보유 '+P.st.toLocaleString()+' · 최대 500)</label><input type=number id=trst min=0 max=500 value="'+(T.stv||0)+'" oninput="trStv(this)"><div class=chips><button onclick="trStA(0)">0</button><button onclick="trStA(50)">+50</button><button onclick="trStA(100)">+100</button><button onclick="trStA(500)">최대</button></div>';
   if(po&&sOnly(po))h+='<div class="note w" style="margin:8px 0 0">상대가 강화석만 내놓았어요. 아이템을 꼭 넣어 주세요</div>';
   return h+'<button class=pri style="width:100%;margin-top:10px" onclick="trOffer()">'+(T.stage==='make'?'이걸로 정하기':'이걸로 제시하기')+'</button></div></div>'}
  if(T.sh==='want'){var h2='<div class=shw onclick="if(event.target===this)trSheet(0)"><div class=sh><h4><span>🎯 원하는 것 말하기</span><button class=gh onclick="trSheet(0)">✕</button></h4><label class=lb style="margin-top:0">등급 (장비에만 붙어요)</label><select id=trgr onchange="_trWg(this.value)"><option value="-1"'+(T.wg<0?' selected':'')+'>등급 상관없음</option>';for(var i=0;i<G.length;i++)h2+='<option value="'+i+'"'+(T.wg===i?' selected':'')+'>'+esc(G[i])+' 이상</option>';
   return h2+'</select><label class=lb>무엇을 원하나요?</label><div class=pkg><button onclick="trRx(\'w\')">🗡 무기</button><button onclick="trRx(\'a\')">🛡 갑옷</button><button onclick="trRx(\'h\')">⛑ 투구</button><button onclick="trRx(\'f\')">👟 신발</button></div><button style="width:100%;margin-top:6px" onclick="trRx(\'s\')">💎 강화석</button></div></div>'}
  return ''}
-function cfH(){if(!T||!T.cf)return '';var m=ms();return '<div class=cfw><div><div style="font-size:30px">🤝</div><b style="font-size:17px">거래에 동의하시겠습니까?</b><div style="margin:12px 0;line-height:1.8"><span class=mt>내가 주는 것</span><br><b style="color:#e8c872">'+esc(nm2(T.off[m]))+'</b><br><span class=mt>내가 받는 것</span><br><b style="color:#e8c872">'+esc(nm2(T.off[3-m]))+'</b></div><div class=row><button class=gh onclick="T_cf0()">취소</button><button class=pri onclick="trAgreeYes()">동의</button></div></div></div>'}
+function cfH(){if(!T||!T.cf)return '';var m=ms();return '<div class=cfw><div><div style="font-size:30px">🤝</div><b style="font-size:17px">거래에 동의하시겠습니까?</b><div style="margin:12px 0;line-height:1.8"><span class=mt>내가 주는 것</span><br><b style="color:#e8c872">'+offH(T.off[m])+'</b><br><span class=mt>내가 받는 것</span><br><b style="color:#e8c872">'+offH(T.off[3-m])+'</b></div><div class=row><button class=gh onclick="T_cf0()">취소</button><button class=pri onclick="trAgreeYes()">동의</button></div></div></div>'}
 window._trTi=function(v){if(T)T.ti=v};window._trWg=function(v){if(T)T.wg=+v};window.T_cf0=function(){if(T){T.cf=0;trRender()}};window.T_wt=function(){trSheet('want')};
 window.trSheet=function(k){if(!T)return;if(k==='pick'){if(locked())return;var m=T.stage==='make'||T.stage==='wait'?1:ms(),o=T.off[m];T.ref=(o&&o.it&&T.mine[m]&&P.inv.includes(T.mine[m]))?T.mine[m]:null;T.stv=o?o.st:0}T.sh=k||null;trRender()};
 window.trRender=function(){var el=$('trd');if(!el||!TRI.open)return;var ob=el.querySelector('.trb'),sy=ob?ob.scrollTop:0,sb=el.querySelector('.shb'),ss=sb?sb.scrollTop:0;
@@ -2946,7 +2950,7 @@ function boxIn(tid,o){if(!o||o.tid!==tid||typeof o.f!=='string'||!/^[a-z0-9]{6,1
  if(it)P.inv.push(it);if(it)P.top=Math.max(P.top||0,it.g);P.st+=st;P.trs=(P.trs||0)+st;d.got=1;P.trdd=(P.trdd||[]).concat(tid).slice(-60);save(1);
  pub('ack/'+d.peer+'/'+tid,{tid:tid},1);pub('box/'+P.uid+'/'+tid,null,1);
  toast('🤝 거래 완료! 받은 것: '+nm2(d.expect),'#8f8');log('거래: '+esc(d.pn)+'님에게 받음 — '+nm2(d.expect),'#8f8');try{snd(660,.2,'triangle',.08)}catch(e){}
- if(T&&T.peer&&T.peer.u===d.peer&&T.tid===tid){T.stage='done';T.res={give:nm2(d.give),get:nm2(d.expect)}}
+ if(T&&T.peer&&T.peer.u===d.peer&&T.tid===tid){T.stage='done';T.res={give:nm2(d.give),get:nm2(d.expect),gh:offH(d.give),rh:offH(d.expect)}}
  telog('got');fin();try{window.fbCommit&&fbCommit()}catch(e){}if(TRI.open)trRender()}
 function ackIn(tid,o){var d=P.trdp;if(!o||!d||d.tid!==tid||!d.paid||d.acked)return;
  if(o.nak){if(d.got)return;pub('ack/'+P.uid+'/'+tid,null,1);pub('box/'+d.peer+'/'+tid,null,1);trBack();toast('↩️ 상대 쪽에서 거래가 취소돼서 물건을 돌려받았어요','#ffcf6a');if(T&&T.tid===tid){T.stage='neg';trLeave(1)}if(TRI.open)trRender();return}d.acked=1;pub('ack/'+P.uid+'/'+tid,null,1);pub('box/'+d.peer+'/'+tid,null,1);save(1);fin()}
