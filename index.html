@@ -278,6 +278,12 @@ button{touch-action:manipulation}
 #cb{left:calc(8px + env(safe-area-inset-left,0px));bottom:calc(8px + max(env(safe-area-inset-bottom,0px),env(keyboard-inset-height,0px)))}
 #homb{left:calc(10px + env(safe-area-inset-left,0px))}
 #fg,#trd{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+/* v158: 가로 화면(낮은 높이)에서는 메뉴를 위쪽 한 줄로 → 공격·스킬 버튼과 안 겹침 */
+@media(orientation:landscape) and (max-height:570px){
+#tp{flex-direction:row}#tp button{width:min(46px,calc((100vw - 245px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))/8))}
+#et{top:calc(54px + env(safe-area-inset-top,0px));right:calc(8px + env(safe-area-inset-right,0px))}
+#o{left:50%;right:auto;width:92vw;max-width:480px;top:calc(54px + env(safe-area-inset-top,0px));transform:translateX(-50%);max-height:calc(100vh - 62px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+@media(orientation:portrait) and (max-height:570px){#tp{gap:3px}#tp button{height:36px!important}}
 </style></head><body>
 <div id="sfp"></div><div id="fsg"></div>
 <canvas id="c"></canvas>
@@ -293,8 +299,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=157 */
-(function(){var MY=157;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=158 */
+(function(){var MY=158;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -980,8 +986,8 @@ if(ui==2)h+='<p style="margin:4px 0"><b>🎲 무기·장비 뽑기</b> <small st
 else if(ui==3)h+=dex();else if(ui==7)h+=setui();else if(ui==4)h+=qui();else if(ui==5)h+=tui();else if(ui==8)h+=lbui();else h+=bagui();
 const sc=o.scrollTop;o.innerHTML=h;o.scrollTop=sc;const dd=o.querySelector('[data-det]');if(dd)dd.scrollIntoView({block:'nearest'})}
 let AC;let VOL=.7;try{const v=localStorage.getItem('jgvol');if(v!==null)VOL=Math.max(0,Math.min(1,+v))}catch(e){}
-let ZOOM=1.3;try{const z=+localStorage.getItem('jgzoom');if(z>=1&&z<=1.6)ZOOM=z}catch(e){}
-function setZoom(v){ZOOM=Math.max(1,Math.min(1.6,+v||1.3));try{localStorage.setItem('jgzoom',ZOOM)}catch(e){}const b=document.getElementById('zv');if(b)b.textContent='×'+ZOOM.toFixed(1)}
+let ZOOM=1.3;try{const z=+localStorage.getItem('jgzoom');if(z>=1&&z<=2)ZOOM=z}catch(e){}
+function setZoom(v){ZOOM=Math.max(1,Math.min(2,+v||1.3));try{localStorage.setItem('jgzoom',ZOOM)}catch(e){}const b=document.getElementById('zv');if(b)b.textContent='×'+ZOOM.toFixed(1)}
 let SFXV=1,BGMV=.6,MUTE=0;try{const o=JSON.parse(localStorage.getItem('jgsnd')||'{}');if(typeof o.s=='number')SFXV=o.s;if(typeof o.b=='number')BGMV=o.b;MUTE=o.m?1:0}catch(e){}
 function sndSave(){try{localStorage.setItem('jgsnd',JSON.stringify({s:SFXV,b:BGMV,m:MUTE}))}catch(e){}bgmGain()}
 function setVol(v){VOL=Math.max(0,Math.min(1,+v));try{localStorage.setItem('jgvol',VOL)}catch(e){}document.querySelectorAll('.vr').forEach(r=>r.value=VOL);bgmGain()}
@@ -2177,18 +2183,21 @@ catch(e){msg.textContent='⚠️ 코드 서버에 연결하지 못했습니다. 
  +'<small style="color:#aab;display:block;margin-top:6px">같은 키를 한 번 더 누르면 창이 닫혀요. 채팅칸에 글을 쓰는 중에는 단축키가 동작하지 않아요.</small></div>'}
 function setui(){const ago=SVS.at?Math.max(0,Math.round((Date.now()-SVS.at)/1000)):null;let ls=1;try{localStorage.setItem('jgtest','1');localStorage.removeItem('jgtest')}catch(e){ls=0}
 const sl=(lab,fn,v,id)=>'<div class=srow><span>'+lab+'</span><input type=range min=0 max=1 step=0.05 value="'+v+'" oninput="'+fn+'(this.value)" '+(id?'class='+id:'')+' style="touch-action:auto"><b>'+Math.round(v*100)+'</b></div>';
-let h='<h3 style="margin:6px 0">⚙️ 설정</h3><div class=sbox><b>🔊 소리</b>'+sl('전체 음량','setVol',VOL,'vr')+sl('배경음악','setBgm',BGMV)+sl('효과음','setSfx',SFXV)+'<div class=srow><span>소리</span><button onclick="setMute(!MUTE)" style="flex:1">'+(MUTE?'🔇 꺼짐 (눌러서 켜기)':'🔊 켜짐 (눌러서 끄기)')+'</button></div><small style="color:#aab">배경음악은 지역마다 다른 곡이 나와요.</small></div><div class=sbox><b>🔭 화면</b><div class=srow><span>시야 크기</span><input type=range min=1 max=1.6 step=0.1 value="'+ZOOM+'" oninput="setZoom(this.value)" style="touch-action:auto"><b id=zv>×'+ZOOM.toFixed(1)+'</b></div><small style="color:#aab">숫자가 클수록 더 넓게 보여요 (기본 ×1.3).</small><div class=srow style="margin-top:8px"><span>전체화면</span><button onclick="fsBtn()" style="flex:1">'+(fsOn()?'전체화면 끄기':'전체화면')+'</button></div><div class=srow><span>이펙트</span><button onclick="setLfx(!LFX)" style="flex:1">'+(LFX?'🔋 줄임 (눌러서 모두 켜기)':'✨ 모두 켜짐 (눌러서 줄이기)')+'</button></div><div class=srow><span>화질</span>'+[[0,'자동'],[2.5,'높음'],[1.5,'보통'],[1,'낮음']].map(q=>'<button onclick="setGq('+q[0]+')" style="flex:1;padding:6px 2px;'+(GQ===q[0]?'border-color:#ffd34d;color:#ffd34d':'')+'">'+q[1]+'</button>').join('')+'</div><small style="color:#aab">렉이 심하면 이펙트를 줄이고 화질을 낮음으로 바꿔 보세요. 보스 공격 예고와 데미지 숫자는 그대로 보여요.</small></div>';
+let h='<h3 style="margin:6px 0">⚙️ 설정</h3><div class=sbox><b>🔊 소리</b>'+sl('전체 음량','setVol',VOL,'vr')+sl('배경음악','setBgm',BGMV)+sl('효과음','setSfx',SFXV)+'<div class=srow><span>소리</span><button onclick="setMute(!MUTE)" style="flex:1">'+(MUTE?'🔇 꺼짐 (눌러서 켜기)':'🔊 켜짐 (눌러서 끄기)')+'</button></div><small style="color:#aab">배경음악은 지역마다 다른 곡이 나와요.</small></div><div class=sbox><b>🔭 화면</b><div class=srow><span>시야 크기</span><input type=range min=1 max=2 step=0.1 value="'+ZOOM+'" oninput="setZoom(this.value)" style="touch-action:auto"><b id=zv>×'+ZOOM.toFixed(1)+'</b></div><small style="color:#aab">숫자가 클수록 더 넓게 보여요 (기본 ×1.3).</small><div class=srow style="margin-top:8px"><span>전체화면</span><button onclick="fsBtn()" style="flex:1">'+(fsOn()?'전체화면 끄기':'전체화면')+'</button></div><div class=srow><span>이펙트</span><button onclick="setLfx(!LFX)" style="flex:1">'+(LFX?'🔋 줄임 (눌러서 모두 켜기)':'✨ 모두 켜짐 (눌러서 줄이기)')+'</button></div><div class=srow><span>화질</span>'+[[0,'자동'],[2.5,'높음'],[1.5,'보통'],[1,'낮음']].map(q=>'<button onclick="setGq('+q[0]+')" style="flex:1;padding:6px 2px;'+(GQ===q[0]?'border-color:#ffd34d;color:#ffd34d':'')+'">'+q[1]+'</button>').join('')+'</div><small style="color:#aab">렉이 심하면 이펙트를 줄이고 화질을 낮음으로 바꿔 보세요. 보스 공격 예고와 데미지 숫자는 그대로 보여요.</small></div>';
 h+='<div class=sbox><b>💾 저장</b><p>상태: '+(SVS.ok===0?'<span style="color:#f88">❌ 저장 실패 ('+esc(SVS.err||'')+')</span>':SVS.ok?'<span style="color:#8f8">✅ 저장됨</span> · '+(ago<5?'방금 전':ago+'초 전'):'대기 중')+(ls?'':' · <span style="color:#f88">이 브라우저는 저장소를 사용할 수 없어요</span>')+'</p><small style="color:#aab">자동 저장: 5초마다, 아이템·강화·구매 직후, 게임 창을 닫을 때.<br>기록은 이 기기의 이 브라우저에 저장돼요. 시크릿 모드나 사이트 데이터 삭제 시 사라질 수 있으니 아래 저장 코드로 백업하세요.'+(SVS.ok===0?'<br><span style="color:#f88">저장 실패 시: 시크릿 모드를 끄고, 브라우저 저장 공간을 확인한 뒤 저장 코드로 백업하세요.</span>':'')+'</small><p><button onclick="save();ren()">💾 지금 저장</button></p>'+bkUI()+(window.fbUI?fbUI():'')+'</div>';
 P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-23',v:'v157',lab:'',t:'🆕 12월 23일 업데이트',pages:[
+{day:'2026-12-23',v:'v158',lab:'',t:'🆕 12월 23일 업데이트',pages:[
  {h:'📱 전체화면',items:[
  ['🖥️','전체화면으로 즐기기','주소창 없이 넓은 화면으로 할 수 있어요 · 안내창에서 바로 켜기'],
  ['📲','홈 화면 앱','홈 화면에 추가하면 종결RPG 아이콘으로 바로 열 수 있어요'],
  ['🚪','같은 방으로 접속','아이콘으로 열어도 마지막에 들어간 방으로 이어져요'],
- ['⚙️','설정 버튼','⚙️ 설정 → 🔭 화면에서 전체화면을 켜고 끌 수 있어요']]}]},
+ ['⚙️','설정 버튼','⚙️ 설정 → 🔭 화면에서 전체화면을 켜고 끌 수 있어요']]},
+ {h:'🔭 화면',items:[
+ ['🔄','가로 화면 버튼 정리','가로로 하면 메뉴가 위쪽 한 줄로 나와서 공격·스킬 버튼과 안 겹쳐요'],
+ ['🔭','시야 더 넓게','⚙️ 설정 → 🔭 화면에서 시야 크기를 ×2.0까지 넓힐 수 있어요']]}]},
 {day:'2026-12-22',v:'v156',lab:'',t:'🆕 12월 22일 업데이트',pages:[
  {h:'🛠 수정',items:[
  ['🌀','스킬 버튼 수정','장착한 스킬이 빈칸으로 보이고, 쿨타임 숫자가 멈춰 있던 문제 수정'],
