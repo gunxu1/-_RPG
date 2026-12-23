@@ -362,8 +362,8 @@ body.gdo #o{top:var(--go);transform:none;max-height:calc(100vh - var(--go) - 10p
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=175 */
-(function(){var MY=175;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=176 */
+(function(){var MY=176;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2615,13 +2615,17 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-24',v:'v175',lab:'',t:'🎄 12월 24일 업데이트',pages:[
+{day:'2026-12-24',until:'2026-12-26',v:'v176',lab:'',t:'🎄 12월 24일 업데이트',pages:[
+ {h:'🎄 크리스마스 이벤트 여는 곳',items:[
+ ['🛒','1. 상점 누르기','화면 오른쪽 메뉴에서 🛒 상점을 눌러요. 지금은 모든 물품이 20~40% 할인 중이에요'],
+ ['❄️','2. 파란 버튼 누르기','상점 맨 위에 있는 파란색 ❄️ 크리스마스 한정 스킨을 누르면 스킨을 보고 바꿀 수 있어요'],
+ ['⚔️','눈송이는 사냥터에서','몬스터를 잡으면 나와요. 모은 개수는 파란 버튼에 적혀 있어요'],
+ ['⏰','26일 밤 12시까지','끝나면 스킨을 다시 얻을 수 없어요']]},
  {h:'🎄 크리스마스 한정 스킨',items:[
- ['❄️','눈송이 모으기','24일 0시부터 26일 밤 12시까지 몬스터를 잡으면 가끔 눈송이가 나와요. 보스는 10개, 하루 30개까지예요'],
+ ['❄️','눈송이 모으기','24일 0시부터 26일 밤 12시까지 나와요. 일반 몬스터는 가끔 1개씩 제한 없이 나오고, 보스는 한 번에 10개씩 줘요. 보스 눈송이만 하루 30개까지예요'],
  ['⚖️','눈송이 속도 조정','너무 빨리 모여서 나오는 양을 줄였어요. 이미 모은 눈송이는 그대로예요'],
  ['🎅','산타 옷','눈송이 100개로 바꿀 수 있어요'],
  ['👑','눈꽃 왕 세트','눈송이 600개! 얼음 발자국, 얼음 파편 공격, 잡은 몬스터가 얼어서 깨지는 이펙트가 있어요'],
- ['🛍️','스킨 보는 곳','상점이나 가방을 열면 맨 위에 있어요. 여기서 미리 보고 입고 벗을 수 있어요'],
  ['💎','평생 소장','한 번 얻은 스킨은 계속 입을 수 있어요. 26일 밤 12시가 지나면 다시 얻을 수 없고, 남은 눈송이는 사라져요']]},
  {h:'🎁 크리스마스 상점',items:[
  ['🏷️','모든 물품 20~40% 할인','26일 밤 12시까지 상점이 크리스마스 상점으로 바뀌어요. 뽑기권·물약·강화보호권·가방 확장까지 전부 할인돼요'],
@@ -2831,11 +2835,12 @@ const NOTES=[
 const NOTICE=NOTES[0],GVER='v'+(window.GAMEV||0);
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const ntItems=it=>'<div class=ntl>'+it.map(i=>'<div class=nti><span>'+i[0]+'</span><b>'+i[1]+'</b><small>'+i[2]+'</small></div>').join('')+'</div>';
-function noticeShow(next){let hide=0;try{hide=localStorage.getItem('jgnotice')===NOTICE.day+NOTICE.v+(NOTICE.rev||'')}catch(e){}if(todayStr()!==NOTICE.day||hide){next&&next();return}
+const ntKey=()=>NOTICE.day+NOTICE.v+(NOTICE.rev||'')+(NOTICE.until?todayStr():'');
+function noticeShow(next){let hide=0;try{hide=localStorage.getItem('jgnotice')===ntKey()}catch(e){}if(todayStr()<NOTICE.day||todayStr()>(NOTICE.until||NOTICE.day)||hide){next&&next();return}
 ui=9;$('o').style.display='none';const e=$('ntc');let pg=0;const N=NOTICE.pages.length;
 const draw=()=>{const P2=NOTICE.pages[pg];e.innerHTML='<div class=ntb><h2>'+NOTICE.t+'</h2><p class=ntd>'+NOTICE.day.replace(/-/g,'.')+(NOTICE.v?' · '+NOTICE.v:'')+' · 기존 캐릭터·장비·골드는 그대로예요</p>'+(P2.h?'<div class=nth>'+P2.h+'<span>'+(pg+1)+' / '+N+'</span></div>':'')+ntItems(P2.items)+'<div class=ntdots>'+NOTICE.pages.map((_,k)=>'<i'+(k==pg?' class=on':'')+'></i>').join('')+'</div><div class=ntf>'+(pg>0?'<button id=ntp>◀ 이전</button>':'<button id=ntx>오늘 하루 보지 않기</button>')+(pg<N-1?'<button id=ntn class=clok>다음 ▶</button>':'<button id=ntok class=clok>확인</button>')+'</div></div>';e.style.display='flex';
  const b=id=>$(id);if(b('ntx'))b('ntx').onclick=()=>close(1);if(b('ntok'))b('ntok').onclick=()=>close(0);if(b('ntn'))b('ntn').onclick=()=>{pg++;draw()};if(b('ntp'))b('ntp').onclick=()=>{pg--;draw()}};
-const close=h=>{if(h){try{localStorage.setItem('jgnotice',NOTICE.day+NOTICE.v+(NOTICE.rev||''))}catch(x){}}e.style.display='none';ui=0;ren();next&&next()};draw()}
+const close=h=>{if(h){try{localStorage.setItem('jgnotice',ntKey())}catch(x){}}e.style.display='none';ui=0;ren();next&&next()};draw()}
 /* ===== v157: 전체화면 안내창 · 전체화면 ===== */
 const FSU=navigator.userAgent||'',FSI=/iPhone|iPad|iPod/.test(FSU)||(/Macintosh/.test(FSU)&&navigator.maxTouchPoints>1),FSM=FSI||/Android/i.test(FSU),FSV={open:0,tab:'',err:0,next:null,ui:0,tm:0};
 const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement);
@@ -4232,7 +4237,7 @@ function xsClose(){XSW.on=0;XSW.win=null;const e=$('xsw');if(e)e.style.display='
 function xsLeft(){const s=Math.max(0,Math.floor((XS1-gfNow())/60000)),d=Math.floor(s/1440),h=Math.floor(s/60)%24;return (d?d+'일 ':'')+(d||h?h+'시간 ':'')+(d?'':s%60+'분 ')+'남음'}
 function xsRen(){const e=$('xsw');if(!e||!XSW.on)return;const x=xsS(),on=xsOn(),w=XSW.win;
  if(w){const S=XSK[w.k];e.innerHTML='<div class=xsn><canvas id=xswc></canvas><div class=xst><small>2026 크리스마스 한정판</small><b>'+S.n+'</b><span>평생 소장해요</span></div><div class=xsg><button onclick="xsWear(\''+w.k+'\')" class=on>바로 입기</button><button onclick="xsBack()">닫기</button></div></div>';return}
- e.innerHTML='<div class=xsb><div class=xsh><b>❄️ 크리스마스 스킨</b><button onclick="xsClose()">닫기</button></div><div class=xsi>'+(on?'<span>모은 눈송이 <b>'+x.n+'</b>개</span><small>'+xsLeft()+'</small>':'<span>'+(xsOver()?'이벤트가 끝났어요':SRV?'12월 24일 0시에 시작해요':'시간을 확인하고 있어요')+'</span><small>가진 스킨은 계속 입을 수 있어요</small>')+'</div><div class=xsc>'+['s','f'].map(k=>{const S=XSK[k],own=x.o.includes(k),lack=S.c-x.n;return'<div class="xsk x'+k+'"><canvas id="xsc'+k+'"></canvas><i>2026 크리스마스 한정판</i><b>'+S.n+'</b><p>'+S.d+'</p>'+(own?'<em>✓ 획득 완료</em><button class="'+(x.on===k?'':'on')+'" onclick="xsWear(\''+k+'\')">'+(x.on===k?'벗기':'입기')+'</button>':'<em>❄️ '+S.c+'개</em><button '+(on&&lack<=0?'class=on ':'disabled ')+'onclick="xsBuy(\''+k+'\')">'+(!on?(xsOver()?'종료됨':'준비 중'):lack>0?lack+'개 더 필요':'바꾸기')+'</button>')+'</div>'}).join('')+'</div>'+(on?'<p class=xsp>몬스터를 잡으면 가끔 눈송이가 1개 나와요. 보스는 '+XSB+'개, 하루 '+XSBM+'개까지예요 (오늘 '+(x.b[0]===xsDay()?Math.min(XSBM,x.b[1]):0)+'개). 26일 밤 12시에 끝나고, 남은 눈송이는 사라져요.</p>':'')+'</div>'}
+ e.innerHTML='<div class=xsb><div class=xsh><b>❄️ 크리스마스 스킨</b><button onclick="xsClose()">닫기</button></div><div class=xsi>'+(on?'<span>모은 눈송이 <b>'+x.n+'</b>개</span><small>'+xsLeft()+'</small>':'<span>'+(xsOver()?'이벤트가 끝났어요':SRV?'12월 24일 0시에 시작해요':'시간을 확인하고 있어요')+'</span><small>가진 스킨은 계속 입을 수 있어요</small>')+'</div><div class=xsc>'+['s','f'].map(k=>{const S=XSK[k],own=x.o.includes(k),lack=S.c-x.n;return'<div class="xsk x'+k+'"><canvas id="xsc'+k+'"></canvas><i>2026 크리스마스 한정판</i><b>'+S.n+'</b><p>'+S.d+'</p>'+(own?'<em>✓ 획득 완료</em><button class="'+(x.on===k?'':'on')+'" onclick="xsWear(\''+k+'\')">'+(x.on===k?'벗기':'입기')+'</button>':'<em>❄️ '+S.c+'개</em><button '+(on&&lack<=0?'class=on ':'disabled ')+'onclick="xsBuy(\''+k+'\')">'+(!on?(xsOver()?'종료됨':'준비 중'):lack>0?lack+'개 더 필요':'바꾸기')+'</button>')+'</div>'}).join('')+'</div>'+(on?'<p class=xsp><b>일반 몬스터</b> 가끔 1개씩, 하루 제한 없이 나와요.<br><b>보스</b> 한 번에 '+XSB+'개씩 줘요. 보스 눈송이만 하루 '+XSBM+'개까지예요 (오늘 '+(x.b[0]===xsDay()?Math.min(XSBM,x.b[1]):0)+' / '+XSBM+').<br>26일 밤 12시에 끝나고, 남은 눈송이는 사라져요.</p>':'')+'</div>'}
 function xsBack(){XSW.win=null;xsRen()}
 function xsFig(c,k,T,z,x,y,W){const dir=Math.floor(T/2.4)%4,o=cx;c.save();c.translate(x,y);c.scale(z,z);c.lineJoin=c.lineCap='round';const fxx=[0,1,0,-1][dir],bk=dir===2;try{cx=c;XSD[k](c,{T,st:dir%2?Math.sin(T*9):0,fx:fxx,back:bk,weap:W&&P.w?q=>{c.save();c.textAlign='center';c.textBaseline='middle';c.translate(Math.abs(fxx)>.2?fxx*15:15,2);c.rotate(fxx?Math.atan2(fxx,0)-.5:.5);wp(c,P.w.t,P.w.g,.85,P.w.e);c.restore()}:null})}finally{cx=o;c.restore()}}
 function xsCv(id){const v=$(id);if(!v)return null;const r=Math.min(2,devicePixelRatio||1),w=v.clientWidth,h=v.clientHeight;if(!w||!h)return null;if(v.width!==Math.round(w*r)||v.height!==Math.round(h*r)){v.width=Math.round(w*r);v.height=Math.round(h*r)}const c=v.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return[c,w,h]}
