@@ -1279,13 +1279,14 @@ let SFXV=1,BGMV=.6,MUTE=0;try{const o=JSON.parse(localStorage.getItem('jgsnd')||
 function sndSave(){try{localStorage.setItem('jgsnd',JSON.stringify({s:SFXV,b:BGMV,m:MUTE}))}catch(e){}bgmGain()}
 function setVol(v){VOL=Math.max(0,Math.min(1,+v));try{localStorage.setItem('jgvol',VOL)}catch(e){}document.querySelectorAll('.vr').forEach(r=>r.value=VOL);bgmGain()}
 function setSfx(v){SFXV=Math.max(0,Math.min(1,+v));sndSave()}function setBgm(v){BGMV=Math.max(0,Math.min(1,+v));sndSave()}function setMute(m){MUTE=m?1:0;sndSave();ren()}
-let BG=null;const BGT={'-1':{r:293.7,s:[0,4,7,9,12],w:'sine',sp:.45},0:{r:261.6,s:[0,2,4,7,9],w:'triangle',sp:.34},1:{r:220,s:[0,3,5,7,10],w:'triangle',sp:.38},2:{r:329.6,s:[0,2,3,7,9],w:'sine',sp:.5},3:{r:349.2,s:[0,2,4,6,7,11],w:'sine',sp:.42},4:{r:146.8,s:[0,1,5,7,8],w:'sawtooth',sp:.26},5:{r:493.9,s:[0,4,6,7,11],w:'sine',sp:.36},6:{r:138.6,s:[0,3,6,7,10],w:'sine',sp:.6},7:{r:196,s:[0,4,7,9,12,14],w:'triangle',sp:.3},20:{r:146.8,s:[0,1,4,5,7,8,11],w:'sawtooth',sp:.22},8:{r:110,s:[0,1,3,6,7,10],w:'sawtooth',sp:.3},9:{r:261.6,s:[0,2,4,7,11,14],w:'sine',sp:.4}};
-function bgmGain(){if(BG&&AC)BG.g.gain.setTargetAtTime(MUTE?0:VOL*BGMV*.22,AC.currentTime,.2)}
-function bgmStart(){try{AC=AC||new AudioContext();if(AC.state=='suspended')AC.resume();if(BG)return;const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);BG={g,next:AC.currentTime+.2,i:0};bgmGain();setInterval(bgmTick,150)}catch(e){}}
-function bgmTick(){if(!BG||!AC)return;if(MUTE||VOL*BGMV<=0){BG.next=AC.currentTime+.2;return}const th=BGT[typeof pz=='function'&&started?pz():-1]||BGT[0];while(BG.next<AC.currentTime+.6){const t=BG.next,i=BG.i++,note=th.s[(i*3+(i>>2))%th.s.length]+(i%8<4?0:12);
-const o=AC.createOscillator(),e=AC.createGain();o.type=th.w;o.frequency.value=th.r*Math.pow(2,note/12);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.18,t+.02);e.gain.exponentialRampToValueAtTime(.001,t+th.sp*1.8);o.connect(e);e.connect(BG.g);o.start(t);o.stop(t+th.sp*2);
-if(i%8==0){const b=AC.createOscillator(),be=AC.createGain();b.type='sine';b.frequency.value=th.r/2;be.gain.setValueAtTime(0,t);be.gain.linearRampToValueAtTime(.22,t+.1);be.gain.exponentialRampToValueAtTime(.001,t+th.sp*8);b.connect(be);be.connect(BG.g);b.start(t);b.stop(t+th.sp*8.2)}
-BG.next+=th.sp}}
+/* v170 배경음악: 직접 만든 곡 5개(bgm-1~5.mp3). 필요한 곡만 받아서 끊김 없이 반복, 지역이 바뀌면 부드럽게 넘어감 */
+let BG=null;const BGL={1:62.609,2:65.085,3:65.455,4:55.385,5:51.892},BGZ={'-1':1,0:2,1:2,2:3,3:3,4:4,5:3,6:4,7:2,8:4,9:3,20:5},bgB={},bgW={};
+function bgmGain(){if(BG&&AC)BG.g.gain.setTargetAtTime(MUTE||document.hidden?0:VOL*BGMV*.55,AC.currentTime,.2)}
+function bgmStart(){try{AC=AC||new AudioContext();if(AC.state=='suspended')AC.resume();if(BG)return;const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);BG={g,n:0,a:null};bgmGain();setInterval(bgmTick,300);document.addEventListener('visibilitychange',()=>{if(!CIN)bgmGain()})}catch(e){}}
+function bgmGet(n){const w=bgW[n]||(bgW[n]={t:0});if(w.on||Date.now()<w.t)return;w.on=1;const no=()=>{w.on=0;w.t=Date.now()+20000};fetch('bgm-'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>AC.decodeAudioData(b,x=>{w.on=0;for(const k in bgB)if(+k!==BG.n)delete bgB[k];bgB[n]=x},no)).catch(no)}
+function bgmOff(s){if(!BG.a)return;const a=BG.a,t=AC.currentTime;BG.a=null;BG.n=0;try{a.v.gain.cancelScheduledValues(t);a.v.gain.setTargetAtTime(0,t,s/4);a.s.stop(t+s*1.5)}catch(e){}}
+function bgmTick(){if(!BG||!AC)return;try{if(MUTE||VOL*BGMV<=0){bgmOff(.3);return}if(document.hidden||AC.state!='running')return;const n=BGZ[typeof pz=='function'&&started?pz():-1]||1;if(n===BG.n)return;if(!bgB[n]){bgmGet(n);return}
+bgmOff(1.2);const s=AC.createBufferSource(),v=AC.createGain(),t=AC.currentTime;s.buffer=bgB[n];s.loop=true;s.loopStart=.25;s.loopEnd=.25+BGL[n];v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+1.2);s.connect(v);v.connect(BG.g);s.start(t,.25);BG.a={s,v};BG.n=n}catch(e){}}
 function snd(f,d,t,v){if(MUTE||VOL<=0||SFXV<=0)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=(v||.04)*VOL*SFXV;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const ACC=['#432','#667','#252','#154','#135','#413','#5b2bd9','#a50','#fe8','#fff'];
 const VG=g=>g>6?g-1:g==6?5:g;
@@ -2508,7 +2509,8 @@ const NOTES=[
  ['💛','성직자는 회복도 인정','체력을 채워준 만큼 데미지를 넣은 걸로 쳐줘요 (꽉 찬 체력에 쓴 회복은 제외)']]},
  {h:'🔐 로그인',items:[
  ['🔐','로그인 연결 보강','계정 서버 연결이 한 번 끊겨도 자동으로 다시 연결해요'],
- ['🛟','예전 기록 되살리기','이 브라우저에 로그인 전 기록이 남아 있으면, 로그인할 때 되돌릴지 물어봐요']]},
+ ['🛟','예전 기록 되살리기','이 브라우저에 로그인 전 기록이 남아 있으면, 로그인할 때 되돌릴지 물어봐요'],
+ ['🎵','배경음악 전부 교체','로비·사냥터·던전 배경음악이 악기 연주 5곡으로 바뀌었어요']]},
  {h:'🎁 크리스마스 이벤트',items:[
  ['🎁','사냥터 선물 찾기','사냥터 곳곳의 반짝이는 선물에 닿으면 5천~10만 골드!'],
  ['📅','하루 5개, 12월 31일까지','계정마다 하루 5개 · 매일 오전 9시에 다시 채워져요']]},
