@@ -362,8 +362,8 @@ body.gdo #o{top:var(--go);transform:none;max-height:calc(100vh - var(--go) - 10p
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=177 */
-(function(){var MY=177;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=178 */
+(function(){var MY=178;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -1660,7 +1660,7 @@ let goBusy=0;async function go(){if(started||goBusy)return;if(!FB||!FB.ok){if(wi
  setTimeout(admJoin,3000);bgmStart();P.nick=nv;P.tt.st=1;save();const f=$('fade');f.style.opacity=.9;
 [262,392,523,784,1047].forEach((q,i)=>setTimeout(()=>snd(q,.5,'triangle',.09),i*90));setTimeout(()=>snd(65,1,'sawtooth',.12),80);
 setTimeout(()=>{$('ld').style.display='none';ldon=0;started=1;big={s:'⚔️ 모험 시작 ⚔️',c:'#ffd34d',t:2};fl={c:'#ffd34d',t:.4};burst(P.x,P.y,'#ffd34d',80,420);fx.push({k:'r',x:P.x,y:P.y,r:160,c:'#ffd34d',t:.9,T:.9,w:10});f.style.opacity=0;setTimeout(tck,900);setTimeout(gdBoot,700)},500)}
-const SL=t=>({갑옷:'a',투구:'h',신발:'f'})[t]||'w',SPD=()=>P.f?Math.min(.5,iv(P.f)/600)+.03*(P.f.g+1):0;/* v168: 예전 속도 + 등급마다 3%씩 (개쓰레기 +3% … 레전드종결 +30%) */
+const SL=t=>({갑옷:'a',투구:'h',신발:'f'})[t]||'w',SPD=()=>P.f?Math.min(.5,Math.min(.5,iv(P.f)/600)+.015*(P.f.g+1)):0;/* v178: 예전 속도 + 등급마다 1.5%씩, 모두 합쳐 최대 +50% (v168 은 등급마다 3%, 최대 +80%) */
 /* v95: 퀘스트 개편 — 일일 퀘스트는 내 사냥터 수준(입장 가능한 최고 구역)에 맞춰 목표·보상 결정, 일반 퀘스트는 단계형(완료하면 다음 단계) */
 const QK=[30,40,50,60,80,100,120,150,180,200];
 const qTier=()=>Math.max(0,Math.min(NZ-1,zmax()));
@@ -2618,7 +2618,7 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-24',until:'2026-12-26',v:'v177',lab:'',t:'🎄 12월 24일 업데이트',pages:[
+{day:'2026-12-24',until:'2026-12-26',v:'v178',lab:'',t:'🎄 12월 24일 업데이트',pages:[
  {h:'🎄 크리스마스 이벤트 여는 곳',items:[
  ['🛒','1. 상점 누르기','화면 오른쪽 메뉴에서 🛒 상점을 눌러요. 지금은 모든 물품이 20~40% 할인 중이에요'],
  ['❄️','2. 파란 버튼 누르기','상점 맨 위에 있는 파란색 ❄️ 크리스마스 한정 스킨을 누르면 스킨을 보고 바꿀 수 있어요'],
@@ -2637,9 +2637,10 @@ const NOTES=[
  ['⚒️','안 쓰는 장비를 강화석으로','가방이나 대장간의 분해 버튼에서 할 수 있어요. 무기·갑옷·투구·신발 모두 돼요'],
  ['💎','강화할수록 더 많이','등급별 기본 강화석에 강화 보너스를 더해 줘요. 전설급은 +0이면 350개, +20이면 10,140개예요'],
  ['🔒','실수 방지','장착 중이거나 잠근 장비, 레전드종결급은 분해되지 않고, 귀한 장비는 한 번 더 확인해요']]},
- {h:'🔨 대장간',items:[
+ {h:'🔨 대장간 · 신발',items:[
  ['💥','강화 파괴 확률 변경','실패했을 때 +0이 될 확률이 강화가 높을수록 커져요. +4까지는 0%, +10은 3%, +15는 6%, +20은 12%예요'],
  ['🛡️','강화보호권','보호권을 켜면 전처럼 하락과 파괴를 모두 막아 줘요'],
+ ['👟','신발 이동속도 하향','너무 빨라져서 등급 보너스를 3%에서 1.5%로 줄였어요. 신발 속도는 최대 +50%까지예요'],
  ['🛠️','관리자 도구 보강','관리자 화면에만 있는 버튼이에요. 다른 유저의 게임은 그대로예요']]}]},
 {day:'2026-12-23',v:'v171',lab:'',t:'🆕 12월 23일 업데이트',pages:[
  {h:'👥 파티 던전',items:[
