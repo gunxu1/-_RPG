@@ -2617,7 +2617,8 @@ h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;ma
 const NOTES=[
 {day:'2026-12-24',v:'v175',lab:'',t:'🎄 12월 24일 업데이트',pages:[
  {h:'🎄 크리스마스 한정 스킨',items:[
- ['❄️','눈송이 모으기','24일 0시부터 26일 밤 12시까지 몬스터를 잡으면 가끔 눈송이가 나와요. 보스는 10개, 하루 100개까지예요'],
+ ['❄️','눈송이 모으기','24일 0시부터 26일 밤 12시까지 몬스터를 잡으면 가끔 눈송이가 나와요. 보스는 10개, 하루 30개까지예요'],
+ ['⚖️','눈송이 속도 조정','너무 빨리 모여서 나오는 양을 줄였어요. 이미 모은 눈송이는 그대로예요'],
  ['🎅','산타 옷','눈송이 100개로 바꿀 수 있어요'],
  ['👑','눈꽃 왕 세트','눈송이 600개! 얼음 발자국, 얼음 파편 공격, 잡은 몬스터가 얼어서 깨지는 이펙트가 있어요'],
  ['🛍️','스킨 보는 곳','상점이나 가방을 열면 맨 위에 있어요. 여기서 미리 보고 입고 벗을 수 있어요'],
@@ -4210,7 +4211,7 @@ function skFrost(c,o){const O='#16264e',T=o.T,st=o.st,w=Math.sin(T*1.8),fx=o.fx,
  for(let i=0;i<8;i++){const p=(T*.32+i/8)%1,a=i*2.4;c.globalAlpha=Math.sin(p*Math.PI)*.95;const x=Math.sin(a+T*.6)*(20+i%3*4),y=-52+p*84;if(i%2)skFlake(c,x,y,2.8,T+i,'#ffffff',.9);else skC(c,x,y,1.1,'#e6faff')}c.globalAlpha=1}
 
 return{s:skSanta,f:skFrost,fl:skFlake}})();
-const XS0=Date.UTC(2026,11,23,15),XS1=Date.UTC(2026,11,26,15),XSR=z=>z<7?.08:.2,XSB=10,XSBM=100,XSK={s:{n:'산타 옷',c:100,d:'따뜻한 털옷과 선물 보따리'},f:{n:'눈꽃 왕 세트',c:600,d:'얼음 발자국 · 얼음 파편 공격 · 잡은 몬스터가 얼어서 깨짐'}};
+const XS0=Date.UTC(2026,11,23,15),XS1=Date.UTC(2026,11,26,15),XSR=z=>z<7?.03:.06,XSB=10,XSBM=30,XSK={s:{n:'산타 옷',c:100,d:'따뜻한 털옷과 선물 보따리'},f:{n:'눈꽃 왕 세트',c:600,d:'얼음 발자국 · 얼음 파편 공격 · 잡은 몬스터가 얼어서 깨짐'}};
 const xsHas=k=>k==='s'||k==='f',xsOn=()=>{const t=gfNow();return t>=XS0&&t<XS1},xsOver=()=>!!SRV&&gfNow()>=XS1,xsDay=()=>Math.floor((gfNow()+324e5)/864e5);
 function xsS(){const x=P.xs;if(!x||typeof x!=='object'||!Array.isArray(x.o))P.xs={n:0,b:[0,0],o:[],on:''};return P.xs}
 const xsMe=()=>P&&P.xs&&xsHas(P.xs.on)&&P.xs.o.includes(P.xs.on)?P.xs.on:'';
@@ -4231,7 +4232,7 @@ function xsClose(){XSW.on=0;XSW.win=null;const e=$('xsw');if(e)e.style.display='
 function xsLeft(){const s=Math.max(0,Math.floor((XS1-gfNow())/60000)),d=Math.floor(s/1440),h=Math.floor(s/60)%24;return (d?d+'일 ':'')+(d||h?h+'시간 ':'')+(d?'':s%60+'분 ')+'남음'}
 function xsRen(){const e=$('xsw');if(!e||!XSW.on)return;const x=xsS(),on=xsOn(),w=XSW.win;
  if(w){const S=XSK[w.k];e.innerHTML='<div class=xsn><canvas id=xswc></canvas><div class=xst><small>2026 크리스마스 한정판</small><b>'+S.n+'</b><span>평생 소장해요</span></div><div class=xsg><button onclick="xsWear(\''+w.k+'\')" class=on>바로 입기</button><button onclick="xsBack()">닫기</button></div></div>';return}
- e.innerHTML='<div class=xsb><div class=xsh><b>❄️ 크리스마스 스킨</b><button onclick="xsClose()">닫기</button></div><div class=xsi>'+(on?'<span>모은 눈송이 <b>'+x.n+'</b>개</span><small>'+xsLeft()+'</small>':'<span>'+(xsOver()?'이벤트가 끝났어요':SRV?'12월 24일 0시에 시작해요':'시간을 확인하고 있어요')+'</span><small>가진 스킨은 계속 입을 수 있어요</small>')+'</div><div class=xsc>'+['s','f'].map(k=>{const S=XSK[k],own=x.o.includes(k),lack=S.c-x.n;return'<div class="xsk x'+k+'"><canvas id="xsc'+k+'"></canvas><i>2026 크리스마스 한정판</i><b>'+S.n+'</b><p>'+S.d+'</p>'+(own?'<em>✓ 획득 완료</em><button class="'+(x.on===k?'':'on')+'" onclick="xsWear(\''+k+'\')">'+(x.on===k?'벗기':'입기')+'</button>':'<em>❄️ '+S.c+'개</em><button '+(on&&lack<=0?'class=on ':'disabled ')+'onclick="xsBuy(\''+k+'\')">'+(!on?(xsOver()?'종료됨':'준비 중'):lack>0?lack+'개 더 필요':'바꾸기')+'</button>')+'</div>'}).join('')+'</div>'+(on?'<p class=xsp>몬스터를 잡으면 가끔 눈송이가 1개 나와요. 보스는 '+XSB+'개, 하루 '+XSBM+'개까지예요 (오늘 '+(x.b[0]===xsDay()?x.b[1]:0)+'개). 26일 밤 12시에 끝나고, 남은 눈송이는 사라져요.</p>':'')+'</div>'}
+ e.innerHTML='<div class=xsb><div class=xsh><b>❄️ 크리스마스 스킨</b><button onclick="xsClose()">닫기</button></div><div class=xsi>'+(on?'<span>모은 눈송이 <b>'+x.n+'</b>개</span><small>'+xsLeft()+'</small>':'<span>'+(xsOver()?'이벤트가 끝났어요':SRV?'12월 24일 0시에 시작해요':'시간을 확인하고 있어요')+'</span><small>가진 스킨은 계속 입을 수 있어요</small>')+'</div><div class=xsc>'+['s','f'].map(k=>{const S=XSK[k],own=x.o.includes(k),lack=S.c-x.n;return'<div class="xsk x'+k+'"><canvas id="xsc'+k+'"></canvas><i>2026 크리스마스 한정판</i><b>'+S.n+'</b><p>'+S.d+'</p>'+(own?'<em>✓ 획득 완료</em><button class="'+(x.on===k?'':'on')+'" onclick="xsWear(\''+k+'\')">'+(x.on===k?'벗기':'입기')+'</button>':'<em>❄️ '+S.c+'개</em><button '+(on&&lack<=0?'class=on ':'disabled ')+'onclick="xsBuy(\''+k+'\')">'+(!on?(xsOver()?'종료됨':'준비 중'):lack>0?lack+'개 더 필요':'바꾸기')+'</button>')+'</div>'}).join('')+'</div>'+(on?'<p class=xsp>몬스터를 잡으면 가끔 눈송이가 1개 나와요. 보스는 '+XSB+'개, 하루 '+XSBM+'개까지예요 (오늘 '+(x.b[0]===xsDay()?Math.min(XSBM,x.b[1]):0)+'개). 26일 밤 12시에 끝나고, 남은 눈송이는 사라져요.</p>':'')+'</div>'}
 function xsBack(){XSW.win=null;xsRen()}
 function xsFig(c,k,T,z,x,y,W){const dir=Math.floor(T/2.4)%4,o=cx;c.save();c.translate(x,y);c.scale(z,z);c.lineJoin=c.lineCap='round';const fxx=[0,1,0,-1][dir],bk=dir===2;try{cx=c;XSD[k](c,{T,st:dir%2?Math.sin(T*9):0,fx:fxx,back:bk,weap:W&&P.w?q=>{c.save();c.textAlign='center';c.textBaseline='middle';c.translate(Math.abs(fxx)>.2?fxx*15:15,2);c.rotate(fxx?Math.atan2(fxx,0)-.5:.5);wp(c,P.w.t,P.w.g,.85,P.w.e);c.restore()}:null})}finally{cx=o;c.restore()}}
 function xsCv(id){const v=$(id);if(!v)return null;const r=Math.min(2,devicePixelRatio||1),w=v.clientWidth,h=v.clientHeight;if(!w||!h)return null;if(v.width!==Math.round(w*r)||v.height!==Math.round(h*r)){v.width=Math.round(w*r);v.height=Math.round(h*r)}const c=v.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);return[c,w,h]}
