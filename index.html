@@ -299,8 +299,8 @@ button{touch-action:manipulation}
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=163 */
-(function(){var MY=163;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=164 */
+(function(){var MY=164;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -1616,7 +1616,7 @@ function qui(){const row=q=>{const p=Math.min(q.w(),q.m),c=P.q.c[q.id]||q.done,o
 const LP=[5000,15000,40000,100000,250000,600000,1500000,4000000,10000000,30000000];
 /* 뽑기 확률 (합계 1,000,000 = 100%) */const GP=[438409,300000,150000,80000,20000,8000,3000,500,90,1],GPD=[44000,30000,15000,8000,2000,800,400,180,19,1],PC1=250,PC10=2250,ZG=[1,.9,.8,.7,.6,.5,.45,.4,.35,.3],EC=e=>Math.round(60*Math.pow(e+1,1.7)),SV=[1,3,8,25,90,400,900,2000,15000,150000],FST=e=>5+3*e+Math.floor(e*e*.8),/* v50: 구역별 강화석 드롭 (1마리당 평균 0.3 → 10개) */SDR=Array.from({length:10},(_,z)=>+(.3*Math.pow(10/.3,z/9)).toFixed(2)),FGC=e=>Math.max(5,Math.round(EC(e)*.2));
 function rint(n){const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
-/* 고급 뽑기: 김지욱 8%·안준서 4%·신화 3%·전설 0.5%·종결 0.069%·레전드종결 0.001% (신화 이상 합계 약 10배), 나머지는 비율대로 */const GPP=(()=>{const hiT={4:80000,5:40000,6:30000,7:5000,8:690,9:10},up=Object.values(hiT).reduce((a,c)=>a+c,0),lo=GP.slice(0,4).reduce((a,c)=>a+c,0),r=GP.map((v,g)=>g in hiT?hiT[g]:Math.round(v*(1e6-up)/lo));r[0]+=1e6-r.reduce((a,c)=>a+c,0);return r})(),PC1P=1500,PC10P=14900;
+/* 고급 뽑기: 김지욱 8%·안준서 4%·신화 3%·전설 0.5%·종결 0.069%·레전드종결 0.001% (신화 이상 합계 약 10배), 나머지는 비율대로 */const GPP=(()=>{const hiT={4:80000,5:40000,6:30000,7:5000,8:690,9:10},up=Object.values(hiT).reduce((a,c)=>a+c,0),lo=GP.slice(0,4).reduce((a,c)=>a+c,0),r=GP.map((v,g)=>g in hiT?hiT[g]:Math.round(v*(1e6-up)/lo));r[0]+=1e6-r.reduce((a,c)=>a+c,0);/* v164: 중간급이 김지욱급보다 낮던 것 → 10%, 늘린 만큼 개쓰레기급에서 뺌 */r[0]-=100000-r[3];r[3]=100000;return r})(),PC1P=1500,PC10P=14900;
 function rg(pr){const T=pr?GPP:GP;let r=rint(1000000),g=0;for(;g<9;g++){if((r-=T[g])<0)break}return g}
 function roll(pr){return mk(['검','도끼','망치','갑옷','투구','신발'][ri(0,5)],rg(pr),Math.round(rnd(6,10)+zmax()*9),ZL[zmax()])}
 const tk=()=>Object.values(P.kc).reduce((a,b)=>a+b,0);
@@ -2439,11 +2439,12 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-23',v:'v163',lab:'',t:'🆕 12월 23일 업데이트',pages:[
+{day:'2026-12-23',v:'v164',lab:'',t:'🆕 12월 23일 업데이트',pages:[
  {h:'🎄 크리스마스',items:[
  ['🎄','크리스마스 마을','로비에 초대형 트리, 눈 덮인 오두막, 눈사람이 생겼어요'],
  ['🎅','산타 썰매','75초마다 산타 썰매가 로비 위를 지나가요'],
  ['❄️','사냥터 10곳 꾸미기','구역마다 다른 색 트리와 밤하늘, 눈이 내려요'],
+ ['🎟️','고급 뽑기 확률 조정','중간급 6.97% → 10% · 개쓰레기급 38.22% → 35.2% · 나머지 등급은 그대로예요'],
  ['🏰','던전 화면 가운데 맞춤','시야를 넓혀도 던전이 화면 가운데에 오고 검은 부분이 없어요'],
  ['🐞','스킬 쿨타임 버그 수정','스킬을 바꿔 끼우면 쿨타임 없이 바로 쓸 수 있던 문제를 고쳤어요'],
  ['🎁','선물 코드','로비 어딘가에 놓인 종이에 가까이 가면 코드가 보여요 · 계정당 1번'],
