@@ -316,8 +316,8 @@ body.gdo #o{top:var(--go);transform:none;max-height:calc(100vh - var(--go) - 10p
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><canvas id="ldc"></canvas><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><div class="sub">LEGEND · JONGGYEOL</div><div class="fr"><h1>종결RPG</h1></div><div class="sub">끝없는 성장의 대지</div><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><p style="font-size:13px;color:#ccd">🔊 <input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value) style="vertical-align:middle;width:110px;touch-action:auto"></p><div id=fbx style="width:min(86vw,340px);margin:6px auto"><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><p><button onclick="go()" style="font-size:18px;padding:10px 28px;border-color:#d4a64a;box-shadow:0 0 14px #f808">⚔️ 모험 시작</button></p></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=165 */
-(function(){var MY=165;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=166 */
+(function(){var MY=166;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -500,7 +500,7 @@ const sgPut=o=>{o.sg='';o.sg=sgH(JSON.stringify(o));return JSON.stringify(o)};
 /* 1 정상 · 2 옛 버전(v149~152) 표시 · 0 표시 없음 · -1 고쳐진 기록 */const sgChk=o=>{const g=o.sg;if(!g)return 0;if(!/^2[a-z0-9]+\.[a-z0-9]+$/.test(g))return g===svSig(o)?2:-1;o.sg='';const k=sgH(JSON.stringify(o));o.sg=g;return k===g?1:-1};let LSG=0;
 /* v149: 게임이 저장한 골드·강화석·레벨인지 확인하는 표시 → 직접 고친 저장 기록만 서버 값으로 제한 */const svSig=o=>{let a=0x9e3779b1,b=0x85ebca6b;const t=['jr',o.uid,o.fbu||'',o.gold,o.st,o.lv,o.svn,o.svt,o.trs||0,'k7'].join('~');for(let i=0;i<t.length;i++){const c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677);a^=b>>>15;b^=a>>>13}return(a>>>0).toString(36)+(b>>>0).toString(36)};
 /* v148: svn=저장 순번, cv=서버 저장 번호 — 이 기기 기록이 서버 기록에서 그대로 이어진 것인지 확인 */const ldSnap=(o,sg)=>({g:o.gold,st:o.st,lv:o.lv,uid:o.uid,fbu:o.fbu,svt:+o.svt||0,svn:+o.svn||0,trs:+o.trs||0,sg:sg===undefined?1:sg,ids:[o.cvc].concat(Array.isArray(o.cvl)?o.cvl:[]).filter(Boolean)});
-function init(){const sv=load();LSG=sv?sgChk(sv):1;P=Object.assign(def(),sv||{});__ld0=ldSnap(P,LSG);if(!P.uid||!/^[a-z0-9]{6,16}$/.test(P.uid))P.uid=(Math.random().toString(36).slice(2,8)+Date.now().toString(36)).slice(0,14);if(!sv){P.gold=500;P.day=new Date().toISOString().slice(0,10);P.gv=3;save()}else{mig();mig3()}tinit();skInit();qday();P.x=SAFE*.45;P.y=500;P.dead=0;P.slow=0;/* v96: 파티 던전에서 쓰러진 채 저장된 경우 로비에서 못 움직이던 문제 */for(let z=0;z<NZ;z++){D.filter(d=>d.z==z).forEach(d=>{for(let i=0;i<32;i++)Ms.push(spawn(d))});Ms.push(spawn(B.find(b=>b.z==z)))}Ms.push(...DUMS);
+function init(){const sv=load();LSG=sv?sgChk(sv):1;P=Object.assign(def(),sv||{});__ld0=ldSnap(P,LSG);if(!P.uid||!/^[a-z0-9]{6,16}$/.test(P.uid))P.uid=(Math.random().toString(36).slice(2,8)+Date.now().toString(36)).slice(0,14);if(!sv){P.gold=500;P.day=new Date().toISOString().slice(0,10);P.gv=3;save()}else{mig();mig3()}tinit();skInit();qday();P.x=SAFE*.45;P.y=500;P.dead=0;P.slow=0;/* v96: 파티 던전에서 쓰러진 채 저장된 경우 로비에서 못 움직이던 문제 */for(let z=0;z<NZ;z++){D.filter(d=>d.z==z).forEach(d=>{for(let i=0;i<(d.n==='거대 멧돼지'?12:32);i++)Ms.push(spawn(d))});Ms.push(spawn(B.find(b=>b.z==z)))}Ms.push(...DUMS);
 /* v148: 새로고침으로 필드 보스가 바로 되살아나지 않게 */for(const m of Ms)if(m.boss&&P.brt){const w=((+P.brt[m.d.z]||0)-Date.now())/1000;if(w>0){m.dead=1;m.dth=0;m.rt=Math.min(60,w)}}
 P.hp=Math.min(P.hp,MHP())||MHP();rs();admLoad();if(P.mcb){MC.block=1;setTimeout(()=>{$('mcban').style.display='block'},500)}try{mxBoot()}catch(e){console.error(e)}requestAnimationFrame(loop)}
 /* v152: VW·VH = 화면 좌표(예전 그대로), DQ = 실제로 그리는 배율. 느린 기기는 자동으로 낮춤 */
@@ -1977,6 +1977,7 @@ const DGG=[150,300,600,1000,1600,2500,3800,5500,8000].map(v=>Math.round(v*1.3/50
 /* v30 난이도 완화: 골드 ×1.3 · 몬스터 체력/공격력 -10% (9·10구역 -19%) · 던전 보스 -10% */
 const GOLDM=1.3;
 for(const d of D.concat(B)){const k=d.z>=8?.81:.9;d.hp=Math.round(d.hp*k);d.atk=Math.round(d.atk*k)}
+/* v166: 1→10구역 순서대로 어려워지게. 체력을 줄인 만큼 경험치·골드도 같은 비율 (사냥 효율은 그대로) */{const H={"수정 거미":1240,"수정 골렘":1700,"그림자":2020,"심연의 괴수":2560,"고대의 수호자":2890,"타락한 용":3620},A={"슬라임":2,"야생 늑대":3,"거대 멧돼지":5,"수정 골렘":125,"수정 거미":100,"그림자":174,"심연의 괴수":157,"타락한 용":236,"고대의 수호자":205,"강철 거신":306,"균열 망령":265,"성역 수호령":422,"종결 검사":379,"숲의 수호자":14,"고목의 왕":29,"고대 골렘":197,"심연의 왕":275,"종결의 신":364,"균열의 군주":459};D.concat(B).forEach(d=>{if(A[d.n])d.atk=A[d.n];if(H[d.n]){const k=H[d.n]/d.hp;d.x0=d.xp;d.hp=H[d.n];d.xp=Math.round(d.xp*k);d.g=Math.round(d.g*k)}})}
 for(const d of DS){d.hp=Math.round(d.hp*.9);d.atk=Math.round(d.atk*.9)}
 var RMQ=[];
 /* ===================== v39 던전 개편 ===================== */
@@ -2362,7 +2363,7 @@ DG={st:1,t:0,ph:'b',bt:3,rx:P.x,ry:P.y,pt:pt||null};P.dead=0;PTY.rep={};PTY.dead
 big={s:'🏰 종결의 던전',c:'#b9a7ff',t:2.5};fl={c:'#6a5acd',t:.4};shake=.3;snd(70,.8,'sawtooth',.12);log((pt?'👥 파티 던전 ('+pt.mem.length+'명 · 보스 체력 ×'+pt.mult+' · 공격력 ×'+(+(pt.atk||1).toFixed(2))+') · ':'')+'15단계 보스를 차례대로 처치하세요. 제한 시간: 1~3단계 120초 · 4~6단계 150초 · 7~9단계 250초 · 10단계 300초 · 11단계 350초 · 12단계 400초 · ⅩⅢ단계 450초 · ⅩⅣ단계 500초 · ⅩⅤ단계 600초 (ⅩⅢ~ⅩⅤ는 극악 난이도)','#b9a7ff')}
 function dgSpawn(n){HZ=[];const S=DS[n-1],pM=DG.pt?DG.pt.mult:1,pA=DG.pt?DG.pt.atk:1,d={n:S.n,e:S.e,z:DZ,hp:Math.round(S.hp*pM),atk:Math.round(S.atk*pA),sp:S.sp,xp:0,g:0,b:1},m=spawn(d);
 Object.assign(m,{hp:d.hp,mhp:d.hp,dg:1,r:40+n*2,n,ph:n==12||n>=13?1:0,si:n>=13?U13[n].si[1]:n>=10?([2.3,2.1,2,1.6,1.35][n-10]||1.35):Math.max(2.2,4.2-n*.2),ski:0,ar:170+n*12,wt0:Math.max(.55,1-n*.05),dbl:n>=7,sum:n>=13?0:n>=3?Math.max(6,16-n):0,ap:1});m.sumt=m.sum;m.st=n>=13?2.5:2;if(n>=13)m.d.sp=U13[n].sp[1];Ms.push(m);
-{const zp=Math.min(7,n-1),pool=D.filter(q=>q.z==zp),cnt=10;for(let i=0;i<cnt;i++){const b=pool[i%pool.length],md=Object.assign({},b,{z:DZ,g:3,xp:Math.round(b.xp*.6),atk:Math.round(S.atk*.3*pA)}),mm=spawn(md);mm.x=DX+380+rnd(0,560);mm.y=rnd(100,900);mm.hp=mm.mhp=Math.round(S.hp*(n>=13?.004:.035)*pM);mm.dg=1;Ms.push(mm)}log('던전 몬스터 '+cnt+'마리와 '+S.n+' 등장! 보스를 쓰러뜨리면 클리어','#c9f')}
+{const zp=Math.min(7,n-1),pool=D.filter(q=>q.z==zp),cnt=10;for(let i=0;i<cnt;i++){const b=pool[i%pool.length],md=Object.assign({},b,{z:DZ,g:3,xp:Math.round((b.x0||b.xp)*.6),atk:Math.round(S.atk*.3*pA)}),mm=spawn(md);mm.x=DX+380+rnd(0,560);mm.y=rnd(100,900);mm.hp=mm.mhp=Math.round(S.hp*(n>=13?.004:.035)*pM);mm.dg=1;Ms.push(mm)}log('던전 몬스터 '+cnt+'마리와 '+S.n+' 등장! 보스를 쓰러뜨리면 클리어','#c9f')}
 DG.ph='f';DG.t=DGT[n-1];big={s:'🏰 '+ROM[n-1]+'단계 · '+S.n,c:n>=7?'#ff4d6d':n>=4?'#c6f':'#b9a7ff',t:2.5};fl={c:'#300',t:.3};shake=.25+n*.04;snd(60,.7,'sawtooth',.12+n*.01)}
 function dgSummon(m){const n=m.n,pool=D.filter(d=>d.z==7),c=1+Math.floor(n/3);for(let i=0;i<c;i++){const b=pool[ri(0,pool.length-1)],md=Object.assign({},b,{z:DZ,g:5,xp:Math.round(b.xp*.3),atk:Math.round(m.d.atk*.45)}),mm=spawn(md);
 mm.x=m.x+rnd(-90,90);mm.y=Math.max(40,Math.min(960,m.y+rnd(-90,90)));mm.hp=mm.mhp=Math.round(m.mhp*.04);mm.dg=1;Ms.push(mm);burst(mm.x,mm.y,'#a4f',20,200)}
@@ -2456,7 +2457,11 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-23',v:'v165',lab:'',t:'🆕 12월 23일 업데이트',pages:[
+{day:'2026-12-23',v:'v166',lab:'',t:'🆕 12월 23일 업데이트',pages:[
+ {h:'⚖️ 사냥터 난이도',items:[
+ ['🗺️','구역 순서대로 어려워져요','1·2구역과 6~10구역 몬스터·보스의 공격력을 낮췄어요'],
+ ['🐗','푸른 초원 멧돼지 감소','입구에서 한꺼번에 둘러싸이지 않게 줄였어요'],
+ ['⚔️','6·7·8구역 몬스터 체력 감소','빨리 잡히는 만큼 한 마리당 경험치·골드도 줄어, 사냥 효율은 비슷해요']]},
  {h:'📘 초보자 안내',items:[
  ['👣','튜토리얼','새 캐릭터는 2분 만에 사냥·뽑기·장착을 배워요'],
  ['🎁','무료 뽑기 1회','새 캐릭터는 상점에서 계정마다 한 번 무료예요'],
