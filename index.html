@@ -344,8 +344,8 @@ body.gdo #o{top:var(--go);transform:none;max-height:calc(100vh - var(--go) - 10p
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=169 */
-(function(){var MY=169;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=170 */
+(function(){var MY=170;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -1279,13 +1279,14 @@ let SFXV=1,BGMV=.6,MUTE=0;try{const o=JSON.parse(localStorage.getItem('jgsnd')||
 function sndSave(){try{localStorage.setItem('jgsnd',JSON.stringify({s:SFXV,b:BGMV,m:MUTE}))}catch(e){}bgmGain()}
 function setVol(v){VOL=Math.max(0,Math.min(1,+v));try{localStorage.setItem('jgvol',VOL)}catch(e){}document.querySelectorAll('.vr').forEach(r=>r.value=VOL);bgmGain()}
 function setSfx(v){SFXV=Math.max(0,Math.min(1,+v));sndSave()}function setBgm(v){BGMV=Math.max(0,Math.min(1,+v));sndSave()}function setMute(m){MUTE=m?1:0;sndSave();ren()}
-let BG=null;const BGT={'-1':{r:293.7,s:[0,4,7,9,12],w:'sine',sp:.45},0:{r:261.6,s:[0,2,4,7,9],w:'triangle',sp:.34},1:{r:220,s:[0,3,5,7,10],w:'triangle',sp:.38},2:{r:329.6,s:[0,2,3,7,9],w:'sine',sp:.5},3:{r:349.2,s:[0,2,4,6,7,11],w:'sine',sp:.42},4:{r:146.8,s:[0,1,5,7,8],w:'sawtooth',sp:.26},5:{r:493.9,s:[0,4,6,7,11],w:'sine',sp:.36},6:{r:138.6,s:[0,3,6,7,10],w:'sine',sp:.6},7:{r:196,s:[0,4,7,9,12,14],w:'triangle',sp:.3},20:{r:146.8,s:[0,1,4,5,7,8,11],w:'sawtooth',sp:.22},8:{r:110,s:[0,1,3,6,7,10],w:'sawtooth',sp:.3},9:{r:261.6,s:[0,2,4,7,11,14],w:'sine',sp:.4}};
-function bgmGain(){if(BG&&AC)BG.g.gain.setTargetAtTime(MUTE?0:VOL*BGMV*.22,AC.currentTime,.2)}
-function bgmStart(){try{AC=AC||new AudioContext();if(AC.state=='suspended')AC.resume();if(BG)return;const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);BG={g,next:AC.currentTime+.2,i:0};bgmGain();setInterval(bgmTick,150)}catch(e){}}
-function bgmTick(){if(!BG||!AC)return;if(MUTE||VOL*BGMV<=0){BG.next=AC.currentTime+.2;return}const th=BGT[typeof pz=='function'&&started?pz():-1]||BGT[0];while(BG.next<AC.currentTime+.6){const t=BG.next,i=BG.i++,note=th.s[(i*3+(i>>2))%th.s.length]+(i%8<4?0:12);
-const o=AC.createOscillator(),e=AC.createGain();o.type=th.w;o.frequency.value=th.r*Math.pow(2,note/12);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(.18,t+.02);e.gain.exponentialRampToValueAtTime(.001,t+th.sp*1.8);o.connect(e);e.connect(BG.g);o.start(t);o.stop(t+th.sp*2);
-if(i%8==0){const b=AC.createOscillator(),be=AC.createGain();b.type='sine';b.frequency.value=th.r/2;be.gain.setValueAtTime(0,t);be.gain.linearRampToValueAtTime(.22,t+.1);be.gain.exponentialRampToValueAtTime(.001,t+th.sp*8);b.connect(be);be.connect(BG.g);b.start(t);b.stop(t+th.sp*8.2)}
-BG.next+=th.sp}}
+/* v170 배경음악: 직접 만든 곡 5개(bgm-1~5.mp3). 필요한 곡만 받아서 끊김 없이 반복, 지역이 바뀌면 부드럽게 넘어감 */
+let BG=null;const BGL={1:62.609,2:65.085,3:65.455,4:55.385,5:51.892},BGZ={'-1':1,0:2,1:2,2:3,3:3,4:4,5:3,6:4,7:2,8:4,9:3,20:5},bgB={},bgW={};
+function bgmGain(){if(BG&&AC)BG.g.gain.setTargetAtTime(MUTE||document.hidden?0:VOL*BGMV*.55,AC.currentTime,.2)}
+function bgmStart(){try{AC=AC||new AudioContext();if(AC.state=='suspended')AC.resume();if(BG)return;const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);BG={g,n:0,a:null};bgmGain();setInterval(bgmTick,300);document.addEventListener('visibilitychange',()=>{if(!CIN)bgmGain()})}catch(e){}}
+function bgmGet(n){const w=bgW[n]||(bgW[n]={t:0});if(w.on||Date.now()<w.t)return;w.on=1;const no=()=>{w.on=0;w.t=Date.now()+20000};fetch('bgm-'+n+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>AC.decodeAudioData(b,x=>{w.on=0;for(const k in bgB)if(+k!==BG.n)delete bgB[k];bgB[n]=x},no)).catch(no)}
+function bgmOff(s){if(!BG.a)return;const a=BG.a,t=AC.currentTime;BG.a=null;BG.n=0;try{a.v.gain.cancelScheduledValues(t);a.v.gain.setTargetAtTime(0,t,s/4);a.s.stop(t+s*1.5)}catch(e){}}
+function bgmTick(){if(!BG||!AC)return;try{if(MUTE||VOL*BGMV<=0){bgmOff(.3);return}if(document.hidden||AC.state!='running')return;const n=BGZ[typeof pz=='function'&&started?pz():-1]||1;if(n===BG.n)return;if(!bgB[n]){bgmGet(n);return}
+bgmOff(1.2);const s=AC.createBufferSource(),v=AC.createGain(),t=AC.currentTime;s.buffer=bgB[n];s.loop=true;s.loopStart=.25;s.loopEnd=.25+BGL[n];v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(1,t+1.2);s.connect(v);v.connect(BG.g);s.start(t,.25);BG.a={s,v};BG.n=n}catch(e){}}
 function snd(f,d,t,v){if(MUTE||VOL<=0||SFXV<=0)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.type=t||'square';o.frequency.value=f;g.gain.value=(v||.04)*VOL*SFXV;g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 const ACC=['#432','#667','#252','#154','#135','#413','#5b2bd9','#a50','#fe8','#fff'];
 const VG=g=>g>6?g-1:g==6?5:g;
@@ -2500,14 +2501,16 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-23',v:'v169',lab:'',t:'🆕 12월 23일 업데이트',pages:[
+{day:'2026-12-23',v:'v170',lab:'',t:'🆕 12월 23일 업데이트',pages:[
  {h:'👥 파티 던전',items:[
  ['📊','던전 결과표','파티 던전이 끝나면 누가 얼마나 공격했는지, 막타는 누구인지 보여줘요'],
  ['🚌','버스 방지','한 단계에서 넣은 데미지가 파티 전체의 15% 이하면 그 단계 보상은 10분의 1만 받아요'],
  ['🎖','칭호는 못 받아요','15% 이하로 깬 단계는 칭호·퀘스트·최고 기록에 들어가지 않아요'],
  ['💛','성직자는 회복도 인정','체력을 채워준 만큼 데미지를 넣은 걸로 쳐줘요 (꽉 찬 체력에 쓴 회복은 제외)']]},
  {h:'🔐 로그인',items:[
- ['🔐','로그인 연결 보강','계정 서버 연결이 한 번 끊겨도 자동으로 다시 연결해요']]},
+ ['🔐','로그인 연결 보강','계정 서버 연결이 한 번 끊겨도 자동으로 다시 연결해요'],
+ ['🛟','예전 기록 되살리기','이 브라우저에 로그인 전 기록이 남아 있으면, 로그인할 때 되돌릴지 물어봐요'],
+ ['🎵','배경음악 전부 교체','로비·사냥터·던전 배경음악이 악기 연주 5곡으로 바뀌었어요']]},
  {h:'🎁 크리스마스 이벤트',items:[
  ['🎁','사냥터 선물 찾기','사냥터 곳곳의 반짝이는 선물에 닿으면 5천~10만 골드!'],
  ['📅','하루 5개, 12월 31일까지','계정마다 하루 5개 · 매일 오전 9시에 다시 채워져요']]},
@@ -3723,6 +3726,7 @@ function box(){var e=$e('fbx');if(!e)return;var h='',pi=$e('fbi'),pv=pi?pi.value
  if(FB.st==='load')h='<p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p>';
  else if(FB.st==='fail')h='<p style="font-size:13px;color:#ff8a8a">⚠️ 계정 서버에 연결하지 못했어요.<br>인터넷 연결을 확인하고 새로고침해 주세요.</p><button onclick="location.reload()">새로고침</button>';
  else if(FB.st==='out')h='<div class=ltb><button onclick="fbTab(0)"'+(FBT?'':' class=on')+'>로그인</button><button onclick="fbTab(1)"'+(FBT?' class=on':'')+'>계정 생성</button></div><input id=fbi maxlength=16 placeholder="아이디" autocomplete=username><input id=fbp type=password maxlength=40 placeholder="비밀번호" autocomplete='+(FBT?'new-password':'current-password')+'><p class=lnt>'+(FBT?'아이디는 영문 소문자·숫자 4~16자, 비밀번호는 6자 이상<br>잊으면 찾을 수 없어요. 이 기기의 기록은 계정으로 옮겨져요':'로그인하면 기록이 서버에 저장돼요')+'</p><button class=lgo onclick="fbId('+FBT+')">'+(FBT?'계정 만들기':'로그인')+'</button><button class=lgg onclick="fbGoogle()"><b>G</b> 구글로 로그인</button>';
+ else if(FB.st==='pick')h=pickUI();
  else if(FB.st==='busy')h='<p style="font-size:13px;color:#ccd">⏳ 처리 중...</p>';
  else if(FB.st==='sync')h='<p style="font-size:13px;color:#ccd">☁️ 기록 불러오는 중...</p>';
  else if(FB.st==='review')h='<p style="font-size:13px;color:#ffd34d">🧾 이 기록은 관리자 확인이 필요해요<br><small>확인이 끝난 뒤 다시 접속해 주세요</small></p><button onclick="fbOut()">로그아웃</button>';
@@ -3746,11 +3750,37 @@ function nums(o){return{g:Math.max(0,Math.floor(+o.gold||0)),st:Math.max(0,Math.
 function keep(tag){try{var t=Date.now();['jgrpg1','jgbk1','jgbk2'].forEach(function(k){var v=localStorage.getItem(k);if(v)localStorage.setItem(k+'_'+tag+'_'+t,v)})}catch(e){}}
 function reloadOnce(uid){var k='jgfbr_'+uid,n=0;try{n=+sessionStorage.getItem(k)||0;sessionStorage.setItem(k,n+1)}catch(e){}if(n>=3){FB.msg='기록을 맞추지 못했어요. 새로고침해 주세요';FB.st='fail';box();return false}_noSave=1;setTimeout(function(){location.reload()},200);return true}
 function okIn(){FB.ok=1;FB.st='in';FB.msg='';try{sessionStorage.removeItem('jgfbr_'+FB.user.uid)}catch(e){}box()}
+/* v170: 로그인 전(옛) 기록이 이 브라우저에 남아 있는데 서버에는 새로 만든 낮은 레벨 기록만 있으면, 덮어쓰지 않고 어느 쪽을 쓸지 물어봄.
+   계정에 연결된 적 있는 캐릭터·고쳐진 기록·삭제한 캐릭터는 제외 */
+var OLDMAX=30;
+function oldRec(o,x,uid){try{if(o.ban||x.lv>OLDMAX)return null;var A=[],own={},skip='';var bad=[];try{skip=localStorage.getItem('jgskip_'+uid)||'';bad=JSON.parse(localStorage.getItem('jgbad')||'[]');if(__ld0&&__ld0.sg===-1&&bad.indexOf(__ld0.uid)<0){bad.push(__ld0.uid);localStorage.setItem('jgbad',JSON.stringify(bad.slice(-20)))}/* 고쳐진 기록이 나온 캐릭터는 계속 제외 */}catch(e){}
+ for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(!/^(jgrpg1|jgbk[12])(_pre_\d+)?$/.test(k))continue;var c=null;try{c=JSON.parse(localStorage.getItem(k))}catch(e){}
+  if(!c||typeof c!=='object'||!/^[a-z0-9]{6,16}$/.test(c.uid||'')||sgChk(c)===-1)continue;if(c.fbu){own[c.uid]=1;continue}if(bad.indexOf(c.uid)>=0)continue;A.push(c)}
+ A=A.filter(function(c){return !own[c.uid]&&c.uid!==o.uid&&c.uid!==skip&&!c.ban&&(+c.lv|0)>x.lv});A.sort(function(a,b){return b.lv-a.lv||(+b.svt||0)-(+a.svt||0)});return A[0]||null}catch(e){return null}}
+/* 서버 규칙이 한 번에 크게 오르는 저장을 막으므로, 마지막 저장 뒤 몇 초가 지나야 되돌릴 수 있는지 계산 */
+function oldWait(n,x){var t=0;try{t=x.t.toMillis()}catch(e){}var ago=(Date.now()-t)/1000,need=Math.max(25,n.lv>100?(n.lv-x.lv-3)*30+5:0,(n.g-x.g-1e6)/20000+5,(n.st-x.st-20000)/200+5);return Math.max(0,Math.ceil(need-ago))}
+function pickUI(){var K=FB.pick,n=nums(K.c),w=oldWait(n,K.x),bt='display:block;width:100%;min-height:48px;margin-top:10px;';if(w>0)setTimeout(function(){if(FB.st==='pick')box()},5000);
+ return'<p style="font-size:16px;color:#f0cd84;margin:0 0 6px">🛟 예전 기록을 찾았어요</p><p style="font-size:13px;color:#ccd;line-height:1.6;margin:0">로그인하기 전에 하던 기록이 이 브라우저에 남아 있어요. 어느 기록으로 할까요?</p>'
+ +(w>0?'<p style="font-size:13px;color:#ffb37a;line-height:1.6;margin:10px 0 0">약 '+Math.ceil(w/60)+'분 뒤에 되돌릴 수 있어요. 그때까지 게임을 시작하지 말고 기다려 주세요. 창을 닫았다가 다시 와도 돼요.</p>':'')
+ +'<button class="opk" onclick="fbPick(1)" '+(w>0?'disabled ':'')+'style="'+bt+'background:linear-gradient(#f0cd84,#bd8a3a);color:#2a1a05;font-size:16px;opacity:'+(w>0?.5:1)+'">예전 기록 · '+esc(String(K.c.nick||'?').slice(0,12))+' Lv '+n.lv+'<br><small>💰'+n.g.toLocaleString()+' · 💎'+n.st.toLocaleString()+'</small></button>'
+ +'<button class="npk" onclick="fbPick(0)" style="'+bt+'">지금 기록 · '+esc(String(K.o.nick||'?').slice(0,12))+' Lv '+K.x.lv+'<br><small>💰'+(+K.x.g).toLocaleString()+' · 💎'+(+K.x.st).toLocaleString()+'</small></button>'}
+window.fbPick=async function(k){var K=FB.pick;if(!K||FB.st!=='pick'||!FB.user||FB.user.uid!==K.uid)return;
+ if(!k){if(!confirm('지금 기록(Lv '+K.x.lv+')으로 할까요?\n예전 기록은 다시 물어보지 않아요.'))return;try{localStorage.setItem('jgskip_'+K.uid,K.c.uid)}catch(e){}FB.pick=null;sync();return}
+ if(!confirm('예전 기록(Lv '+nums(K.c).lv+')으로 되돌릴까요?\n지금 기록(Lv '+K.x.lv+')은 없어져요.'))return;
+ FB.msg='';FB.st='sync';box();try{var ref=db.collection('users').doc(K.uid),d=await ref.get(),x=d.data(),o=JSON.parse(x.s),c=JSON.parse(JSON.stringify(K.c)),n=nums(c);
+  if(!oldRec(o,x,K.uid)){FB.pick=null;sync();return}if(oldWait(n,x)>0){K.x=x;K.o=o;FB.st='pick';box();return}
+  /* 이미 받은 1회성 보상·조작 의심 기록은 이어받음 */var cu=(o.codes&&o.codes.used)||[],cl=(o.codes&&o.codes.log)||[];if(cu.length){c.codes=c.codes||{used:[],log:[]};c.codes.used=Array.from(new Set((c.codes.used||[]).concat(cu)));c.codes.log=cl.concat(c.codes.log||[]).slice(0,30)}
+  ['fpu','gf','mcx'].forEach(function(q){if(o[q]!==undefined)c[q]=o[q]});if(o.day&&!(c.day>o.day))c.day=o.day;c.tt=c.tt||{};c.tt.sx=Math.max(+c.tt.sx||0,+(o.tt&&o.tt.sx)||0,+x.x||0);
+  var cv=Math.random().toString(36).slice(2,10)+Date.now().toString(36);delete c.sg;delete c.tab;c.fbu=K.uid;c.cv=cv;c.cvc=cv;c.cvl=[];c.svn=Math.max(+c.svn||0,+o.svn||0)+1;c.svt=Date.now();if(!c.nick)c.nick=o.nick;
+  var js=JSON.stringify(c);if(js.length>290000)throw{code:'기록이 너무 큼'};var doc=mkDoc(js,n.g,n.st,n.lv);doc.n=String(c.nick||'').slice(0,12);doc.x=Math.max(0,Math.floor(c.tt.sx));
+  await ref.set(doc);_noSave=1;keep('new');localStorage.setItem('jgrpg1',sgPut(c));FB.pick=null;reloadOnce(K.uid)
+ }catch(e){FB.msg='되돌리지 못했어요 ('+((e&&e.code)||'오류')+'). 게임을 시작하지 말고 잠시 뒤 다시 눌러 주세요';FB.st='pick';box()}};
 async function sync(){var u=FB.user,ref=db.collection('users').doc(u.uid);FB.st='sync';box();
  /* v148: 캐릭터를 다 불러온 뒤에 비교 (먼저 비교하면 이 기기 기록이 옛 서버 기록으로 덮임) */for(var wi=0;wi<300&&!(__ld0&&P&&P.uid&&P.sk);wi++)await new Promise(function(r){setTimeout(r,100)});if(FB.user!==u)return;
  try{var d=await ref.get();
   if(d.exists){var x=d.data(),o=null;try{o=JSON.parse(x.s)}catch(e){}
    if(!o||typeof o!=='object'){FB.msg='서버 기록을 읽을 수 없어요. 관리자에게 알려 주세요';FB.st='fail';box();return}
+   if(!(typeof started!=='undefined'&&started)){var oc=oldRec(o,x,u.uid);if(oc){FB.pick={c:oc,o:o,x:x,uid:u.uid};FB.st='pick';box();return}}
    /* v148: 관리자가 준 빚(음수)은 새로고침해도 유지 */
    var eg=(x.g===0&&o.gold<0)?Math.trunc(o.gold):x.g,es=(x.st===0&&o.st<0)?Math.trunc(o.st):x.st;
    var n0=nums(o),adm=n0.g!==x.g||n0.st!==x.st||n0.lv!==x.lv;/* 관리자가 서버 값을 직접 바꾼 경우 */
