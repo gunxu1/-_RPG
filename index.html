@@ -2506,6 +2506,8 @@ const NOTES=[
  ['🚌','버스 방지','한 단계에서 넣은 데미지가 파티 전체의 15% 이하면 그 단계 보상은 10분의 1만 받아요'],
  ['🎖','칭호는 못 받아요','15% 이하로 깬 단계는 칭호·퀘스트·최고 기록에 들어가지 않아요'],
  ['💛','성직자는 회복도 인정','체력을 채워준 만큼 데미지를 넣은 걸로 쳐줘요 (꽉 찬 체력에 쓴 회복은 제외)']]},
+ {h:'🔐 로그인',items:[
+ ['🔐','로그인 연결 보강','계정 서버 연결이 한 번 끊겨도 자동으로 다시 연결해요']]},
  {h:'🎁 크리스마스 이벤트',items:[
  ['🎁','사냥터 선물 찾기','사냥터 곳곳의 반짝이는 선물에 닿으면 5천~10만 골드!'],
  ['📅','하루 5개, 12월 31일까지','계정마다 하루 5개 · 매일 오전 9시에 다시 채워져요']]},
@@ -3802,7 +3804,8 @@ window.fbRev=async function(){FB.rvMsg='';try{var q=await db.collection('review'
 window.fbRvOk=async function(id){if(!confirm('이 기록을 그대로 승인할까요?'))return;try{var r=await db.collection('review').doc(id).get();if(!r.exists)throw{code:'없음'};var x=r.data();await db.collection('users').doc(id).set({s:x.s,g:x.g,st:x.st,lv:x.lv,t:firebase.firestore.FieldValue.serverTimestamp(),v:0,n:String(x.n||'')});await db.collection('review').doc(id).delete();toast('✅ 승인했어요','#8f8')}catch(e){FB.rvMsg='승인 실패 ('+((e&&e.code)||'오류')+')'}fbRev()};
 window.fbRvNo=async function(id){if(!confirm('이 기록을 거절할까요? 그 유저는 처음부터 다시 옮겨야 해요.'))return;try{await db.collection('review').doc(id).delete();toast('거절했어요','#ffb3b3')}catch(e){FB.rvMsg='거절 실패 ('+((e&&e.code)||'오류')+')'}fbRev()};
 function start(){if(!LIVE){FB.ok=1;FB.st='test';box();return}
- Promise.all([SDK+'firebase-app-compat.js'].map(function(s){return new Promise(function(res,rej){var x=document.createElement('script');x.src=s;x.onload=res;x.onerror=rej;document.head.appendChild(x)})})).then(function(){return Promise.all([SDK+'firebase-auth-compat.js',SDK+'firebase-firestore-compat.js'].map(function(s){return new Promise(function(res,rej){var x=document.createElement('script');x.src=s;x.onload=res;x.onerror=rej;document.head.appendChild(x)})}))}).then(function(){
+ /* v169 */function ld(n){var L=[[SDK+'firebase-'+n+'-compat.js',0],['fb-'+n+'.js',0],[SDK+'firebase-'+n+'-compat.js',1500],['fb-'+n+'.js',3000]],i=0;return new Promise(function(res,rej){(function go(){if(i>=L.length)return rej();var a=L[i++];setTimeout(function(){var x=document.createElement('script');x.src=a[0];x.onload=res;x.onerror=function(){x.remove();go()};document.head.appendChild(x)},a[1])})()})}
+ ld('app').then(function(){return Promise.all([ld('auth'),ld('firestore')])}).then(function(){
   firebase.initializeApp(CFG);auth=firebase.auth();db=firebase.firestore();FB.st='out';box();
   auth.getRedirectResult().catch(fail);
   auth.onAuthStateChanged(function(u){FB.user=u||null;FB.ok=0;if(!u){FB.st='out';box();return}sync()});
