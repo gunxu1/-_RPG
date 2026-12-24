@@ -362,8 +362,8 @@ body.gdo #o{top:var(--go);transform:none;max-height:calc(100vh - var(--go) - 10p
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=179 */
-(function(){var MY=179;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=180 */
+(function(){var MY=180;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2618,7 +2618,7 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-24',until:'2026-12-26',v:'v179',lab:'',t:'🎄 12월 24일 업데이트',pages:[
+{day:'2026-12-24',until:'2026-12-26',v:'v180',lab:'',t:'🎄 12월 24일 업데이트',pages:[
  {h:'🎄 크리스마스 이벤트 여는 곳',items:[
  ['🛒','1. 상점 누르기','화면 오른쪽 메뉴에서 🛒 상점을 눌러요. 지금은 모든 물품이 20~40% 할인 중이에요'],
  ['❄️','2. 파란 버튼 누르기','상점 맨 위에 있는 파란색 ❄️ 크리스마스 한정 스킨을 누르면 스킨을 보고 바꿀 수 있어요'],
@@ -2642,6 +2642,7 @@ const NOTES=[
  ['🛡️','강화보호권','보호권을 켜면 전처럼 하락과 파괴를 모두 막아 줘요'],
  ['👟','신발 이동속도 하향','너무 빨라져서 등급 보너스를 3%에서 1.5%로 줄였어요. 신발 속도는 최대 +50%까지예요'],
  ['🏆','순위표 정리','영구 정지된 계정과 관리자 계정은 순위표와 명예의 전당에 나오지 않아요'],
+ ['✅','정지 해제 오류 수정','정지가 풀린 계정이 다시 접속하지 못하던 문제를 고쳤어요'],
  ['🛠️','관리자 도구 보강','관리자 화면에만 있는 버튼이에요. 다른 유저의 게임은 그대로예요']]}]},
 {day:'2026-12-23',v:'v171',lab:'',t:'🆕 12월 23일 업데이트',pages:[
  {h:'👥 파티 던전',items:[
@@ -3310,10 +3311,10 @@ const pkey=it=>it.t+'|'+it.g+'|'+(it.e||0)+'|'+Math.round(it.b);
 async function punSign(o){if(!ADMK)return null;o.ts=Date.now();const p=JSON.stringify(o),sg=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},ADMK,new TextEncoder().encode(p));return{p,s:bu(sg)}}
 
 /* ----- 받는 쪽: 서명 확인 → 한 번만 적용 ----- */
-async function punIn(m){try{if(!started||!P||!P.uid)return;if(!m||typeof m.p!=='string'||typeof m.s!=='string'||m.p.length>3200)return;
+async function punIn(m){try{if(!P||!P.uid||(!started&&!P.ban))return;if(!m||typeof m.p!=='string'||typeof m.s!=='string'||m.p.length>3200)return;
  const ok=await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},await admPub(),ub(m.s),new TextEncoder().encode(m.p));if(!ok)return;
  const o=JSON.parse(m.p);if(!o||o.k!=='pun'||o.u!==P.uid||typeof o.id!=='string'||o.id.length>24)return;
- if(!Array.isArray(P.pnd))P.pnd=[];if(P.pnd.includes(o.id))return;P.pnd.push(o.id);if(P.pnd.length>40)P.pnd.shift();
+ if(!Array.isArray(P.pnd))P.pnd=[];if(P.pnd.includes(o.id))return;if(P.ban){if(o.ub)banLift();return}P.pnd.push(o.id);if(P.pnd.length>40)P.pnd.shift();
  punApply(o);try{if(RM&&RM.punClr)RM.punClr(P.uid)}catch(e){}}catch(e){console.error(e)}}
 function punApply(o){if(JGX())return;if(o&&o.del){accDel(o);return}const lines=[],I=(v,a,b)=>{v=Math.trunc(+v);return Number.isFinite(v)?Math.max(a,Math.min(b,v)):0};
  const g0=P.gold,s0=P.st,l0=P.lv;
@@ -4019,7 +4020,15 @@ setInterval(sweep,700);JGsweep=sweep;})();
 
 /* v140: 영구 정지 · 캐릭터 삭제 */
 function banScreen(){try{_noSave=1;let e=document.getElementById('banw');if(!e){e=document.createElement('div');e.id='banw';e.style.cssText='position:fixed;inset:0;z-index:999;background:#000f;display:flex;align-items:center;justify-content:center;padding:20px;touch-action:none';document.body.appendChild(e)}
- e.innerHTML='<div style="max-width:340px;background:#1c1416;border:2px solid #ff5a5a;border-radius:14px;padding:20px;text-align:center;color:#fff"><div style="font-size:40px">🚫</div><b style="font-size:18px">영구 정지된 계정이에요</b>'+(P&&P.banm?'<p style="color:#ffb3b3;margin:10px 0 0">사유: '+esc(P.banm)+'</p>':'')+'<p style="font-size:12px;color:#bba;line-height:1.6;margin-top:10px">관리자에 의해 이 계정은 더 이상 플레이할 수 없어요.</p></div>';e.style.display='flex'}catch(x){}}
+ e.innerHTML='<div style="max-width:340px;background:#1c1416;border:2px solid #ff5a5a;border-radius:14px;padding:20px;text-align:center;color:#fff"><div style="font-size:40px">🚫</div><b style="font-size:18px">영구 정지된 계정이에요</b>'+(P&&P.banm?'<p style="color:#ffb3b3;margin:10px 0 0">사유: '+esc(P.banm)+'</p>':'')+'<p style="font-size:12px;color:#bba;line-height:1.6;margin-top:10px">관리자에 의해 이 계정은 더 이상 플레이할 수 없어요.</p></div>';e.style.display='flex';banHear()}catch(x){}}
+/* v180: 정지 화면에서도 관리자의 해제 신호를 들음. 서명된 해제만 통하고, 다른 조치는 해제된 뒤 접속하면 적용됨 */
+let banT=0,banR=null,banB=0;
+function banHear(){if(banT)return;const f=()=>{try{if(P&&P.ban&&P.uid&&RM&&RM.punSub&&banR!==RM&&RM.punSub(P.uid))banR=RM}catch(e){}};banT=setInterval(f,1500);f()}
+/* 해제를 계정 서버까지 저장한 뒤 새로고침. 신호는 지우지 않고 남겨서, 접속하면 해제 안내가 뜨고 그때 지워짐 */
+function banLift(){if(banB||JGX()||!P||!P.ban)return;banB=1;const say=t=>{const e=$('banw');if(e)e.innerHTML='<div style="max-width:340px;background:#16281a;border:2px solid #8f8;border-radius:14px;padding:20px;text-align:center;color:#fff"><div style="font-size:40px">✅</div><b style="font-size:18px">영구 정지가 해제됐어요</b><p style="font-size:13px;color:#cfc;line-height:1.6;margin-top:10px">'+t+'</p></div>'};
+ say('기록을 정리하고 있어요. 잠시만 기다려 주세요');P.ban=0;P.banm='';_noSave=0;try{save(1)}catch(e){}
+ const done=()=>{_noSave=1;say('잠시 후 다시 시작해요');setTimeout(()=>location.reload(),1500)};if(!(FB&&FB.user)){done();return}
+ let n=0;const go1=()=>{FB.last=0;FB.wait=0;FB.busy=0;fbSave(1,1).then(ok=>{if(ok)done();else if(++n<20)setTimeout(go1,5000);else say('서버 연결이 늦어지고 있어요. 새로고침해 주세요')})};go1()}
 /* v154: 유저가 직접 캐릭터 삭제 — 계정·닉네임은 그대로, 코드 사용 기록과 출석 날짜는 남겨 반복 수령 방지 */
 let accB=0;function accSelf(){if(accB||!P||!started)return;if(!FB||!FB.ok||!FB.user){toast('로그인한 뒤에 할 수 있어요','#ffb3b3');return}
  if(DG){toast('던전에서 나온 뒤에 할 수 있어요','#ffb3b3');return}if(P.trdp){toast('정산 중인 거래가 끝난 뒤에 할 수 있어요','#ffb3b3');return}if(mcNoRw()){toast('🤖 자동사냥 확인을 먼저 끝내 주세요','#ffb3b3');return}
