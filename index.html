@@ -382,8 +382,8 @@ body.ptbye #tp,body.ptin #bt,body.ptin #homb,body.ptin #hof,body.ptin #cnote,bod
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=183 */
-(function(){var MY=183;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=184 */
+(function(){var MY=184;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -592,7 +592,7 @@ if(m.boss&&!m.dg&&!P.bk.includes(d.n)){P.bk.push(d.n);log('보스 처치: '+d.n,
 while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3;P.hp=MHP();burst(P.x,P.y,'#ff0',60,400);fx.push({k:'r',x:P.x,y:P.y,r:120,c:'#ff0',t:.8,T:.8,w:8},{k:'r',x:P.x,y:P.y,r:200,c:'#fff',t:1,T:1,w:4});fl={c:'#ff0',t:.3};[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.15,'triangle',.08),i*90));log('레벨 업! Lv '+P.lv+' (포인트 +3)','#ff0')}}
 function GATE(m){return 1}/* v86: 종결의 결계(8·9구역 피해 감소) 삭제 */
 const ARMG=()=>{const a=[P.a,P.h,P.f].filter(i=>i&&i.g>=9).length;return [2.2,1.8,1.4,1][a]};/* 13·14단계: 레전드종결급 방어구 개수에 따라 받는 피해 증가 */
-function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m),d=Math.max(1,Math.round(ATK()*mu*rnd(.85,1.15)*(c?2:1)*gt*(P.cls==='archer'?1.5:1)));if(gt<1&&!(GATE.t>Date.now())){GATE.t=Date.now()+20000;log('🛡️ 종결의 결계: 종결급 이상 무기가 아니면 피해가 '+Math.round(gt*100)+'%로 줄어듭니다','#f88')}if(m.dum){m.hit=.12;if(m.tst>0&&m.tsa!=null)m.tsa+=d;dumRec(m,d,c);hitFx(m);snd(c?420:220,.07,'sawtooth');burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});return}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)ptAdd(RM&&RM.me,d,m);m.hp-=d;m.hit=.12;skReact(m,mu);if(!m.ft)m.ft=Date.now();hitFx(m);if(m.rep){PTY.dq.push([m.id,d]);m.lh=Date.now()+350}if(m.dg&&m.boss&&m.n>=10)bossHitFx(m);if(d>P.tt.md)P.tt.md=d;snd(c?420:220,.07,'sawtooth');burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);
+function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m),d=Math.max(1,Math.round(ATK()*mu*rnd(.85,1.15)*(c?2:1)*gt*(P.cls==='archer'?1.2:1)));if(gt<1&&!(GATE.t>Date.now())){GATE.t=Date.now()+20000;log('🛡️ 종결의 결계: 종결급 이상 무기가 아니면 피해가 '+Math.round(gt*100)+'%로 줄어듭니다','#f88')}if(m.dum){m.hit=.12;if(m.tst>0&&m.tsa!=null)m.tsa+=d;dumRec(m,d,c);hitFx(m);snd(c?420:220,.07,'sawtooth');burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});return}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)ptAdd(RM&&RM.me,d,m);m.hp-=d;m.hit=.12;skReact(m,mu);if(!m.ft)m.ft=Date.now();hitFx(m);if(m.rep){PTY.dq.push([m.id,d]);m.lh=Date.now()+350}if(m.dg&&m.boss&&m.n>=10)bossHitFx(m);if(d>P.tt.md)P.tt.md=d;snd(c?420:220,.07,'sawtooth');burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);
 fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});if(m.hp<=0){if(m.rep)m.hp=1;else kill(m)}tck()}
 function doAtk(){if(P.dead)return;if(P.acd>0)return;const s=WS[P.w.t];P.acd=s.cd;let n=null,nd=170;
 for(const m of Ms)if(canHit(m)){const d=Math.hypot(m.x-P.x,m.y-P.y);if(d<nd){nd=d;n=m}}
@@ -649,9 +649,9 @@ const SKD=[
 {id:'m1',cls:'mage',lv:5,n:'마력탄',i:'🔵',cd:4,mp:15,d:'손을 뻗어 마력 투사체를 발사합니다. 적중 시 폭발해 주변에 공격력 ×4.2 피해.',an:'cast',T:.4,tool:1},
 {id:'m2',cls:'mage',lv:30,n:'번개 폭풍',i:'⚡',cd:12,mp:35,d:'양팔을 들어 푸른 번개를 최대 6명의 적에게 연쇄로 떨어뜨립니다. 피해: 공격력 ×3.6 (적마다)',an:'arms',T:.7,tool:1},
 {id:'m3',cls:'mage',lv:70,n:'운석 강림',i:'☄️',cd:28,mp:60,d:'지팡이를 하늘로 향해 지정 위치에 거대한 운석을 떨어뜨립니다. 피해: 공격력 ×18 + 충격파',an:'sky',T:1,tool:1},
-{id:'a1',cls:'archer',lv:5,n:'연속 사격',i:'🏹',cd:4,mp:10,d:'화살 7발을 빠르게 연속 발사합니다. 화살마다 공격력 ×2.25 피해 (궁수 보너스 포함).',an:'bow',T:.5,tool:1},
-{id:'a2',cls:'archer',lv:30,n:'관통 화살',i:'➶',cd:10,mp:25,d:'활을 강하게 당겨 일직선상의 모든 적을 관통하는 화살을 쏩니다. 피해: 공격력 ×9.75 (궁수 보너스 포함)',an:'bow',T:.6,tool:1},
-{id:'a3',cls:'archer',lv:70,n:'폭풍의 화살',i:'🌧️',cd:25,mp:55,d:'활을 하늘로 향해 넓은 범위에 1.6초 동안 화살비를 쏟아붓습니다. 피해: 공격력 ×3 × 8회 (궁수 보너스 포함)',an:'bowup',T:1,tool:1},
+{id:'a1',cls:'archer',lv:5,n:'연속 사격',i:'🏹',cd:4,mp:10,d:'화살 7발을 빠르게 연속 발사합니다. 화살마다 공격력 ×1.8 피해 (궁수 보너스 포함).',an:'bow',T:.5,tool:1},
+{id:'a2',cls:'archer',lv:30,n:'관통 화살',i:'➶',cd:10,mp:25,d:'활을 강하게 당겨 일직선상의 모든 적을 관통하는 화살을 쏩니다. 피해: 공격력 ×7.8 (궁수 보너스 포함)',an:'bow',T:.6,tool:1},
+{id:'a3',cls:'archer',lv:70,n:'폭풍의 화살',i:'🌧️',cd:25,mp:55,d:'활을 하늘로 향해 넓은 범위에 1.6초 동안 화살비를 쏟아붓습니다. 피해: 공격력 ×2.4 × 8회 (궁수 보너스 포함)',an:'bowup',T:1,tool:1},
 {id:'t1',cls:'time',lv:5,n:'시간 감속',i:'🕰️',cd:8,mp:18,d:'바닥에 5초 동안 큰 시계를 깔아 그 안의 적을 느리게(보스는 조금만) 하고 0.5초마다 피해를 줍니다. 피해: 공격력 ×0.55 × 10회',an:'cast',T:.7,tool:1},
 {id:'t2',cls:'time',lv:30,n:'되감기',i:'⏪',cd:20,mp:30,d:'3초 전 위치와 체력으로 돌아갑니다. 지금 체력이 더 많으면 줄지 않아요. 떠난 자리의 적에게 공격력 ×5 피해.',an:'rewind',T:.7,tool:1},
 {id:'t3',cls:'time',lv:70,n:'시간 정지',i:'⏳',cd:30,mp:60,d:'주변 적을 3초 멈춥니다(보스는 느려지기만 해요). 그동안 내가 준 피해는 모였다가, 풀릴 때 마무리 일격 ×8과 함께 1.3배로 한꺼번에 터집니다.',an:'tstop',T:1.1,tool:1},
@@ -2722,11 +2722,13 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-25',until:'2026-12-26',v:'v183',lab:'',t:'🎄 12월 25일 업데이트',pages:[
+{day:'2026-12-25',until:'2026-12-26',v:'v184',lab:'',t:'🎄 12월 25일 업데이트',pages:[
  {h:'✨ 새 직업 2개가 나왔어요',items:[
  ['⏳','시간술사','시간 감속으로 적을 느리게 하고, 되감기로 3초 전 위치와 체력으로 돌아가요. 시간 정지로 멈춘 적에게 준 피해는 풀릴 때 한꺼번에 터져요 (보스는 느려지기만 해요)'],
  ['🃏','운명술사','카드를 던지고, 뽑고, 다섯 장을 펼쳐 싸워요. 같은 문양이나 좋은 족보가 나올수록 피해가 커져요'],
  ['🎫','직업을 바꾸려면','상점의 직업 변경권을 산 뒤 가방 → ✨ 스킬에서 바꿀 수 있어요']]},
+ {h:'🏹 궁수 피해 조정',items:[
+ ['⚖️','피해 보너스 1.5배 → 1.2배','다른 직업보다 피해가 2배쯤 높아서 기본 공격과 스킬 피해를 모두 20% 낮췄어요. 공격 속도와 쿨타임은 그대로예요']]},
  {h:'👑 보스 고유 스킬 조정',items:[
  ['⚔️','피해 약 20% 감소','보스 고유 스킬 12종의 피해를 모두 약 20% 낮췄어요. 쿨타임, 마나, 회복 효과는 그대로예요'],
  ['🎲','얻을 확률 감소','확률이 전보다 약 30% 낮아졌어요. 1단계 10% → 7%, 6단계 1% → 0.7%, 12단계 0.1% → 0.07%예요'],
