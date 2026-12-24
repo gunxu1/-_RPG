@@ -1098,7 +1098,7 @@ const XMPX=SAFE*.45,XMLP=[[252,388],[566,392],[236,606],[604,540],[418,838],[776
  XMTR=[[34,176,1.0],[268,166,.72],[512,150,.72],[728,168,.95],[868,196,1.05],[38,392,.85],[868,424,.82],[42,944,1.05],[318,1040,.9],[90,722,.95],[862,936,1.05],[284,786,.8]],
  XMGF=[[-78,34,0,30,26],[-52,44,3,24,30],[-98,46,2,24,20],[-30,50,6,18,16],[34,50,4,20,18],[56,42,1,28,26],[82,36,7,30,24],[100,50,5,22,18]];
 let XMLB=null;function xmLobL(){if(XMLB)return XMLB;const L=[],a=(s,x,y,k,H,W)=>L.push({s,x,y,k,H,W});a(xmTree(0,5,214,222,9),XMPX,518,1,240,196);
- for(const q of XMCB){a(xmCab(q[2]),q[0],q[1],q[3],150,160);}for(const l of XMLP)a(xmLamp('#ffd36b'),l[0],l[1],1,118,16);for(const q of XMSN)a(xmMan(q[2],q[3],q[4]),q[0],q[1],.95,86,44);for(const q of XMCN)a(xmCane(q[2]),q[0],q[1],1,60,30);XMTR.forEach((q,i)=>a(xmTree(0,3,84,104,i%3),q[0],q[1],q[2],104*q[2],70*q[2]));a(xmGing(),800,276,.92,124,120);a(xmSled(),786,1034,1,92,140);
+ for(const q of XMCB){if(q===XMCB[2]&&ptBld())continue;a(xmCab(q[2]),q[0],q[1],q[3],150,160);}for(const l of XMLP)a(xmLamp('#ffd36b'),l[0],l[1],1,118,16);for(const q of XMSN)a(xmMan(q[2],q[3],q[4]),q[0],q[1],.95,86,44);for(const q of XMCN)a(xmCane(q[2]),q[0],q[1],1,60,30);XMTR.forEach((q,i)=>a(xmTree(0,3,84,104,i%3),q[0],q[1],q[2],104*q[2],70*q[2]));a(xmGing(),800,276,.92,124,120);a(xmSled(),786,1034,1,92,140);
  for(const g of XMGF)a(xmGift(g[2],g[3],g[4]),XMPX+g[0],500+g[1],1,0,0);L.sort((p,q)=>p.y-q.y);return XMLB=L}
 function xmLF(a,b,F){const c=(x,y,r)=>Math.hypot(a-x,b-y)<r;if(c(XMPX,500,192)||c(DGX,DGY-20,120)||c(HBX,HBY,140)||c(TPS[0][0],TPS[0][1],98)||c(CNX,CNY,60)||(Math.abs(b-622)<62&&a>560)||(b>620&&b<694&&Math.abs(a-XMPX)<110)||(b>425&&b<520&&a<150)||c(SAFE*.8,330,34)||c(SAFE*.2,1080,34))return 0;for(const o of xmLobL())if(Math.abs(a-o.x)<(o.W||20)*.5+20&&b<o.y+14&&b>o.y-o.H*.8-8)return 0;for(const f of F)if(Math.hypot(a-f[0],(b-f[1])*1.3)<47)return 0;return 1}
 const xmLS=o=>o.y<=980&&o.x<850;let XMLB2=[];
@@ -1106,7 +1106,7 @@ function xmLobby(w,h){const L=xmLobL();
  for(let i=0;i<24;i++){const t=i/24*6.283,a=XMPX+Math.cos(t)*173,b=500+Math.sin(t)*173,c=XMB[i%5];cx.fillStyle='#24324a';cx.fillRect(a-2,b-1,4,5);cx.fillStyle=c;cx.beginPath();cx.arc(a,b-4,4,0,7);cx.fill();xmLt(a,b-4,c,i*.43,13)}cx.globalAlpha=1;
  for(const b of XMLB2)if(b[0]>cam.x-12&&b[0]<cam.x+w+12&&b[1]>cam.y-12&&b[1]<cam.y+h+12)xmLt(b[0],b[1],b[2],b[3],b[4]);
  for(const o of L){if(xmLS(o)||o.x+110<cam.x||o.x-110>cam.x+w||o.y+20<cam.y||o.y-250>cam.y+h)continue;xmD(o.s,o.x,o.y,o.k,o.H>200?11:8)}
- for(const q of XMCB)xmSmoke(q[0]+44*q[3],q[1]-156*q[3],q[0]);
+ for(const q of XMCB)if(q!==XMCB[2]||!ptBld())xmSmoke(q[0]+44*q[3],q[1]-156*q[3],q[0]);
  const T=i=>[XMLP[i][0],XMLP[i][1]-112],E=(i,d)=>[XMCB[i][0]+d*80*XMCB[i][3],XMCB[i][1]-62*XMCB[i][3]],S=(a,b,g,n)=>xmStr(a[0],a[1],b[0],b[1],g,n);
  S(E(0,1),T(0),16,7);S(T(0),T(2),16,11);S(E(1,-1),T(1),16,7);S(E(1,1),T(5),22,13);S(T(1),T(3),12,8);S(T(3),T(5),26,10);S(T(2),E(2,1),20,10);S(E(2,1),T(4),26,10);S([20,58],E(0,-1),24,10);
  for(let a=20;a<SAFE-20;a+=120)xmStr(a,48,Math.min(SAFE-20,a+120),48,9,9)}
@@ -1223,7 +1223,7 @@ if(vis(0,SAFE)&&XM){cx.strokeStyle='#7a5a32';cx.lineWidth=5;cx.beginPath();cx.mo
 const g=cx.createRadialGradient(SAFE*.45,500,10,SAFE*.45,500,420);g.addColorStop(0,'rgba(160,255,190,.10)');g.addColorStop(1,'rgba(160,255,190,0)');cx.fillStyle=g;cx.fillRect(0,0,SAFE,1000)}
 // (v85) 길은 구역별 지형으로 대체
 // decor sprites
-for(const d of decor()){if(XM&&d.e!='🪧'&&d.e!='🔥')continue;if(d.x<cam.x-120||d.x>cam.x+w+120||d.y<cam.y-120||d.y>cam.y+h+120)continue;const im=spr(d.e,d.sz);if(d.e=='💎'||d.e=='🔮'){const a=.35+.25*Math.sin(T*3+d.x);cx.fillStyle='rgba(180,140,255,'+a+')';cx.beginPath();cx.arc(d.x,d.y,d.sz*.7,0,7);cx.fill()}cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(d.x,d.y+d.sz*.45,d.sz*.38,d.sz*.12,0,0,7);cx.fill();cx.drawImage(im,d.x-im.lw/2,d.y-im.lw/2,im.lw,im.lw)}
+for(const d of decor()){if(XM&&d.e!='🪧'&&d.e!='🔥')continue;if(d.e==='🏘️'&&d.x===SAFE*.3&&ptBld())continue;if(d.x<cam.x-120||d.x>cam.x+w+120||d.y<cam.y-120||d.y>cam.y+h+120)continue;const im=spr(d.e,d.sz);if(d.e=='💎'||d.e=='🔮'){const a=.35+.25*Math.sin(T*3+d.x);cx.fillStyle='rgba(180,140,255,'+a+')';cx.beginPath();cx.arc(d.x,d.y,d.sz*.7,0,7);cx.fill()}cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(d.x,d.y+d.sz*.45,d.sz*.38,d.sz*.12,0,0,7);cx.fill();cx.drawImage(im,d.x-im.lw/2,d.y-im.lw/2,im.lw,im.lw)}
 // gates & signs
 for(let z=0;z<NZ;z++){const x=zlo(z),gy=zEY(z);if(!vis(x-100,x+100))continue;const lock=z>zmax();cx.fillStyle=lock?'#3a3a44':'#6a6470';for(const yy of[gy-90,gy+90]){cx.fillRect(x-14,yy-70,28,90);cx.fillStyle=lock?'#55556a':'#8a8496';cx.fillRect(x-18,yy-78,36,12);cx.fillStyle=lock?'#3a3a44':'#6a6470'}cx.fillStyle=lock?'#2a2a32':'#4a3a22';cx.fillRect(x-95,gy-182,190,34);cx.fillStyle=lock?'#aaa':'#ffe9a8';cx.font='bold 16px JGF,sans-serif';cx.textAlign='center';cx.textBaseline='middle';cx.fillText((lock?'🔒 ':'')+ZN[z]+' · 입장 Lv'+ZL[z]+'+',x,gy-165);if(XM)xmGate(x,gy)}
 if(vis(0,SAFE)){const T3=Date.now()/1000,gx=DGX,gy=DGY;cx.save();cx.fillStyle='rgba(0,0,0,.3)';cx.beginPath();cx.ellipse(gx,gy+70,110,18,0,0,7);cx.fill();
@@ -3691,7 +3691,7 @@ function ptClue(i){const s=ptS(),c=PTCL[i];if(!c||s.cl.includes(i))return 0;s.cl
 {const _r=dgReward;dgReward=function(n,lw){_r(n,lw);try{if(lw||!ptOK()||mcNoRw())return;ptE(4,1);if(n>=10)ptE(5,1);if(Math.random()<PTFB)ptF(10+Math.floor((n-1)/3),1);const c=PTCL.find(c=>c.k==='b'&&c.z===n);if(c)ptClue(c.i)}catch(e){console.error(e)}}}
 {const _c=claimQ;claimQ=function(id){const a=P.q.c[id];_c(id);try{if(ptOK()&&/^d\d$/.test(id)&&!a&&P.q.c[id]){ptE(2,1);save()}}catch(e){console.error(e)}}}
 /* ---------- 맵: 부화소 문 · 이별의 언덕 · 빛나는 샘 · 종이 · 석판 ---------- */
-const PTH={x:636,y:236},PTB={x:236,y:78};let PTSB=null,PTAC=null;const PTPP={};
+const ptBld=()=>!!PTPUB||!LIVEH||!!(typeof ADM!=='undefined'&&ADM);/* 부화소가 서면 그 자리의 집은 안 그림 */const PTH={x:180,y:862},PTB={x:236,y:78};let PTSB=null,PTAC=null;const PTPP={};
 function ptPap(z){if(z in PTPP)return PTPP[z];const T=TER(z);if(!T)return null;const L=z%2,U=z%4<2;for(let r=0;r<600;r+=26)for(let k=0;k<=r;k+=26){const x=L?T.lo+T.W-120-k:T.lo+120+k,y=U?95+r-k:FH-95-(r-k);if(!obsAt(T,x,y,34))return PTPP[z]={x,y}}return PTPP[z]=null}
 let PTWP=null;function ptWell(){if(PTWP)return PTWP;const T=TER(3);for(let r=0;r<500;r+=20)for(let a=0;a<6.28;a+=.4){const x=T.plazas[1].x+Math.cos(a)*(60+r),y=T.plazas[1].y+Math.sin(a)*(60+r);if(x>T.lo+80&&x<T.lo+T.W-80&&y>80&&y<FH-80&&!obsAt(T,x,y,52))return PTWP={x,y}}return PTWP={x:T.plazas[1].x,y:T.plazas[1].y}}
 const ptWR=()=>Math.max(0,PTW-(ptNow()-(ptS().w||0)));
@@ -3842,7 +3842,7 @@ function ptByeGo(){const s=ptS(),id=PR.id,i=$('ptn');if(PR.on!=='b'||PR.ev!==2||
 /* 업데이트 공지: 펫을 공개하기 전에는 시험 페이지에서만 보임 */
 if(PTPUB||!LIVEH){NOTES[0].v='v181';NOTES[0].pages.unshift({h:'🐾 펫이 나왔어요',items:[
  ['🫐','열매와 원소 모으기','열매는 몬스터와 보스가 떨어뜨려요. 원소는 샘물, 화산 보스, 하루 퀘스트, 몬스터 100마리, 던전에서 얻어요'],
- ['🥚','전설의 부화소','로비 던전 입구 오른쪽 건물이에요. 열매 2~4개와 원소 1개를 맞게 넣으면 펫이 태어나요. 틀리면 원소만 사라져요'],
+ ['🥚','전설의 부화소','로비 분수 왼쪽 아래, 둥근 지붕 건물이에요. 열매 2~4개와 원소 1개를 맞게 넣으면 펫이 태어나요. 틀리면 원소만 사라져요'],
  ['📜','단서 18개','사냥터 구석, 필드 보스 자리, 던전에 숨어 있어요. 같은 문양 3개를 모으면 조합법을 알 수 있어요'],
  ['🐾','가방에서 보기','가방의 🐾 펫 버튼에서 재료, 단서, 도감을 보고 펫을 데리고 다닐 수 있어요']]},
 {h:'💕 펫 키우기',items:[
