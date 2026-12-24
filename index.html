@@ -382,8 +382,8 @@ body.ptbye #tp,body.ptin #bt,body.ptin #homb,body.ptin #hof,body.ptin #cnote,bod
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=185 */
-(function(){var MY=185;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=186 */
+(function(){var MY=186;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -1461,7 +1461,7 @@ function cmsg(s,c){log(esc(s),c)}
 function ann(s){if(LQ){LQ.push(['a',s]);return}if(RM)RM.emit('ann',{s}).catch(()=>{})}
 function et(){const s=Math.max(0,Math.ceil(ev)),t='🎉 '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+(xb>0?' ⚡2배 '+Math.ceil(xb)+'s':'')+(RM?' 🌐'+(onl.length+1):'');if($('et').textContent!==t)$('et').textContent=t}
 function mkRoom(){return new Promise(res=>{
-if(typeof mqtt==='undefined'){log('온라인 모듈을 불러오지 못했습니다 (인터넷 연결 확인)','#f88');return res(null)}
+if(typeof mqtt==='undefined'){NETN||log('온라인 모듈을 불러오지 못했습니다. 계속 다시 시도합니다 (인터넷 연결 확인)','#f88');return res(null)}
 let raw='';try{raw=decodeURIComponent((location.hash.match(/room=([^&]+)/)||[])[1]||new URLSearchParams(location.search).get('room')||'')}catch(e){}
 let code=raw.trim().toLowerCase().replace(/[^0-9a-z가-힣_-]/g,'').slice(0,30);
 if(!code){code=(prompt('방 코드를 입력하세요 (친구와 같은 코드). 비우면 새 방을 만듭니다.')||'').trim().toLowerCase().replace(/[^0-9a-z가-힣_-]/g,'').slice(0,30)||Math.random().toString(36).slice(2,8);location.hash='room='+encodeURIComponent(code);try{localStorage.setItem('jgroom',code)}catch(e){}}
@@ -1489,7 +1489,7 @@ function setup(c,url){cl=c;c.on('message',(tp,buf)=>{if(tp.startsWith(TB)){let v
  setInterval(()=>{const now=Date.now();let ch=0;for(const x in pm)if(now-pm[x].ts>8000){delete pm[x];ch=1}if(ch)upd()},2000);
  addEventListener('beforeunload',()=>pub('l',{f:me}));
  log('🌐 방 「'+code+'」 연결됨','#8f8');done=true;res(R)}
-function tryN(){if(done)return;if(k>=urls.length){done=true;log('온라인 서버에 연결하지 못했습니다. 혼자 플레이합니다','#f88');return res(null)}
+function tryN(){if(done)return;if(k>=urls.length){done=true;NETN||log('온라인 서버에 연결하지 못했습니다. 연결될 때까지 계속 다시 시도합니다','#f88');return res(null)}
  const url=urls[k++];let ok=false,c;
  try{c=mqtt.connect(url,{clientId:'jg_'+me+'_'+k,clean:true,connectTimeout:6000,reconnectPeriod:3000,keepalive:30,will:{topic:base+'l',payload:JSON.stringify({f:me}),qos:0,retain:false}})}catch(e){return tryN()}
  const to=setTimeout(()=>{if(!ok){try{c.end(true)}catch(e){}tryN()}},7000);
@@ -1652,7 +1652,9 @@ return h+'<p><small style="color:#889">🟢 지금 플레이 중 · 통산 기�
 function chAdd(n,t,me,sys){CH.push({n,t,me,sys});if(CH.length>40)CH.shift();const h=$('chh');if(h){h.innerHTML=CH.map(c=>c.sys?'<div style="color:#8f8">'+esc(c.t)+'</div>':'<div><b style="color:'+(c.me?'#fd0':'#9df')+'">'+esc(c.n)+'</b>: '+esc(c.t)+'</div>').join('');h.scrollTop=1e6}
 if(!me&&$('cb').style.display!='flex'){const b=document.querySelector('#tp button');b&&b.classList.add('unread')}}
 function toast(t,c){if(LQ){LQ.push(['t',t,c]);return}const e=$('toast');e.textContent=t;e.style.background=c||'#ffd34d';e.style.color='#191919';e.style.display='block';clearTimeout(e._t);e._t=setTimeout(()=>e.style.display='none',4500)}
-async function net(){try{RM=await mkRoom()}catch(e){RM=null}NETDONE=1;if(!RM)return;
+/* v186: 처음 접속에 실패해도 포기하지 않고 뒤에서 계속 다시 시도 (예전에는 새로고침할 때까지 혼자 플레이로 굳음) */let NETN=0;
+function mqLoad(){return new Promise(res=>{if(typeof mqtt!=='undefined')return res();const e=document.createElement('script');e.src='https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js';e.onload=e.onerror=()=>res();setTimeout(res,12000);document.head.appendChild(e)})}
+async function net(){if(RM)return;if(NETN)await mqLoad();let R0=null;try{R0=await mkRoom()}catch(e){}RM=R0;NETDONE=1;if(!RM){NETN++;setTimeout(net,Math.min(30000,5000*NETN));return}if(NETN){toast('🌐 온라인에 연결됐어요','#8f8');NETN=0}
 RMQ.forEach(f=>{try{f()}catch(e){console.error(e)}});setTimeout(()=>{if(started&&P&&P.nkp)nkCheck(P.nick).then(r=>{if(r.ok)nkClaim(P.nick,r.k)}).catch(()=>{})},3000);RM.onPeers(c=>{onl=c.peers.filter(p=>!p.isMe&&p.presence&&p.presence.n);const now=new Set(onl.map(p=>p.peer));
 for(const p of onl)if(!KN[p.peer]){KN[p.peer]=String(p.presence.n).slice(0,12);chAdd('', '👋 '+KN[p.peer]+'님이 입장했습니다',0,1);log('👋 '+esc(KN[p.peer])+'님이 입장했습니다','#8f8')}
 for(const k in KN)if(!now.has(k)){chAdd('','🚪 '+KN[k]+'님이 나갔습니다',0,1);delete KN[k]}});
@@ -2722,11 +2724,13 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-25',until:'2026-12-26',v:'v185',lab:'',t:'🎄 12월 25일 업데이트',pages:[
+{day:'2026-12-25',until:'2026-12-26',v:'v186',lab:'',t:'🎄 12월 25일 업데이트',pages:[
  {h:'✨ 새 직업 2개가 나왔어요',items:[
  ['⏳','시간술사','시간 감속으로 적을 느리게 하고, 되감기로 3초 전 위치와 체력으로 돌아가요. 시간 정지로 멈춘 적에게 준 피해는 풀릴 때 한꺼번에 터져요 (보스는 느려지기만 해요)'],
  ['🃏','운명술사','카드를 던지고, 뽑고, 다섯 장을 펼쳐 싸워요. 같은 문양이나 좋은 족보가 나올수록 피해가 커져요'],
  ['🎫','직업을 바꾸려면','상점의 직업 변경권을 산 뒤 가방 → ✨ 스킬에서 바꿀 수 있어요']]},
+ {h:'🌐 온라인 연결 수정',items:[
+ ['🔄','자동으로 다시 연결','접속할 때 온라인 연결에 실패해도 새로고침 없이 연결될 때까지 계속 다시 시도해요']]},
  {h:'🏹 궁수 피해 조정',items:[
  ['⚖️','피해 보너스 1.5배 → 1.2배','다른 직업보다 피해가 2배쯤 높아서 기본 공격과 스킬 피해를 모두 20% 낮췄어요. 공격 속도와 쿨타임은 그대로예요']]},
  {h:'👑 보스 고유 스킬 조정',items:[
