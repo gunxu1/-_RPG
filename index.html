@@ -382,8 +382,8 @@ body.ptbye #tp,body.ptin #bt,body.ptin #homb,body.ptin #hof,body.ptin #cnote,bod
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=188 */
-(function(){var MY=188;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=189 */
+(function(){var MY=189;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2732,13 +2732,15 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-25',until:'2026-12-26',v:'v188',lab:'',t:'🎄 12월 25일 업데이트',pages:[
+{day:'2026-12-25',until:'2026-12-26',v:'v189',lab:'',t:'🎄 12월 25일 업데이트',pages:[
  {h:'✨ 새 직업 2개가 나왔어요',items:[
  ['⏳','시간술사','시간 감속으로 적을 느리게 하고, 되감기로 3초 전 위치와 체력으로 돌아가요. 시간 정지로 멈춘 적에게 준 피해는 풀릴 때 한꺼번에 터져요 (보스는 느려지기만 해요)'],
  ['🃏','운명술사','카드를 던지고, 뽑고, 다섯 장을 펼쳐 싸워요. 같은 문양이나 좋은 족보가 나올수록 피해가 커져요'],
  ['🎫','직업을 바꾸려면','상점의 직업 변경권을 산 뒤 가방 → ✨ 스킬에서 바꿀 수 있어요']]},
  {h:'🎁 펫 코드',items:[
  ['🐣','코드로 펫을 받을 수 있어요','설정 → 🎁 코드 입력에 펫 코드를 넣으면 알에서 깨어나요. 이번 코드는 딱 한 명만 쓸 수 있어요']]},
+ {h:'🎬 뽑기 연출 수정',items:[
+ ['👑','왕좌 팔걸이','왕이 일어날 때 왕좌 팔걸이가 사라지던 문제를 고쳤어요']]},
  {h:'🌐 온라인 연결 수정',items:[
  ['🔄','자동으로 다시 연결','접속할 때 온라인 연결에 실패해도 새로고침 없이 연결될 때까지 계속 다시 시도해요'],
  ['👋','입장·퇴장 알림 수정','아무도 안 나갔는데 입장, 퇴장 알림이 계속 뜨던 문제를 고쳤어요. 연결이 잠깐 끊긴 건 알리지 않아요']]},
@@ -3142,7 +3144,7 @@ function cn7(c,t,W,H,it,S){const X=W/2,Y=H/2,n=S.lo?.5:1,m=t<3.4?t:t<3.5?3.4:t-.
  const sh=hit<=t&&t<3.75?(1-(t-hit)/.35)*9:0,ls=(cnL(t,2.1,.12)+cnL(t,2.4,.12)+cnL(t,2.7,.12))*2;c.save();c.translate(Math.sin(t*88)*sh,Math.cos(t*79)*sh+ls);c.scale(z,z);c.translate(-zx,-zy);c.drawImage(k7Hall(),-620,-640,1600,760);c.fillStyle='#1c0e12';c.fillRect(-900,119,2200,500);
  /* 빛줄기 속 먼지 */for(let i=0;i<26*n;i++){const q=(t*.07+cnR(i,1))%1;c.globalAlpha=Math.sin(q*3.14)*.55;c.fillStyle='#ffdf9a';c.beginPath();c.arc(zx-260+cnR(i,2)*520+Math.sin(t+i)*12,-30-cnR(i,3)*430+q*50,1.3+cnR(i,4)*1.2,0,7);c.fill()}c.globalAlpha=1;
  const kd=cnS(t,5.2,6.05),K=k7K(k7W(m));K.crown=m<3.4;if(m>3.4&&m<3.72)K.eye=1.25;c.fillStyle='rgba(0,0,0,.3)';if(m>1.7){c.globalAlpha=1-kd;c.beginPath();c.ellipse(K.hx,k7G(K.hx)+3,74,9,0,0,7);c.fill();c.globalAlpha=1}
- if(kd<=0)cnKg(c,K,-1);else cnDd(c,S.d7||(S.d7=k7D(S)),kd,['255,240,180','255,206,84','214,140,30'],60,190);if(m<1.95)k7Arm(c);
+ if(kd<=0)cnKg(c,K,-1);else cnDd(c,S.d7||(S.d7=k7D(S)),kd,['255,240,180','255,206,84','214,140,30'],60,190);/* v189: 왕이 일어난 뒤에도 팔걸이가 남아 있음 */k7Arm(c);
  const mh=q=>cnMe(c,q,S,1);if(m>2.6){const Q=k7H(m);c.fillStyle='rgba(0,0,0,.32)';c.beginPath();c.ellipse(Q.hx,4,70,9,0,0,7);c.fill();if(m>3.28&&t<3.62&&!S.lo){c.save();for(const[o,a]of[[.085,.1],[.055,.17],[.028,.26]]){const g=k7H(Math.max(3.22,m-o));g.gh=1;c.globalAlpha=a*(1-cnS(t,3.46,3.62));mh(g)}c.restore()}mh(Q);
   /* 단 한 번의 베기 궤적 */if(t>3.3&&t<3.78){const fa=1-cnS(t,3.52,3.78),p=[];for(let i=0;i<=16;i++){const v=k7H(Math.min(m,3.53)-i*.0055);p.push([v.hN[0]+Math.sin(v.wa)*150,v.hN[1]-Math.cos(v.wa)*150,v.hN[0]+Math.sin(v.wa)*(84+i*4.1),v.hN[1]-Math.cos(v.wa)*(84+i*4.1)])}c.globalAlpha=fa;c.beginPath();p.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));for(let i=16;i>=0;i--)c.lineTo(p[i][2],p[i][3]);c.closePath();const g=c.createLinearGradient(p[0][0],p[0][1],p[16][0],p[16][1]);g.addColorStop(0,'rgba(255,255,240,.95)');g.addColorStop(.4,'rgba(255,206,90,.75)');g.addColorStop(1,'rgba(255,150,20,0)');c.fillStyle=g;c.fill();c.globalAlpha=1}}
  if(t>=hit){cnSpark(c,t-hit,112,-232,30*n,190,['#fff','#ffd24a','#ff8a00'],.7,120);if(t<3.62){const q=(t-hit)/.22;c.save();c.globalAlpha=1-q;c.translate(112,-232);c.rotate(-.6);c.fillStyle='#fff';c.beginPath();c.ellipse(0,0,150*(.5+q*.6),7*(1-q),0,0,7);c.fill();c.rotate(1.3);c.beginPath();c.ellipse(0,0,84*(.5+q*.6),4.5*(1-q),0,0,7);c.fill();c.restore()}}
