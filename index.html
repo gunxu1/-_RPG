@@ -1291,7 +1291,7 @@ const HSC=[];let HN=0;function heroD(X,Y,...r){if(LFX||++HN>4){hero(X,Y,...r);re
  x.setTransform(1,0,0,1,0,0);x.shadowBlur=0;
  /* 몸통: 빛 번짐·그림자처럼 옅은 곳은 빼고 단단한 곳만 */y.drawImage(a,-bx,-by);y.globalCompositeOperation='destination-in';y.drawImage(a,-bx,-by);y.drawImage(b,0,0);
  /* 가장자리 굴림 */z.drawImage(b,0,0);z.globalCompositeOperation='source-in';z.fillStyle='#0a0628';z.fillRect(0,0,w,h);z.globalCompositeOperation='destination-out';z.drawImage(b,-2.2*S,-1.6*S);y.globalCompositeOperation='source-atop';y.fillStyle='rgba(14,8,34,.6)';y.fillRect(0,0,w,h);
- x.globalCompositeOperation='source-atop';x.globalAlpha=.36;x.drawImage(c,bx,by);x.globalAlpha=1;const g=x.createLinearGradient(103*S,0,139*S,0);g.addColorStop(0,'rgba(255,248,225,.2)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(10,4,40,.32)');x.fillStyle=g;x.fillRect(97*S,120*S,46*S,85*S);
+ x.globalCompositeOperation='source-atop';x.globalAlpha=.36;x.drawImage(c,bx,by);x.globalAlpha=1;const g=x.createLinearGradient(97*S,0,143*S,0);[[0,'rgba(255,248,225,0)'],[.22,'rgba(255,248,225,.2)'],[.5,'rgba(10,4,40,0)'],[.8,'rgba(10,4,40,.28)'],[1,'rgba(10,4,40,0)']].forEach(q=>g.addColorStop(q[0],q[1]));x.fillStyle=g;x.fillRect(97*S,120*S,46*S,85*S);
  const px=X-120,py=Y-170;for(const i of [3.6,2.4,1.2])cx.drawImage(b,px+bx/S+i*EXX,py+by/S-i*EXY,w/S,h/S);cx.drawImage(a,px,py,W/S,H/S)}
 /* 부화소 옆면 색: 지붕은 청록, 벽은 보라 */
 const exPt=(x,W,oy,q)=>{const Y=v=>oy+(185+v)*q;x.globalAlpha=.85;x.fillStyle='#4aa6c4';x.fillRect(0,0,W,Y(-86));x.fillStyle='#e0ae44';x.fillRect(0,Y(-86),W,16*q);x.fillStyle='#6a58b4';x.fillRect(0,Y(-70),W,99*q);x.globalAlpha=1};
