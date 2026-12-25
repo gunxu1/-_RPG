@@ -382,8 +382,8 @@ body.ptbye #tp,body.ptin #bt,body.ptin #homb,body.ptin #hof,body.ptin #cnote,bod
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go()" class="lgo">모험 시작</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=187 */
-(function(){var MY=187;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=188 */
+(function(){var MY=188;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -2698,15 +2698,21 @@ function svUI(){return'';return'<div style="border:1px solid #4a7;border-radius:
    유효성·기간·계정별 중복 사용은 서버가 판정하고, 이 게임은 서버가 승인한 보상만 지급합니다. */
 let CODE_API=null;
 /* 서버 없이 쓰는 코드 목록: 코드 글자 대신 SHA-256 해시만 저장. start/end는 'YYYY-MM-DD' 또는 null */
-const LOCAL_CODES=[{h:'e7ef512e9065cf8c57bc4df66a3eedd147e6055d3da891bd43a6f08c665e5bc4',reward:{gold:5000},start:null,end:null},{h:'4afbd84176fa2f976c428e64369680506ffcd87adea1d69524814646237fb6d4',reward:{gold:80000,st:300,bfp:12,pot:25},start:null,end:null}];
+const LOCAL_CODES=[{h:'e7ef512e9065cf8c57bc4df66a3eedd147e6055d3da891bd43a6f08c665e5bc4',reward:{gold:5000},start:null,end:null},{h:'4afbd84176fa2f976c428e64369680506ffcd87adea1d69524814646237fb6d4',reward:{gold:80000,st:300,bfp:12,pot:25},start:null,end:null},{h:'521b675dadcd79cbd521c3f63cca0bfe2148bb64eda09db17636a0dca7b0f103',reward:{pet:'k',one:'c1'},start:null,end:null}];
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pidGet(){if(!P.pid){P.pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);save()}return P.pid}
 let codeBusy=0;
+/* v188: 펫 코드. 받을 수 없으면 이유를 돌려주고 코드는 쓰지 않음. 최초 발견자에는 기록하지 않음 */
+async function cdPet(id,hh,one,msg){let s=ptS(),n=PTD[id][0],k=' (코드는 아직 쓰지 않았어요)';if(ADM&&s.o.includes(id)){/* 관리자: 연출만 다시 보기 */ptOpen('home');if(PTU.on){ptHatGo({id,f:[],e:PTD[id][1],nt:-1,nw:0,v:1});PTU.hat.t0=performance.now()-HT.w*1000}return''}if(DG)return'⚠️ 던전 밖에서 입력해 주세요.'+k;if(s.o.includes(id))return'⚠️ '+n+'와 이미 함께 지내고 있어요.'+k;if(s.o.length>=ptMx())return'⚠️ 펫은 '+ptMx()+'마리까지예요. 한 마리와 이별한 뒤 다시 입력해 주세요.'+k;
+ /* 관리자 말고 한 명만: 서버에 먼저 적은 계정만 받음 (적히지 않으면 주지 않음) */if(one&&LIVEH&&!ADM){if(!window.fbOne)return'⚠️ 로그인한 뒤 다시 입력해 주세요.'+k;msg.textContent='🔐 확인 중...';const a=await Promise.race([fbOne(one,String(P.nick||'').slice(0,12)),new Promise(f=>setTimeout(()=>f('net'),12000))]).catch(()=>'net');if(a==='taken')return'❌ 다른 유저가 먼저 사용한 코드입니다.';if(a==='login')return'⚠️ 로그인한 뒤 다시 입력해 주세요.'+k;if(a!=='ok')return'⚠️ 지금은 확인할 수 없어요. 잠시 후 다시 입력해 주세요.';s=ptS();if(DG||s.o.includes(id)||s.o.length>=ptMx()||P.codes.used.includes(hh))return'⚠️ 잠시 후 다시 입력해 주세요.'}
+ const d=s.dx[id],nw=!d;ptOpen('home');if(!PTU.on)return'⚠️ 지금은 펫을 받을 수 없어요.'+k;s.dx[id]={n:(d?d.n:0)+1,t:d?d.t:Math.round(ptNow()),b:d?d.b:0};s.o=s.o.concat(id);if(s.g)delete s.g[id];if(!s.on)s.on=id;P.codes.used.push(hh);P.codes.log.unshift({c:'코드',r:{gold:0,st:0,pot:0,pot2:0,pet:id},at:Date.now()});P.codes.log=P.codes.log.slice(0,30);save();try{fbCommit&&fbCommit()}catch(x){}
+ log('🎁 코드로 '+n+'를 만났어요!','#ffe9a8');/* 조합법이 보이지 않게 열매 장면은 건너뛰고 알부터 */ptHatGo({id,f:[],e:PTD[id][1],nt:-1,nw,cd:1});PTU.hat.q=0;PTU.hat.t0=performance.now()-HT.w*1000;return''}
 async function redeem(){if(codeBusy)return;const el=$('cdi'),msg=$('cdm');const c=String(el&&el.value||'').trim().toUpperCase().replace(/[^0-9A-Z가-힣_-]/g,'').slice(0,32);P.codes=P.codes||{used:[],log:[]};if(c.startsWith('JGADM-')){if(ADM){msg.textContent='👑 이미 관리자 모드예요.';return}codeBusy=1;msg.textContent='🔐 확인 중...';try{await admTry(c);toast('👑 관리자 모드가 켜졌어요!','#ffd700');codeBusy=0;ren()}catch(e){msg.textContent='❌ 잘못된 코드입니다.';codeBusy=0}return}
 if(!c){msg.textContent='코드를 입력하세요.';return}if(P.codes.used.includes(c)){msg.textContent='❌ 이미 사용한 코드입니다.';return}
 if(!CODE_API){codeBusy=1;try{let hh='';try{hh=await sha(c)}catch(e){msg.textContent='⚠️ 이 브라우저에서는 코드를 확인할 수 없어요.';codeBusy=0;return}
 const L=LOCAL_CODES.find(x=>x.h===hh);if(!L){msg.textContent='❌ 잘못된 코드입니다.';codeBusy=0;return}if(P.codes.used.includes(hh)||P.codes.used.includes(c)){msg.textContent='❌ 이미 사용한 코드입니다.';codeBusy=0;return}
 const td=todayStr();if(L.start&&td<L.start){msg.textContent='⏳ 아직 사용할 수 없는 코드입니다 ('+L.start+'부터).';codeBusy=0;return}if(L.end&&td>L.end){msg.textContent='⌛ 사용 기간이 지난 코드입니다.';codeBusy=0;return}
+if(L.reward.pet){const m=await cdPet(L.reward.pet,hh,L.reward.one,msg);msg.textContent=m;if(!m&&ui)ren();codeBusy=0;return}
 const rw=L.reward,R={gold:rw.gold||0,st:rw.st||0,pot:rw.pot||0,pot2:rw.pot2||0,bfp:rw.bfp||0};if(R.bfp&&((P.pot||0)+R.pot>99||(P.bfp||0)+R.bfp>99)){msg.textContent='⚠️ 포션 칸이 모자라요. 체력 포션 '+(99-R.pot)+'개, 강화 물약 '+(99-R.bfp)+'개 이하일 때 다시 입력해 주세요. (코드는 아직 쓰지 않았어요)';codeBusy=0;return}P.bfp=(P.bfp||0)+R.bfp;P.gold+=R.gold;P.st+=R.st;P.pot=Math.min(99,P.pot+R.pot+R.pot2);P.codes.used.push(hh);P.codes.log.unshift({c:'코드',r:R,at:Date.now()});P.codes.log=P.codes.log.slice(0,30);save();
 const t=[R.gold&&'💰'+R.gold.toLocaleString(),R.st&&'💎'+R.st,R.bfp&&'💪'+R.bfp,(R.pot+R.pot2)&&'🧪'+(R.pot+R.pot2)].filter(Boolean).join(' · ');ren();setTimeout(()=>{const m=$('cdm');if(m)m.textContent='🎁 보상 지급 완료! '+t},0);toast('🎁 코드 보상: '+t,'#ffd34d');snd(784,.3,'triangle',.08)}finally{codeBusy=0}return}
 codeBusy=1;msg.textContent='⏳ 확인 중...';try{const r=await fetch(CODE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,player:pidGet(),nick:P.nick||''})});const j=await r.json();
@@ -2726,11 +2732,13 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
-{day:'2026-12-25',until:'2026-12-26',v:'v187',lab:'',t:'🎄 12월 25일 업데이트',pages:[
+{day:'2026-12-25',until:'2026-12-26',v:'v188',lab:'',t:'🎄 12월 25일 업데이트',pages:[
  {h:'✨ 새 직업 2개가 나왔어요',items:[
  ['⏳','시간술사','시간 감속으로 적을 느리게 하고, 되감기로 3초 전 위치와 체력으로 돌아가요. 시간 정지로 멈춘 적에게 준 피해는 풀릴 때 한꺼번에 터져요 (보스는 느려지기만 해요)'],
  ['🃏','운명술사','카드를 던지고, 뽑고, 다섯 장을 펼쳐 싸워요. 같은 문양이나 좋은 족보가 나올수록 피해가 커져요'],
  ['🎫','직업을 바꾸려면','상점의 직업 변경권을 산 뒤 가방 → ✨ 스킬에서 바꿀 수 있어요']]},
+ {h:'🎁 펫 코드',items:[
+ ['🐣','코드로 펫을 받을 수 있어요','설정 → 🎁 코드 입력에 펫 코드를 넣으면 알에서 깨어나요. 이번 코드는 딱 한 명만 쓸 수 있어요']]},
  {h:'🌐 온라인 연결 수정',items:[
  ['🔄','자동으로 다시 연결','접속할 때 온라인 연결에 실패해도 새로고침 없이 연결될 때까지 계속 다시 시도해요'],
  ['👋','입장·퇴장 알림 수정','아무도 안 나갔는데 입장, 퇴장 알림이 계속 뜨던 문제를 고쳤어요. 연결이 잠깐 끊긴 건 알리지 않아요']]},
@@ -4050,7 +4058,7 @@ function ptPowD(){const T=performance.now()/1000,X=P.x-cam.x,Y=P.y-cam.y;if(ptBu
 const HT={w:1.7,l:2.15,b:[2.75,3.2,3.6],c:[4,4.55,5.05],h:5.45,x:5.8,e:8.4},HCOL={g:'255,190,110',y:'176,255,150',k:'255,240,190',d:'255,210,70',o:'255,226,130',m:'214,150,255'};
 const HEP='M0 -36C19 -36 29 -9 29 7C29 25 16 34 0 34C-16 34 -29 25 -29 7C-29 -9 -19 -36 0 -36Z',HES=2.6,HGY=120;
 const htT=H=>H.fz?H.fz:(performance.now()-H.t0)/1000*(H.q?1.12:1)+(H.q?1.55:0);
-function ptHatTap(b){const H=PTU.hat;if(!H)return;if(!H.end){const n=performance.now();if(n-H.t0>250){H.sk=1;H.t0=n-(HT.e+.4)*1000}return}if(!b)return;PTU.hat=null;if(H.v){ptRen();return}if(b.dataset.a==='h2'){PTU.pg='dex';ptRen()}else{ptUIx();PB.id='';PR.px=PR.x-40;PR.py=PR.y+12}}
+function ptHatTap(b){const H=PTU.hat;if(!H)return;if(!H.end){const n=performance.now();if(n-H.t0>250){H.sk=1;H.t0=n-(HT.e+.4)*1000}return}if(!b)return;PTU.hat=null;if(H.v){ptRen();return}if(H.cd&&b.dataset.a!=='h2'){ptUIx();PB.id='';return}if(b.dataset.a==='h2'){PTU.pg='dex';ptRen()}else{ptUIx();PB.id='';PR.px=PR.x-40;PR.py=PR.y+12}}
 /* 펫별 알 */
 function htEgg(id){return cnMk('pe'+id,320,320,c=>{c.translate(160,168);c.scale(4,4);const B={g:['#ecc48e','#8a5a30','#c4935a'],y:['#ffffff','#cfd8c8','#fbfaf4'],k:['#ffffff','#e4d6b4','#fdf8ea'],d:['#ffd08a','#c9762c','#f0a94e'],o:['#f4cf92','#a9713a','#dfae69'],m:['#ff8a68','#9c2c1c','#d9573b']}[id];
  c.save();c.clip(pP2(HEP));pPa(c,HEP,pGr(c,0,0,38,B[0],B[1],B[2]));
@@ -4595,6 +4603,8 @@ function rr(){try{ren()}catch(e){}}
 window.fbRev=async function(){FB.rvMsg='';try{var q=await db.collection('review').get();FB.rv=q.docs.map(function(d){var x=d.data();return{id:d.id,n:x.n,lv:x.lv,g:x.g,st:x.st}})}catch(e){FB.rv=null;FB.rvMsg=(e&&e.code)==='permission-denied'?'Firebase 관리자로 등록된 계정이 아니에요':'불러오기 실패 ('+((e&&e.code)||'오류')+')'}rr()};
 /* v181: 펫 최초 발견자. 규칙: petFirst/{펫} 은 처음 한 번만 쓰기, 고치기·지우기 불가 */
 window.fbPet=async function(k,n){if(!db||!FB.user)return'';var ref=db.collection('petFirst').doc(k),d=await ref.get();if(!d.exists&&n){try{await ref.set({n:n,u:FB.user.uid,t:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){}d=await ref.get()}return d.exists?String(d.data().n||''):''};
+/* v188: 한 명만 쓰는 코드. petFirst/{코드 자리}에 처음 적은 계정만 'ok' */
+window.fbOne=async function(k,n){if(!db||!FB.user)return'login';var ref=db.collection('petFirst').doc(k),d=await ref.get();if(!d.exists){try{await ref.set({n:n,u:FB.user.uid,t:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){}d=await ref.get()}return!d.exists?'no':d.data().u===FB.user.uid?'ok':'taken'};
 window.fbRvOk=async function(id){if(!confirm('이 기록을 그대로 승인할까요?'))return;try{var r=await db.collection('review').doc(id).get();if(!r.exists)throw{code:'없음'};var x=r.data();await db.collection('users').doc(id).set({s:x.s,g:x.g,st:x.st,lv:x.lv,t:firebase.firestore.FieldValue.serverTimestamp(),v:0,n:String(x.n||'')});await db.collection('review').doc(id).delete();toast('✅ 승인했어요','#8f8')}catch(e){FB.rvMsg='승인 실패 ('+((e&&e.code)||'오류')+')'}fbRev()};
 window.fbRvNo=async function(id){if(!confirm('이 기록을 거절할까요? 그 유저는 처음부터 다시 옮겨야 해요.'))return;try{await db.collection('review').doc(id).delete();toast('거절했어요','#ffb3b3')}catch(e){FB.rvMsg='거절 실패 ('+((e&&e.code)||'오류')+')'}fbRev()};
 function start(){if(!LIVE){FB.ok=1;FB.st='test';box();return}
