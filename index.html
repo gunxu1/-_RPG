@@ -2698,12 +2698,13 @@ function svUI(){return'';return'<div style="border:1px solid #4a7;border-radius:
    유효성·기간·계정별 중복 사용은 서버가 판정하고, 이 게임은 서버가 승인한 보상만 지급합니다. */
 let CODE_API=null;
 /* 서버 없이 쓰는 코드 목록: 코드 글자 대신 SHA-256 해시만 저장. start/end는 'YYYY-MM-DD' 또는 null */
-const LOCAL_CODES=[{h:'e7ef512e9065cf8c57bc4df66a3eedd147e6055d3da891bd43a6f08c665e5bc4',reward:{gold:5000},start:null,end:null},{h:'4afbd84176fa2f976c428e64369680506ffcd87adea1d69524814646237fb6d4',reward:{gold:80000,st:300,bfp:12,pot:25},start:null,end:null},{h:'521b675dadcd79cbd521c3f63cca0bfe2148bb64eda09db17636a0dca7b0f103',reward:{pet:'k'},start:null,end:null}];
+const LOCAL_CODES=[{h:'e7ef512e9065cf8c57bc4df66a3eedd147e6055d3da891bd43a6f08c665e5bc4',reward:{gold:5000},start:null,end:null},{h:'4afbd84176fa2f976c428e64369680506ffcd87adea1d69524814646237fb6d4',reward:{gold:80000,st:300,bfp:12,pot:25},start:null,end:null},{h:'521b675dadcd79cbd521c3f63cca0bfe2148bb64eda09db17636a0dca7b0f103',reward:{pet:'k',one:'c1'},start:null,end:null}];
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function pidGet(){if(!P.pid){P.pid='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,10);save()}return P.pid}
 let codeBusy=0;
 /* v188: 펫 코드. 받을 수 없으면 이유를 돌려주고 코드는 쓰지 않음. 최초 발견자에는 기록하지 않음 */
-function cdPet(id,hh){const s=ptS(),n=PTD[id][0],k=' (코드는 아직 쓰지 않았어요)';if(DG)return'⚠️ 던전 밖에서 입력해 주세요.'+k;if(s.o.includes(id))return'⚠️ '+n+'와 이미 함께 지내고 있어요.'+k;if(s.o.length>=ptMx())return'⚠️ 펫은 '+ptMx()+'마리까지예요. 한 마리와 이별한 뒤 다시 입력해 주세요.'+k;
+async function cdPet(id,hh,one,msg){let s=ptS(),n=PTD[id][0],k=' (코드는 아직 쓰지 않았어요)';if(ADM&&s.o.includes(id)){/* 관리자: 연출만 다시 보기 */ptOpen('home');if(PTU.on){ptHatGo({id,f:[],e:PTD[id][1],nt:-1,nw:0,v:1});PTU.hat.t0=performance.now()-HT.w*1000}return''}if(DG)return'⚠️ 던전 밖에서 입력해 주세요.'+k;if(s.o.includes(id))return'⚠️ '+n+'와 이미 함께 지내고 있어요.'+k;if(s.o.length>=ptMx())return'⚠️ 펫은 '+ptMx()+'마리까지예요. 한 마리와 이별한 뒤 다시 입력해 주세요.'+k;
+ /* 관리자 말고 한 명만: 서버에 먼저 적은 계정만 받음 (적히지 않으면 주지 않음) */if(one&&LIVEH&&!ADM){if(!window.fbOne)return'⚠️ 로그인한 뒤 다시 입력해 주세요.'+k;msg.textContent='🔐 확인 중...';const a=await Promise.race([fbOne(one,String(P.nick||'').slice(0,12)),new Promise(f=>setTimeout(()=>f('net'),12000))]).catch(()=>'net');if(a==='taken')return'❌ 다른 유저가 먼저 사용한 코드입니다.';if(a==='login')return'⚠️ 로그인한 뒤 다시 입력해 주세요.'+k;if(a!=='ok')return'⚠️ 지금은 확인할 수 없어요. 잠시 후 다시 입력해 주세요.';s=ptS();if(DG||s.o.includes(id)||s.o.length>=ptMx()||P.codes.used.includes(hh))return'⚠️ 잠시 후 다시 입력해 주세요.'}
  const d=s.dx[id],nw=!d;ptOpen('home');if(!PTU.on)return'⚠️ 지금은 펫을 받을 수 없어요.'+k;s.dx[id]={n:(d?d.n:0)+1,t:d?d.t:Math.round(ptNow()),b:d?d.b:0};s.o=s.o.concat(id);if(s.g)delete s.g[id];if(!s.on)s.on=id;P.codes.used.push(hh);P.codes.log.unshift({c:'코드',r:{gold:0,st:0,pot:0,pot2:0,pet:id},at:Date.now()});P.codes.log=P.codes.log.slice(0,30);save();try{fbCommit&&fbCommit()}catch(x){}
  log('🎁 코드로 '+n+'를 만났어요!','#ffe9a8');/* 조합법이 보이지 않게 열매 장면은 건너뛰고 알부터 */ptHatGo({id,f:[],e:PTD[id][1],nt:-1,nw,cd:1});PTU.hat.q=0;PTU.hat.t0=performance.now()-HT.w*1000;return''}
 async function redeem(){if(codeBusy)return;const el=$('cdi'),msg=$('cdm');const c=String(el&&el.value||'').trim().toUpperCase().replace(/[^0-9A-Z가-힣_-]/g,'').slice(0,32);P.codes=P.codes||{used:[],log:[]};if(c.startsWith('JGADM-')){if(ADM){msg.textContent='👑 이미 관리자 모드예요.';return}codeBusy=1;msg.textContent='🔐 확인 중...';try{await admTry(c);toast('👑 관리자 모드가 켜졌어요!','#ffd700');codeBusy=0;ren()}catch(e){msg.textContent='❌ 잘못된 코드입니다.';codeBusy=0}return}
@@ -2711,7 +2712,7 @@ if(!c){msg.textContent='코드를 입력하세요.';return}if(P.codes.used.inclu
 if(!CODE_API){codeBusy=1;try{let hh='';try{hh=await sha(c)}catch(e){msg.textContent='⚠️ 이 브라우저에서는 코드를 확인할 수 없어요.';codeBusy=0;return}
 const L=LOCAL_CODES.find(x=>x.h===hh);if(!L){msg.textContent='❌ 잘못된 코드입니다.';codeBusy=0;return}if(P.codes.used.includes(hh)||P.codes.used.includes(c)){msg.textContent='❌ 이미 사용한 코드입니다.';codeBusy=0;return}
 const td=todayStr();if(L.start&&td<L.start){msg.textContent='⏳ 아직 사용할 수 없는 코드입니다 ('+L.start+'부터).';codeBusy=0;return}if(L.end&&td>L.end){msg.textContent='⌛ 사용 기간이 지난 코드입니다.';codeBusy=0;return}
-if(L.reward.pet){const m=cdPet(L.reward.pet,hh);msg.textContent=m;if(!m&&ui)ren();codeBusy=0;return}
+if(L.reward.pet){const m=await cdPet(L.reward.pet,hh,L.reward.one,msg);msg.textContent=m;if(!m&&ui)ren();codeBusy=0;return}
 const rw=L.reward,R={gold:rw.gold||0,st:rw.st||0,pot:rw.pot||0,pot2:rw.pot2||0,bfp:rw.bfp||0};if(R.bfp&&((P.pot||0)+R.pot>99||(P.bfp||0)+R.bfp>99)){msg.textContent='⚠️ 포션 칸이 모자라요. 체력 포션 '+(99-R.pot)+'개, 강화 물약 '+(99-R.bfp)+'개 이하일 때 다시 입력해 주세요. (코드는 아직 쓰지 않았어요)';codeBusy=0;return}P.bfp=(P.bfp||0)+R.bfp;P.gold+=R.gold;P.st+=R.st;P.pot=Math.min(99,P.pot+R.pot+R.pot2);P.codes.used.push(hh);P.codes.log.unshift({c:'코드',r:R,at:Date.now()});P.codes.log=P.codes.log.slice(0,30);save();
 const t=[R.gold&&'💰'+R.gold.toLocaleString(),R.st&&'💎'+R.st,R.bfp&&'💪'+R.bfp,(R.pot+R.pot2)&&'🧪'+(R.pot+R.pot2)].filter(Boolean).join(' · ');ren();setTimeout(()=>{const m=$('cdm');if(m)m.textContent='🎁 보상 지급 완료! '+t},0);toast('🎁 코드 보상: '+t,'#ffd34d');snd(784,.3,'triangle',.08)}finally{codeBusy=0}return}
 codeBusy=1;msg.textContent='⏳ 확인 중...';try{const r=await fetch(CODE_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:c,player:pidGet(),nick:P.nick||''})});const j=await r.json();
@@ -2737,7 +2738,7 @@ const NOTES=[
  ['🃏','운명술사','카드를 던지고, 뽑고, 다섯 장을 펼쳐 싸워요. 같은 문양이나 좋은 족보가 나올수록 피해가 커져요'],
  ['🎫','직업을 바꾸려면','상점의 직업 변경권을 산 뒤 가방 → ✨ 스킬에서 바꿀 수 있어요']]},
  {h:'🎁 펫 코드',items:[
- ['🐣','코드로 펫을 받을 수 있어요','설정 → 🎁 코드 입력에 펫 코드를 넣으면 알에서 깨어나요. 계정마다 한 번만 쓸 수 있어요']]},
+ ['🐣','코드로 펫을 받을 수 있어요','설정 → 🎁 코드 입력에 펫 코드를 넣으면 알에서 깨어나요. 이번 코드는 딱 한 명만 쓸 수 있어요']]},
  {h:'🌐 온라인 연결 수정',items:[
  ['🔄','자동으로 다시 연결','접속할 때 온라인 연결에 실패해도 새로고침 없이 연결될 때까지 계속 다시 시도해요'],
  ['👋','입장·퇴장 알림 수정','아무도 안 나갔는데 입장, 퇴장 알림이 계속 뜨던 문제를 고쳤어요. 연결이 잠깐 끊긴 건 알리지 않아요']]},
@@ -4602,6 +4603,8 @@ function rr(){try{ren()}catch(e){}}
 window.fbRev=async function(){FB.rvMsg='';try{var q=await db.collection('review').get();FB.rv=q.docs.map(function(d){var x=d.data();return{id:d.id,n:x.n,lv:x.lv,g:x.g,st:x.st}})}catch(e){FB.rv=null;FB.rvMsg=(e&&e.code)==='permission-denied'?'Firebase 관리자로 등록된 계정이 아니에요':'불러오기 실패 ('+((e&&e.code)||'오류')+')'}rr()};
 /* v181: 펫 최초 발견자. 규칙: petFirst/{펫} 은 처음 한 번만 쓰기, 고치기·지우기 불가 */
 window.fbPet=async function(k,n){if(!db||!FB.user)return'';var ref=db.collection('petFirst').doc(k),d=await ref.get();if(!d.exists&&n){try{await ref.set({n:n,u:FB.user.uid,t:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){}d=await ref.get()}return d.exists?String(d.data().n||''):''};
+/* v188: 한 명만 쓰는 코드. petFirst/{코드 자리}에 처음 적은 계정만 'ok' */
+window.fbOne=async function(k,n){if(!db||!FB.user)return'login';var ref=db.collection('petFirst').doc(k),d=await ref.get();if(!d.exists){try{await ref.set({n:n,u:FB.user.uid,t:firebase.firestore.FieldValue.serverTimestamp()})}catch(e){}d=await ref.get()}return!d.exists?'no':d.data().u===FB.user.uid?'ok':'taken'};
 window.fbRvOk=async function(id){if(!confirm('이 기록을 그대로 승인할까요?'))return;try{var r=await db.collection('review').doc(id).get();if(!r.exists)throw{code:'없음'};var x=r.data();await db.collection('users').doc(id).set({s:x.s,g:x.g,st:x.st,lv:x.lv,t:firebase.firestore.FieldValue.serverTimestamp(),v:0,n:String(x.n||'')});await db.collection('review').doc(id).delete();toast('✅ 승인했어요','#8f8')}catch(e){FB.rvMsg='승인 실패 ('+((e&&e.code)||'오류')+')'}fbRev()};
 window.fbRvNo=async function(id){if(!confirm('이 기록을 거절할까요? 그 유저는 처음부터 다시 옮겨야 해요.'))return;try{await db.collection('review').doc(id).delete();toast('거절했어요','#ffb3b3')}catch(e){FB.rvMsg='거절 실패 ('+((e&&e.code)||'오류')+')'}fbRev()};
 function start(){if(!LIVE){FB.ok=1;FB.st='test';box();return}
