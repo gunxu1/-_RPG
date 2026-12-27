@@ -50,7 +50,7 @@ r('const on=ptWR()<=0;cx.save();cx.translate(p.x-cam.x,p.y-cam.y)','const on=ptW
 r("cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)","if(!D3DM){cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)")
 r("cx.stroke();cx.restore();\n const L=dumTxt(m)","cx.stroke();cx.restore()}\n const L=dumTxt(m)")
 # 펫
-r("const S=PB,X=S.x-cam.x,Y=S.y-cam.y;if(X<-90","const S=PB,X=S.x-cam.x,Y=S.y-cam.y;if(D3S>0){const A=S.at&&S.at.k===id?ptPose(S.at):null;D3P.push({id:'pme',k:id,sh:ptS().sh&&ptS().sh.includes&&ptS().sh.includes(id)?1:0,x:S.x+(A?A.x:0),y:S.y+(A?A.y:0),lift:A?A.h:0,atk:A?.5:0,spin:A&&A.spin?1:0,mv:!A&&S.st==='walk',hap:S.st==='happy',f:S.f,home:1,nm:PTD[id][0]});return}if(X<-90")
+r("const S=PB,X=S.x-cam.x,Y=S.y-cam.y;if(X<-90","const S=PB,X=S.x-cam.x,Y=S.y-cam.y;if(D3S>0){const A=S.at&&S.at.k===id?ptPose(S.at):null;D3P.push({id:'pme',k:id,sh:ptShn(id)?1:0,x:S.x+(A?A.x:0),y:S.y+(A?A.y:0),lift:A?A.h:0,atk:A?.5:0,spin:A&&A.spin?1:0,mv:!A&&S.st==='walk',hap:S.st==='happy',f:S.f,home:1,nm:PTD[id][0]});return}if(X<-90")
 r("PTON>=(LFX?4:12))return;PTON++;","PTON>=(LFX?4:12))return;PTON++;if(D3S>0){D3P.push({id:'p'+id,k,sh:q.ps===1?1:0,x:S.x,y:S.y,mv:S.mv,f:S.f,home:1,nm:PTD[k][0]});return}")
 # ---- 이펙트·소리 연결 ----
 r("function atkFx(g,t){","function atkFx(g,t){d3Swing(g,t);if(D3S===2&&g<6)return;")
@@ -59,12 +59,31 @@ r("dumRec(m,d,c);hitFx(m);snd(c?420:220,.07,'sawtooth');","dumRec(m,d,c);hitFx(m
 r("if(d>P.tt.md)P.tt.md=d;snd(c?420:220,.07,'sawtooth');","if(d>P.tt.md)P.tt.md=d;d3Hit(m,d,c);")
 a=s.index("function snd(f,d,t,v){if(MUTE");b=s.index('\n',a);s=s[:a]+s[b+1:]
 r("try{mxBoot()}catch(e){console.error(e)}requestAnimationFrame(loop)}","try{mxBoot()}catch(e){console.error(e)}try{d3Boot()}catch(e){console.error(e)}requestAnimationFrame(loop)}")
+# 펫 방 · 부화 · 뽑기
+r("function prDraw(){let w=VW*ZOOM,h=VH*ZOOM;","function prDraw(){if(D3S===2)try{if(d3Room())return}catch(e){console.error(e)}let w=VW*ZOOM,h=VH*ZOOM;")
+r("}cx.restore();w=w0;h=h0;\n cx.textAlign='center';cx.textBaseline='middle';{const nm=S.on","}cx.restore();prTxt(w0,h0)}\nfunction prTxt(w,h){const S=PR;cx.textAlign='center';cx.textBaseline='middle';{const nm=S.on")
+r("if(!CIN)(PR.on?prDraw():draw())","if(!d3Busy())(PR.on?prDraw():draw())")
+r(" if(!H.bg||H.bw!==W0||H.bh!==Q0){"," if(!(D3S===2&&d3Hat(H,cv,W0,Q0,t,C))){if(!H.bg||H.bw!==W0||H.bh!==Q0){")
+k=s.index("function ptHat()");e=s.index(" /* 소리: 시간표 */",k);s=s[:e]+" }"+s[e:]
+i=s.index("  if(t>5){const wide=W>640");e=s.index("\n",i);T9=s[i:e];s=s[:i]+"  cn9T(c,t,W,H);"+s[e:]
+k=s.index("function cn9(c,t,W,H,it,S)");s=s[:k]+"function cn9T(c,t,W,H){const X=W/2,Y=H/2;"+T9.strip()+"}\n"+s[k:]
+r("cx=c;M.f(c,t,k.width/u,k.height/u,it,S)}","cx=c;d3Cin(g,c,k,t,k.width/u,k.height/u,it,S)||M.f(c,t,k.width/u,k.height/u,it,S)}")
+r("const S={lo:LFX,eq,cls:P.cls},J=[()=>cnSp(it.t,it.g),","const S={lo:LFX,eq,cls:P.cls};if(D3S===2){setTimeout(()=>{D3CN=1;D3.cineWarm(g,d3CiS(it,S,0))},260);return S}const J=[()=>cnSp(it.t,it.g),")
+r("g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';","g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';d3Pl(it,top);")
+r("탭하여 닫기</p>';gcok=1;","탭하여 닫기</p>';d3PlO();gcok=1;")
+r("#gc button{pointer-events:auto}","#gc button{pointer-events:auto}#gc .g3c{position:absolute;inset:0;width:100%;height:100%}#gc.g3>:not(.g3c){position:relative}#gc.g3{justify-content:flex-end;padding:0 10px calc(5vh + env(safe-area-inset-bottom,0px));box-sizing:border-box}#gc.g3.g10{display:grid!important;grid-template-columns:1fr 1fr;align-content:end;justify-items:center;gap:4px 6px}#gc.g3.g10>:not(.rv):not(.g3c){grid-column:1/3}#gc.g3.g10 .rv[style*=\"34px\"]{grid-column:1/3;width:auto;font-size:24px!important;padding:2px 16px}#gc.g3.g10 .rv:not([style*=\"34px\"]){margin:0;width:100%;box-sizing:border-box;padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden}#gc.g3 .rv{padding:3px 14px;border-radius:12px;background:#120c30b8;font-size:16px}#gc.g3 p{margin:4px 0;text-shadow:0 1px 4px #000}@media (min-aspect-ratio:1/1){#gc.g3{justify-content:center;padding:6px 3vw 6px 51vw}#gc.g3.g10{align-content:center}}")
 # 설정
 k=s.index("let h='<h3 style=\"margin:6px 0\">⚙️ 설정</h3>");e=s.index("<div class=sbox><b>🔊 소리</b>",k)
 s=s[:e]+"<div class=sbox><b>🧊 3D 화면</b><div class=srow><span>3D로 보기</span><button onclick=\"d3Set('+(D3EN&&D3S>0?0:1)+')\">'+(D3S>0?'켜짐':'꺼짐')+'</button></div><div class=srow><span>3D 화질</span>'+[['낮음',0],['보통',1],['높음',2]].map(q=>'<button onclick=\"d3Qset('+q[1]+')\"'+(D3QF.q===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div></div>"+s[e:]
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
 {day:'2026-12-28',until:'2026-12-28',v:'v194',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'🐣 펫과 뽑기도 3D예요',items:[
+ ['🥚','부화소와 이별의 언덕','방 안을 3D로 새로 만들었어요. 마을에 있는 두 건물도 다시 지었어요'],
+ ['🐣','부화 장면','펫 6마리마다 다른 3D 무대에서 알이 깨져요. 이로치는 무지개빛이 나와요'],
+ ['🎁','뽑기','보물 상자가 열리고 나온 장비가 3D로 떠올라요. 7·8·9등급 연출도 3D예요'],
+ ['🐾','펫 모습','2D 펫과 같은 얼굴, 색, 무늬로 다시 만들었어요'],
+ ['✨','그림 마감','캐릭터, 몬스터, 보스, 나무, 집에 외곽선을 넣고 색과 모양을 다듬었어요']]},
  {h:'🧊 화면이 3D로 바뀌었어요',items:[
  ['🏘️','마을과 사냥터','마을, 사냥터 10곳, 던전 15곳, 캐릭터, 몬스터, 펫이 모두 3D예요'],
  ['⚔️','싸움','휘두르는 궤적, 마법진, 빛기둥이 나오고 아래쪽에 연타 수와 총 피해가 보여요'],
