@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=208');r('var MY=194','var MY=208')
+r('JGV=194','JGV=210');r('var MY=194','var MY=210')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -158,7 +158,7 @@ body.tfon #toast{top:auto;bottom:46%}
 #tfban{position:absolute;left:50%;top:29%;translate:-50% 0;width:max-content;max-width:88%;display:flex;flex-direction:column;align-items:center;pointer-events:none;padding:10px 28px 12px;background:var(--pp);border:4px solid var(--wd);border-radius:24px;animation:tfb 2s both;text-align:center}#tfban b{font-size:26px;font-weight:400}#tfban.w{background:#ffdf7a}#tfban.l{background:#d9cfc4}#tfban:empty{display:none}@keyframes tfb{0%{opacity:0;transform:scale(.6)}10%{transform:scale(1.06);opacity:1}16%,82%{opacity:1;transform:none}100%{opacity:0}}@media(prefers-reduced-motion:reduce){@keyframes tfb{0%,80%{opacity:1}100%{opacity:0}}}
 #tfmo{display:none;position:absolute;inset:0;z-index:5;background:#3b2416a6;align-items:center;justify-content:center;padding:12px}
 .tfm{width:min(480px,100%);max-height:100%;overflow:auto;background:var(--pp);border:5px solid var(--wd);border-radius:26px;padding:18px;text-align:center;display:flex;flex-direction:column;gap:12px;touch-action:pan-y}.tfm h2{margin:0;font-size:27px;font-weight:400;color:var(--or)}.tfm p{margin:0}.tfm small{color:#7d6248}.tfm .tfrow{display:flex;gap:8px}.tfm .tfrow.col{flex-direction:column}#tfw .tfm .tfrow button{flex:1;min-height:48px}.tfsc{overflow:auto;text-align:left;max-height:58vh;touch-action:pan-y}.tfsc ol{margin:0;padding-left:22px}.tfsc li{margin-bottom:8px}.tfsc li b{color:var(--or);font-weight:400}.tfl{padding:10px 0;border-bottom:2px dotted #d3b88c}.tfl b{font-weight:400}.tfl>b{display:flex;align-items:center;gap:8px;margin-bottom:4px;font-size:16px}.tfl small span{filter:brightness(.72)}.itl{display:flex;align-items:center;gap:10px}.itl>div{flex:1}#tfw .itl>.im{width:48px;height:48px;border-radius:12px}.itl .rc{display:flex;gap:3px}#tfw .itl .rc .im{width:28px;height:28px}.tfsc table{width:100%;border-collapse:collapse}.tfsc th{font-weight:400;filter:brightness(.75)}.tfsc td,.tfsc th{padding:6px 2px;text-align:center;border-bottom:2px dotted #d3b88c}.tfrk{display:flex;flex-direction:column;gap:4px;text-align:left}.tfrk div{display:flex;align-items:center;gap:8px;padding:3px 10px;border-radius:12px;background:#f3e2bd}.tfrk .me{background:#ffdf7a}.tfrk b{width:16px;font-weight:400}.tfrk span{width:84px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tfrk i{display:flex;flex-wrap:wrap}.tfrk img{width:30px;height:30px}
-@media(orientation:portrait){#tfpl{left:6px;right:6px;top:calc(56px + env(safe-area-inset-top,0px));display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}#tfw #tfpl button{gap:4px;height:44px;min-width:0;background:var(--pp);border-radius:22px;padding:0 6px 0 1px;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:0;line-height:1.1}#tfpl .av{grid-row:1/3}#tfpl .nm{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;align-self:end;text-align:left}#tfw #tfpl b{background:none;padding:0;font-size:16px;align-self:start}#tfw #tfpl .me{background:#ffdf7a}
+@media(orientation:portrait){#tfpl{left:6px;right:6px;top:calc(56px + env(safe-area-inset-top,0px));display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:5px}#tfw #tfpl button{gap:4px;height:44px;min-width:0;background:var(--pp);border-radius:22px;padding:0 6px 0 1px;display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:0;line-height:1.1}#tfpl .av{grid-row:1/3}#tfpl .nm{font-size:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;align-self:end;text-align:left}#tfw #tfpl b{background:none;padding:0;font-size:16px;align-self:start}#tfw #tfpl .me{background:#ffdf7a}
 #tftr{left:6px;right:6px;top:calc(104px + env(safe-area-inset-top,0px));gap:5px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}#tfw #tftr button{flex:none;gap:2px;min-height:36px;background:var(--pp);border-radius:19px;padding:0 9px 0 1px}#tftr button .nm{display:none}#tftr .l1 .nm,#tftr .l2 .nm{display:inline;font-size:13px}#tfin{left:8px;top:calc(146px + env(safe-area-inset-top,0px))}
 #tfw #tfbt .sh>button{height:122px}#tfbt .sh>button>img{left:0;top:18px;width:100%;height:76px}#tfbt .ts em{display:none}#tfbt .ts{font-size:16px}#tfbt .ft{height:28px}}
 @media(orientation:landscape){#tftop .mn{justify-self:start}#tfpl{flex-direction:column;gap:7px;right:calc(8px + env(safe-area-inset-right,0px));top:calc(62px + env(safe-area-inset-top,0px));width:170px}#tfw #tfpl button{justify-content:flex-start;background:var(--pp);border-radius:23px;padding:0 12px 0 1px}#tfpl .nm{flex:1;text-align:left;font-size:13.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tfw #tfpl b{background:none;padding:0;font-size:17px}#tfw #tfpl .me{background:#ffdf7a}#tftr{flex-direction:column;gap:3px;left:calc(8px + env(safe-area-inset-left,0px));top:calc(62px + env(safe-area-inset-top,0px));width:130px}#tfw #tftr button{gap:7px;text-align:left;height:38px;background:var(--pp);border-radius:19px;padding:0 10px 0 1px}#tftr .nm{flex:1}#tfin{left:calc(146px + env(safe-area-inset-left,0px));top:calc(62px + env(safe-area-inset-top,0px))}
@@ -166,14 +166,14 @@ body.tfon #toast{top:auto;bottom:46%}
 @media(orientation:landscape) and (max-height:570px){#tftop .mn{width:42px;height:36px}#tftop button.st,#tftop .sg{height:36px}#tfpl{top:46px;left:calc(8px + env(safe-area-inset-left,0px));right:auto;width:112px;gap:3px}#tfw #tfpl button{height:32px}#tfpl .nm{display:none}#tfpl .av{width:31px;height:31px;padding:3px}#tftr{top:190px;width:112px;gap:2px;max-height:calc(100vh - 194px);overflow-y:auto;scrollbar-width:none;touch-action:pan-y}#tfw #tftr button{height:30px;flex:none;gap:4px}#tfw #tftr .hx{width:28px;height:28px}#tftr .nm{font-size:13px}
 #tfbt{left:auto;right:0;top:44px;width:calc(168px + env(safe-area-inset-right,0px));transform:none;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:5px;padding-top:5px;border-width:3px 0 0 3px;border-radius:16px 0 0 0}#tfbt .hd{flex-direction:row;gap:5px}#tfbt .gd{min-width:0;flex:1;height:36px;gap:4px}#tfbt .gd b{font-size:20px}#tfw #tfbt .gd .co{width:20px;height:20px}#tfw #tfbt .rr{height:36px;padding:0 7px}#tfbt .rr b{display:none}#tfbt .rr .g{display:block}#tfbt .sh{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(3,minmax(0,1fr));gap:5px}#tfw #tfbt .sh>button{height:auto;min-height:0}#tfbt .sh>button>img{height:calc(100% - 22px);top:1px;width:56%;right:22px}#tfbt .ts em{display:none}#tfbt .ts{font-size:15px}#tfbt .ft{height:23px}#tfbt .up{bottom:26px;left:4px;font-size:14px;padding:0 6px}#tfbt .vw{grid-column:1;grid-row:1/3}#tfin{left:126px;top:44px;max-height:calc(100vh - 54px);overflow:auto}.tfm{padding:10px 14px;gap:8px}.tfm h2{font-size:20px}.tfsc{max-height:48vh}#tfban{top:22%}#tfban b{font-size:21px}}
 #tfw .tfrow .fr,#tfw .tfrow .pri{font-size:17px;min-height:52px}#tfw .fr{background:#3f8ac8;border-color:#1f5a8e;color:#fff;box-shadow:inset 0 -4px 0 #2f72aa;min-height:52px;font-size:19px}.tfcd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#tfci{min-width:0;height:54px;border:3px solid var(--wd);border-radius:14px;background:#fff;color:var(--ink);font:28px JGF,sans-serif;letter-spacing:8px;text-align:center;user-select:text;-webkit-user-select:text;touch-action:auto}#tfci::placeholder{color:#cbb594}.tfm .er{color:#c0301c}
-.tfco{display:flex;align-items:center;justify-content:center;gap:14px}.tfco b{font-size:46px;letter-spacing:8px;line-height:1;font-weight:400}.tfst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tfst>div{background:var(--pp2);border:2px solid var(--wd);border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:14px}.tfst .no{background:none;border-style:dashed;color:#9a7d5c}.tfst img,.tfst i{width:54px;height:54px;object-fit:contain}.tfst span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tfw .tfm button:disabled{opacity:.55}#tfw #tftop button.ok{background:var(--gr);border-color:#2f6a1d;box-shadow:none}#tfpl .off{opacity:.6}
+.tfco{display:flex;align-items:center;justify-content:center;gap:14px}.tfco b{font-size:46px;letter-spacing:8px;line-height:1;font-weight:400}.tfst{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:7px}.tfst.n2{padding:0 12%}#tfw .tfst button{width:calc(100% - 8px);min-height:44px;padding:0 2px;font-size:14px;margin-top:4px;background:var(--gr);border-color:#2f6a1d;color:#fff;box-shadow:none}#tfw .tfst button.rm{background:#fff;border-color:#b9563f;color:#b03a22}.tfst>div>:last-child{margin-top:auto}#tfw .tfm .pri small{color:#fff;margin-left:6px}.lh{display:flex;flex-direction:column;gap:12px;min-width:0}.tfsz{display:grid;grid-template-columns:2fr 3fr 4fr;gap:6px}#tfw .tfsz button{min-height:46px;padding:0 4px;font-size:16px;background:var(--pp2);box-shadow:none}#tfw .tfsz .on{background:#3f8ac8;border-color:#1f5a8e;color:#fff}.tfst>div{background:var(--pp2);border:2px solid var(--wd);border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;font-size:14px}.tfst .no{background:none;border-style:dashed;color:#9a7d5c}.tfst img,.tfst i{width:54px;height:54px;object-fit:contain}.tfst span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#tfw .tfm button:disabled{opacity:.55}#tfw #tftop button.ok{background:var(--gr);border-color:#2f6a1d;box-shadow:none}#tfpl .off{opacity:.6}
 .tfm *{touch-action:pan-y}#tfw .tfm button{touch-action:manipulation}#tfw .tfm #tfci{touch-action:auto}#tfw #tftr *{touch-action:pan-x pan-y}
 .tfcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}#tfw .tfcs button{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 7px 10px;border:3px solid #6a4fb0;border-radius:18px;background:linear-gradient(#fff,#ece2ff);box-shadow:inset 0 -5px 0 #c9b6f2;animation:tfcd .45s var(--d) backwards cubic-bezier(.2,1.5,.5,1)}#tfw .tfcs .now{border-color:#c8861c;background:linear-gradient(#fff,#ffeeb8);box-shadow:inset 0 -5px 0 #f2cf72}.tfcs i{width:56px;height:56px;border-radius:50%;background:#6a4fb0;color:#fff;display:grid;place-items:center;font-size:32px}.tfcs .now i{background:#d8901c}.tfcs b{font-size:17px;line-height:1.15;font-weight:400}.tfcs span{font-size:14px;line-height:1.35;flex:1}#tfw .tfcs small{margin:0;font-size:12px;opacity:.75}@keyframes tfcd{from{transform:translateY(40px) rotateY(90deg);opacity:0}}
 #tfw #tftr button.cd{flex:none}#tftr .cd span,#tfin .cdi{width:32px;height:32px;border-radius:10px;border:2px solid #fff;background:#6a4fb0;color:#fff;display:grid;place-items:center;font-size:19px}#tfw #tftop button.see{background:#6a4fb0;border-color:#3f2c78;color:#fff;box-shadow:none;font-size:15px}
 #tfw .lb{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px}#tfw .lb small{margin:0;opacity:.75}#tfw .lb .g{color:#e0961a;font-size:20px}.tflb{display:flex;flex-direction:column;gap:4px;max-height:min(420px,52vh);overflow:auto}.tflb>div{display:grid;grid-template-columns:30px minmax(0,1fr) auto 46px;gap:8px;align-items:center;padding:7px 12px;border-radius:12px;background:var(--pp2);text-align:left}.tflb b{font-weight:400;text-align:center}.tflb span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tflb em{font-style:normal;color:var(--or);font-size:17px}#tfw .tflb small{margin:0;text-align:right}.tflb .me{box-shadow:inset 0 0 0 3px #e8a020}.tflb .t1 b,.tflb .t2 b,.tflb .t3 b{border-radius:50%;width:28px;height:28px;line-height:28px;color:#fff;background:#e0961a}.tflb .t2 b{background:#8c97a8}.tflb .t3 b{background:#b0703a}.tflb hr{width:100%;border:0;border-top:2px dashed var(--wd);margin:4px 0}
 @media(orientation:landscape) and (max-height:570px){.tfcs i{width:40px;height:40px;font-size:24px}#tfw .tfcs button{padding:8px 7px;gap:4px}.tflb{max-height:180px}}@media(prefers-reduced-motion:reduce){#tfw .tfcs button{animation:none}}
 .tfrl{display:flex;flex-direction:column;gap:6px;max-height:168px;overflow:auto}.tfrl p{margin:6px 0}#tfw .tfrl button{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;text-align:left;min-height:48px;flex:none;padding:0 14px}.tfrl span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.tfrl small{margin:0}
-#ln .lgo.lgf{margin-top:14px;box-shadow:none;background:linear-gradient(#7cc4ee,#3a7fb8);border-color:#d3efff;color:#06243a}@media(orientation:landscape) and (max-height:570px){#ln .lgo.lgf{margin-top:9px}.tfst img,.tfst i{width:38px;height:38px}.tfco b{font-size:34px}}
+#ln .lgo.lgf{margin-top:14px;box-shadow:none;background:linear-gradient(#7cc4ee,#3a7fb8);border-color:#d3efff;color:#06243a}@media(orientation:landscape) and (max-height:570px){#ln .lgo.lgf{margin-top:9px}.tfst img,.tfst i{width:44px;height:44px}.tfm.lo2{width:min(760px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:18px;align-items:center}.lh{gap:9px}.tfco b{font-size:34px}}
 /* v165: 초보자 안내 */
 """)
 r('<button onclick="op(7)">⚙️<small>설정</small></button></div>','<button onclick="op(7)">⚙️<small>설정</small></button><button id="mnb" onclick="mnTog()">☰<small>메뉴</small></button></div>')
@@ -214,129 +214,66 @@ r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cn
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
-{day:'2026-12-28',until:'2026-12-28',v:'v208',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'👑 획득 장면을 더 다듬었어요',items:[
-  ['👑','전설','왕을 베는 장면으로 돌아왔어요. 밤의 왕좌실에서 스쳐 지나가며 한 번에 베어요'],
-  ['⛓️','종결','장비가 월식 앞까지 떠올라 번개를 모은 뒤 끊김 없이 내리꽂혀요']]},
- {h:'🗺️ 맵과 날씨를 고쳤어요',items:[
-  ['🌤️','낮과 밤','너무 빨리 바뀌던 낮과 밤이 이제 5분마다 바뀌어요'],
-  ['🏘️','2D 로비와 훈련장','겹치고 비어 있던 건물, 길, 나무를 넓어진 맵에 맞게 다시 놓았어요'],
-  ['🌲','2D 사냥터','넓어진 만큼 눈밭과 장식을 채웠어요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v207',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'🌟 획득 장면을 전부 새로 만들었어요',items:[
-  ['🔨','전설','하늘 대장간에서 빛의 망치가 장비를 완성해요'],
-  ['⛓️','종결','붉은 달 아래에서 사슬이 끊어지고 봉인이 풀려요'],
-  ['👁️','레전드종결','세라핌이 내려오면 조이스틱으로 계단을 올라가 직접 얻어요. PC는 WASD나 방향키로 움직여요']]},
- {h:'⚔️ 펫 대격돌의 새 이름: 패왕의 전장',items:[
-  ['⚔️','새 이름','펫 대격돌이 패왕의 전장으로 바뀌었어요'],
-  ['🏠','끝나면 첫 창으로','한 판이 끝나면 마을로 나가지 않고 패왕의 전장 첫 창으로 돌아가요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v206',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'🃏 펫 대격돌이 더 재밌어졌어요',items:[
-  ['🃏','랜덤 카드','2, 4, 6, 8라운드에 카드 3장 중 하나를 골라요. 모두 18가지예요'],
-  ['👀','다른 판 구경','내 전투가 먼저 끝나면 다른 판을 볼 수 있어요. 탈락한 뒤에도 끝까지 구경할 수 있어요'],
-  ['🏆','승수 순위','1등을 하면 1승이 올라가고, 펫 대격돌 첫 창에서 순위를 볼 수 있어요']]},
- {h:'🎲 분위기도 바뀌었어요',items:[
-  ['🎲','보드게임 시점','테이블에 앉아 판을 보는 것처럼 비스듬하게 보여요'],
-  ['🎵','전용 음악','펫 대격돌에서는 새로 만든 음악이 나와요'],
-  ['📜','놀이 방법 창','휴대폰에서 아래로 안 내려가던 문제를 고쳤어요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v205',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'⚔️ 펫 대격돌을 친구와 함께',items:[
-  ['👫','친구와 하기','최대 4명이 함께 겨뤄요. 빈 자리는 컴퓨터가 채워요'],
-  ['🔓','공개 방, 비공개 방','공개 방은 방 목록에 떠서 누구나 들어와요. 비공개 방은 코드 4자리를 아는 사람만 들어와요'],
-  ['🚪','들어가는 곳이 바뀌었어요','첫 화면의 모험 시작 아래, 그리고 마을의 작은 그루터기 경기장에서 열어요. 메뉴의 단추는 없앴어요']]},
- {h:'🚶 다른 유저가 부드럽게 걸어요',items:[
-  ['🚶','끊김 수정','다른 유저가 뚝뚝 끊겨 보이던 문제를 고쳤어요. 이름표, 칭호, 말풍선, 펫도 함께 부드럽게 따라가요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v204',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'⚔️ 펫 대격돌 판이 넓어졌어요',items:[
-  ['🏟️','칸이 3배로','내 자리가 15칸에서 48칸으로 늘었어요. 펫을 넓게 벌려 놓을 수 있어요'],
-  ['🤝','단짝 표시는 켜진 것만','힘이 생긴 단짝만 보여서 화면이 덜 복잡해요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v203',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'⚔️ 펫 대격돌이 간단해졌어요',items:[
-  ['⭐','2마리면 바로 합성','같은 펫 2마리만 모으면 저절로 합쳐져요. 합쳐지는 카드에는 합성! 표시가 붙어요'],
-  ['🃏','카드 3장에서 골라요','한 장을 사면 카드가 모두 새로 나와요. 펫 값은 5~13골드로 올랐어요'],
-  ['🏟️','큰 판, 큰 펫','칸 수를 줄이고 판과 펫을 크게 키웠어요'],
-  ['⏱️','짧은 한 판','4명이 하트 10개로 겨뤄요. 경험치, 이자, 아이템, 선물은 없앴어요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v202',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'⚔️ 펫 대격돌 화면을 새로 만들었어요',items:[
-  ['🎨','새 화면','나무 간판과 종이 카드로 상점, 참가자, 라운드 표시를 모두 다시 만들었어요'],
-  ['🗡️','아이템 그림','재료 6개와 완성품 21개에 그림이 생겼어요'],
-  ['🏟️','새 놀이터','그루터기 발판 위에서 싸워요. 펫과 체력이 더 잘 보여요'],
-  ['🎁','이름 정리','시너지는 단짝, 증강은 마을 선물로 바꾸고 아이템 이름도 새로 지었어요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v201',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'⚔️ 새 콘텐츠: 펫 대격돌',items:[
-  ['⚔️','펫으로 싸우는 전략 게임','메뉴의 대격돌에서 열어요. 펫을 사서 판에 놓으면 알아서 싸우고, 8명 중 마지막까지 남으면 1등이에요. 상대 7명은 컴퓨터예요'],
-  ['⭐','모으고 합치기','같은 펫 3마리를 모으면 ★★, ★★ 3마리면 ★★★이 돼요. 펫은 30가지예요'],
-  ['🤝','시너지','같은 종이나 같은 역할이 2·3·5마리 모이면 힘이 생겨요'],
-  ['🎁','아이템과 증강','재료 두 개를 합쳐 아이템 21가지를 만들고, 세 번 증강을 골라요'],
-  ['ℹ️','시험판이에요','보상은 아직 없고, 내 레벨·골드·장비는 바뀌지 않아요']]},
- {h:'🌦️ 날씨가 구역마다 정해졌어요',items:[
-  ['🌧️','비는 폭포와 호수에만','설산에는 눈이 내리고, 다른 곳은 늘 맑아요']]}]},
-{day:'2026-12-28',until:'2026-12-28',v:'v200',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
- {h:'🧑 내 캐릭터가 새 모습이 됐어요',items:[
-  ['🧑','새 3D 캐릭터','2D의 갈색 머리 주인공을 3D로 새로 만들었어요. 모든 직업이 같은 얼굴이고, 옷 색은 직업마다 달라요']]},
- {h:'🎬 때리는 맛을 새로 만들었어요',items:[
- ['💥','타격감','닿는 순간 잠깐 멈추고, 몬스터가 하얗게 번쩍이며 밀려나요. 불꽃 조각과 피해 숫자도 새로 만들었어요'],
- ['🧣','캐릭터 동작','휘두르기 전에 움츠리고 끝나면 몸이 더 넘어가요. 흔들리는 목도리도 생겼어요'],
- ['🏹','쏘는 스킬','손에 빛이 모이고, 쏘는 순간 불꽃이 터지고, 주황색 꼬리가 남아요'],
- ['🌙','낮과 밤, 비와 눈','하늘빛이 바뀌고 밤에는 등불이 켜져요. 비, 눈, 바람도 있어요'],
- ['🔊','소리와 진동','타격음에 묵직한 저음이 깔리고, 휴대폰이 울려요'],
- ['⚙️','하나씩 바꾸기','설정의 연출에서 25가지를 끄고 켜고 세기를 바꿀 수 있어요. 어지러우면 흔들림 줄이기를 켜 주세요']]},
- {h:'📱 휴대폰 메뉴가 간단해졌어요',items:[
- ['☰','오른쪽 메뉴 접기','평소에는 메뉴와 가방만 보여요. ☰를 누르면 모두 펼쳐지고, 하나를 고르면 저절로 접혀요'],
- ['🪟','넓어진 창','가방, 상점, 설정 같은 창의 위쪽 메뉴를 한 줄로 줄였어요. 닫기 단추는 내려도 항상 보여요'],
- ['📖','새 몬스터 도감','사냥터별로 나눠서 3D 몬스터 그림이 나와요. 못 만난 몬스터는 그림자로 보여요'],
- ['🐊','대형 악어 수정','다리와 꼬리만 보이던 대형 악어를 새로 만들었어요']]},
- {h:'⚔️ 공격 동작이 커졌어요',items:[
- ['🗡️','온몸으로 휘둘러요','검, 도끼, 망치를 휘두를 때 몸을 비틀고 파고들어요. 세 번째 검은 한 바퀴 돌며 베고, 망치는 뛰어올라 내려찍어요. 달리면서도 때려요'],
- ['👾','몬스터도 덤벼들어요','몸을 움츠렸다가 뛰어들어 때리고, 맞으면 뒤로 젖혀져요'],
- ['🎬','전설 이상 연출 소리','뽑기에서 전설, 종결, 레전드종결 연출 소리가 나요']]},
- {h:'🐾 펫이 자유롭게 다녀요',items:[
- ['🐾','옆자리 고정이 없어졌어요','펫이 내 둘레를 돌아다니다 쉬고, 내가 걸으면 뒤나 옆으로 따라와요. 멀어지면 뛰어와요'],
- ['🏡','펫 방과 다른 유저의 펫','부화소에서도 돌아다니고, 다른 유저의 펫도 똑같이 움직여요']]},
- {h:'✨ 장비가 빛나요',items:[
- ['✨','투구·갑옷·신발의 빛','등급이 높을수록 밝게 빛나고 빛줄기가 훑고 지나가요. 신화부터는 등 뒤에 빛무리도 생겨요. +5, +10 강화는 더 밝아요'],
- ['⚔️','무기 소리','검, 도끼, 망치를 휘두르는 소리를 새로 바꿨어요. 무기마다 소리가 달라요'],
- ['🎁','뽑기 소리','상자가 덜컹거리는 소리, 열리는 소리, 장비가 나오는 소리를 넣었어요. 높은 등급은 팡파르가 울려요'],
- ['🔒','1인칭 화면 고정','고정을 켜면 공격하거나 움직일 때 화면이 저절로 돌지 않고, 내가 돌릴 때만 돌아요']]},
- {h:'⚔️ 무기와 장비가 3D로 보여요',items:[
- ['🛡️','입은 장비가 겉으로 보여요','투구, 갑옷, 신발이 등급마다 다른 모양과 색으로 보여요. 다른 유저 것도 보여요. 산타 옷과 눈의 요정 옷을 입으면 옷이 위에 보여요'],
- ['⚔️','무기 동작','검은 베기와 찌르기, 도끼는 찍기와 돌려베기, 망치는 두 손 내려찍기로 바뀌었어요. 등급별 타격 연출도 모두 3D예요. 피해와 범위, 속도는 그대로예요'],
- ['💀','종말의 지배자','해골 왕의 모습을 처음부터 새로 만들었어요. 맞는 범위와 공격은 그대로예요'],
- ['👁','1인칭이 편해졌어요','때릴 때 화면이 휙휙 돌지 않아요. 보는 쪽의 적을 먼저 때리고, 뒤에서 맞으면 붉은 표시가 떠요. 작은 지도는 보는 쪽이 위예요'],
- ['🎚️','1인칭 감도','설정에서 느림, 보통, 빠름을 고를 수 있어요']]},
- {h:'⚡ 스킬이 모두 3D가 됐어요',items:[
- ['⚡','스킬 31개','기본 스킬, 직업 스킬, 보스 스킬의 연출을 하나하나 입체로 새로 만들었어요. 피해와 범위, 쿨타임은 그대로예요'],
- ['🔒','1인칭 화면 고정','1인칭에서 고정 단추(PC는 L키)를 누르면 화면이 저절로 돌거나 흔들리지 않아요'],
- ['🐣','부화 건너뛰기','펫이 태어나는 장면 오른쪽 위에 건너뛰기 버튼이 생겼어요'],
- ['📏','크기','캐릭터는 더 크게, 사냥터 몬스터는 더 작게 보여요. 맞는 범위는 그대로예요']]},
- {h:'👁 1인칭 시점이 생겼어요',items:[
- ['👁','보는 방법','작은 지도 아래 단추, 설정, PC는 V키로 켜고 꺼요. 처음에는 기본 시점이에요'],
- ['👆','움직이는 방법','왼쪽 조이스틱으로 걷고 화면 오른쪽을 밀면 둘러봐요. PC는 마우스나 ← → 키로 돌려요'],
- ['🐾','펫 동작','걷기, 재롱, 신남, 응원, 잠, 공격 동작을 2D 때처럼 다시 넣었어요. 감자욱은 구르고 땅을 파요'],
- ['🎁','뽑기','10연뽑 결과창이 닫히지 않던 문제를 고쳤고, 상자가 열리는 시간을 1초 늘렸어요'],
- ['👑','던전 보스','던전 보스의 몸집이 훨씬 커졌어요. 맞는 범위와 공격 범위는 그대로예요']]},
- {h:'🐣 펫과 뽑기도 3D예요',items:[
- ['🥚','부화소와 이별의 언덕','방 안을 3D로 새로 만들었어요. 마을에 있는 두 건물도 다시 지었어요'],
- ['🐣','부화 장면','펫 6마리마다 다른 3D 무대에서 알이 깨져요. 이로치는 무지개빛이 나와요'],
- ['🎁','뽑기','보물 상자가 열리고 나온 장비가 3D로 떠올라요. 7·8·9등급 연출도 3D예요'],
- ['🐾','펫 모습','2D 펫과 같은 얼굴, 색, 무늬로 다시 만들었어요'],
- ['✨','그림 마감','캐릭터, 몬스터, 보스, 나무, 집에 외곽선을 넣고 색과 모양을 다듬었어요']]},
- {h:'🧊 화면이 3D로 바뀌었어요',items:[
- ['🏘️','마을과 사냥터','마을, 사냥터 10곳, 던전 15곳, 캐릭터, 몬스터, 펫이 모두 3D예요'],
- ['⚔️','싸움','휘두르는 궤적, 마법진, 빛기둥이 나오고 아래쪽에 연타 수와 총 피해가 보여요'],
- ['🎬','필살기','레벨 70 직업 스킬과 강한 보스 스킬을 쓰면 캐릭터 문장과 스킬 이름이 나와요'],
- ['🧭','주변 지도','오른쪽 위에 주변 길과 몬스터를 보여 주는 지도가 생겼어요']]},
+{day:'2026-12-29',until:'2026-12-31',v:'v210',lab:'',t:'🧊 3D 업데이트',pages:[
+ {h:'🧊 종결RPG가 3D가 됐어요',items:[
+  ['🖥️','2D와 3D 고르기','처음 들어오면 3D와 2D 중에 골라요. 설정에서 언제든 바꿀 수 있고, 어느 쪽이든 기록은 그대로 이어져요'],
+  ['🏘️','모든 곳이 3D','마을, 사냥터 10곳, 던전 15곳, 대장간, 부화소, 이별의 언덕까지 모두 입체로 바뀌었어요'],
+  ['🧑','캐릭터와 장비','주인공이 3D가 됐고, 입은 투구, 갑옷, 신발이 겉으로 보여요. 등급이 높을수록 밝게 빛나요'],
+  ['👁️','1인칭 시점','작은 지도 아래 단추나 PC의 V키로 바꿔요. 화면 고정(PC는 L키)을 켜면 내가 돌릴 때만 돌아요'],
+  ['⚙️','느리면 이렇게','설정의 3D 화질을 낮추거나 2D로 바꿔 주세요']]},
  {h:'🗺️ 맵이 커졌어요',items:[
- ['📐','사냥터 넓이 약 2.5배','길과 광장, 장애물도 넓어진 만큼 다시 놓았고 몬스터도 2배로 늘렸어요'],
- ['🏡','마을도 넓어졌어요','부화소, 텔레포트, 명예의 전당, 훈련장 자리가 바뀌었어요. 이름표를 보고 찾아 주세요']]},
- {h:'🔊 효과음을 새로 만들었어요',items:[
- ['💥','타격·치명타·발소리','실제로 녹음한 소리로 바뀌었어요. 땅에 따라 발소리도 달라요'],
- ['✨','스킬 소리','불, 얼음, 번개, 빛, 시간 같은 속성마다 소리가 달라요'],
- ['⚙️','화질 바꾸기','렉이 있으면 설정의 3D 화질에서 낮춰 주세요. 2D로 되돌릴 수도 있어요']]}]},
+  ['📐','사냥터 약 2.5배','사냥터가 넓어지고 몬스터도 2배로 늘었어요'],
+  ['🏡','마을 자리 변경','부화소, 텔레포트, 명예의 전당, 훈련장 자리가 바뀌었어요. 이름표를 보고 찾아 주세요'],
+  ['🌦️','날씨와 낮밤','폭포와 호수에는 비, 설산에는 눈이 내려요. 낮과 밤은 5분마다 바뀌어요'],
+  ['🎄','12월 31일까지','크리스마스 장식이 켜져 있는 동안은 모든 곳에 눈이 와요. 설정에서 끌 수 있어요']]},
+ {h:'⚔️ 새 콘텐츠: 패왕의 전장',items:[
+  ['🐾','펫으로 겨루는 전략 게임','펫을 사서 판에 놓으면 알아서 싸워요. 첫 화면의 모험 시작 아래나 마을의 그루터기 경기장에서 들어가요'],
+  ['⭐','합치기와 단짝','같은 펫 2마리를 모으면 합쳐져서 강해지고, 같은 종이나 같은 역할이 모이면 단짝 힘이 켜져요'],
+  ['👥','1대1부터 1대1대1대1까지','2명, 3명, 4명 중에 골라요. 인원마다 하트 수가 달라요'],
+  ['🚪','친구와 하기','공개 방은 목록에서 바로 들어오고, 비공개 방은 코드 4자리로 들어와요. 방장이 빈 자리에 AI를 넣거나 뺄 수 있어요'],
+  ['🏆','승수 순위','AI 없이 사람끼리 한 판만 순위에 들어가요. 이 판에서 나가거나 35초 넘게 끊기면 탈락이에요'],
+  ['ℹ️','보상','아직 보상은 없고, 내 레벨, 골드, 장비는 바뀌지 않아요']]},
+ {h:'💥 싸움이 시원해졌어요',items:[
+  ['🗡️','무기 동작','검은 3번, 도끼는 2번, 망치는 3번 이어지는 동작으로 때려요. 무기마다 소리도 달라요'],
+  ['⚡','스킬과 보스 공격','스킬 31개와 보스의 번개, 운석, 화염, 장판이 모두 입체로 나와요. 피해와 범위, 쿨타임은 그대로예요'],
+  ['📳','타격감','때리는 순간 잠깐 멈추고 몬스터가 밀려나요. 설정의 연출에서 하나씩 끄거나 세기를 바꿀 수 있어요'],
+  ['👑','보스','던전 보스의 몸집이 커졌어요. 맞는 범위와 공격 범위는 그대로예요']]},
+ {h:'🎁 뽑기와 대장간',items:[
+  ['🎬','획득 장면','전설, 종결, 레전드종결을 얻는 장면을 새로 만들었어요. 레전드종결은 조이스틱으로 걸어가 직접 얻어요'],
+  ['🔨','대장간','대장장이가 모루에서 직접 두드려요. 성공 확률과 비용은 그대로예요'],
+  ['💥','장비 파괴 확률','+5부터 강화 실패 때 +0으로 초기화될 확률이 1%p씩 올랐어요. +5는 1%에서 2%, +20은 12%에서 13%예요. 강화보호권을 쓰면 막을 수 있어요'],
+  ['🎒','장비 그림','가방, 상점, 대장간의 장비 그림도 3D 모형으로 바뀌어요'],
+  ['🔟','10연뽑','결과창이 닫히지 않던 문제를 고쳤어요']]},
+ {h:'🐾 펫',items:[
+  ['🐾','자유로운 펫','펫이 내 둘레를 돌아다니다 쉬고, 내가 걸으면 따라와요. 다른 유저의 펫도 똑같이 움직여요'],
+  ['🐣','부화 장면','펫마다 다른 무대에서 알이 깨져요. 오른쪽 위 단추로 건너뛸 수 있어요']]},
+ {h:'📱 더 편해졌어요',items:[
+  ['☰','휴대폰 메뉴 접기','평소에는 메뉴와 가방만 보이고, ☰를 누르면 모두 펼쳐져요'],
+  ['📖','몬스터 도감','사냥터별로 나눠 3D 몬스터 그림으로 보여요'],
+  ['🧭','작은 지도','오른쪽 위에 주변 길과 몬스터가 보여요'],
+  ['🚶','다른 유저의 걸음','뚝뚝 끊겨 보이던 다른 유저가 부드럽게 걸어요']]}]},
 """)
+# ---- 3D가 고장 나면 스스로 2D로 ----
+r("if(D3S>0)d3Draw();else{","if(D3S>0)try{d3Draw();D3ER=0}catch(e){console.error(e);if(++D3ER>12)d3Fail()}else{")
+r("n.day.replace(/-/g,'.')+(n.lab||'')+'</span>","n.day.replace(/-/g,'.')+(/^v/.test(n.v||'')?' · '+n.v:'')+(n.lab||'')+'</span>")
+# ---- 파괴 확률: +5부터 1%p씩 (요청) ----
+r(".01,.01,.02,.02,.03,.03,.04,.04,.05,.05,.06,.07,.08,.09,.10,.12][e]??.12",".02,.02,.03,.03,.04,.04,.05,.05,.06,.06,.07,.08,.09,.10,.11,.13][e]??.13")
+# ---- 대장간 3D ----
+r("// background: wall + beams\n","const d3f=d3Forge(c,x,W,H,r,dt,i,e);if(!d3f){\n// background: wall + beams\n")
+r("if(F.res&&F.res.t>0){const R=F.res;","}\nif(F.res&&F.res.t>0){const R=F.res;")
+r("if(K=='sup'){x.save();x.translate(W/2,H*.45)","if(K=='sup'&&!d3f){x.save();x.translate(W/2,H*.45)")
+# ---- 보스 공격: 3D에서 입체로 그리는 것은 바닥 그림에서 뺌 ----
+r("if(h.k=='storm'){const a=","if(h.k=='storm'&&D3S!==2){const a=")
+r("if(h.big&&h.st=='ice'){cx.font","if(h.big&&h.st=='ice'&&D3S!==2){cx.font")
+r("cx.stroke();cx.setLineDash([])}else{const g=cx.createRadialGradient(X,Y,5,X,Y,h.r)","cx.stroke();cx.setLineDash([])}else if(D3S!==2){const g=cx.createRadialGradient(X,Y,5,X,Y,h.r)")
+r("else if(h.k=='ring'){const R=warn","else if(h.k=='ring'&&(warn||D3S!==2)){const R=warn")
+r("else if(h.k=='vortex'){cx.globalAlpha","else if(h.k=='vortex'&&D3S!==2){cx.globalAlpha")
 exec(open('map2d.py',encoding='utf-8').read())
+# ---- 처음 2D·3D 고르기 ----
+PV=lambda n:'data:image/webp;base64,'+base64.b64encode(open('pv%d.webp'%n,'rb').read()).decode()
+k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('md3.css',encoding='utf-8').read().strip()+s[k:]
 # ---- 3D 코드 넣기 ----
-g=(open('d3glue.js',encoding='utf-8').read()+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
+g=(open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
 s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1

@@ -2,8 +2,8 @@
 const TFC=(()=>{
 const SP={g:['흙친구','🥔','#c98d4e'],y:['대나무숲','🎋','#6cc04a'],k:['응원단','🚩','#ff6a5a'],d:['코인단','🪙','#ffc93a'],o:['오목판','⚫','#a9b4c8'],m:['포자단','🍄','#d86ae8']};
 const RO={W:['전사','⚔️','#ff7a5a'],T:['수호자','🛡️','#6aa8ff'],A:['궁수','🏹','#8fe06a'],M:['마법사','🔮','#b58aff'],S:['자객','🗡️','#ff5a9a'],P:['사제','✨','#ffe58a']};
-const BP=[2,3],NC=8,NR=6,NB0=5,HP0=10;/* 시너지 단계 */
-const SV={g:[25,60],y:[2.5,6],k:[12,32],d:[12,45],o:[130,420],m:[1,3],W:[18,55],Wv:[10,25],T:[30,100],A:[4,12],M:[30,100],S:[18,55],Sd:[10,60],P:[10,35]};
+const BP=[2,3],NC=8,NR=6,NB0=5,HP0=10,HPN=[0,0,16,12,10]/* 인원별 시작 하트: 적을수록 많게 해서 한 판 길이를 비슷하게 */;/* 시너지 단계 */
+const SV={g:[18,50],y:[2.2,6],k:[13,32],d:[17,50],o:[120,420],m:[1,2.2],W:[12,38],Wv:[8,20],T:[12,55],A:[4,12],M:[60,160],S:[38,80],Sd:[35,90],P:[12,38]};
 const TD={g:v=>`감자욱들이 전투를 시작할 때 최대 체력의 ${v}% 보호막을 얻어요`,y:v=>`용바오들이 매초 최대 체력의 ${v}%를 회복해요`,k:v=>`모든 아군의 공격 속도 +${v}%`,d:v=>`도지들의 피해량 +${v}%`,o:v=>`오목재훈들의 다섯 번째 공격마다 공격력의 ${v}%만큼 막을 수 없는 피해`,m:v=>`버섯재형들에게 맞은 적은 3초 동안 매초 최대 체력의 ${v}% 피해를 입어요`,W:(v,i)=>`전사의 공격력 +${v}%, 준 피해의 ${SV.Wv[i]}% 회복`,T:v=>`수호자의 방어력·마법 저항력 +${v}. 다른 아군은 3분의 1만큼`,A:v=>`궁수가 공격할 때마다 공격 속도 +${v}% (10번까지)`,M:v=>`마법사의 주문력 +${v}`,S:(v,i)=>`자객의 치명타 확률 +${v}%, 치명타 피해 +${SV.Sd[i]}%`,P:v=>`모든 아군이 마나 ${v}을 더 갖고 시작해요`};
 /* 유닛: 이름, 종, 역할, 값, 마나[처음,최대], 스킬{종류,이름,값[1★,2★,3★]…} */
 const U0=[
@@ -36,7 +36,7 @@ const ist=()=>({}),INC=10;
 function R(G){G.sd=(G.sd+0x6D2B79F5)|0;let t=Math.imul(G.sd^G.sd>>>15,1|G.sd);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 const pick=(G,a)=>a[Math.floor(R(G)*a.length)],shuf=(G,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R(G)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const BN=['밭 갈던 농부','대숲 도사','깃발 든 참새','동전 수집가','바둑 두는 곰','버섯 박사','잠꾸러기 기사','떡볶이 대장','달빛 여우','번개 두더지'];
-function create(seed,name){const G={v:2,sd:seed|0,rd:1,uid:1,pl:[],lastV:{}};const nm=shuf(G,BN.slice());for(let i=0;i<4;i++){const p={i,n:i?nm[i-1]:name||'나',bot:i?1:0,hp:HP0,g:INC,sk:0,bd:[],bn:Array(NB0).fill(null),shop:[],pos:0,au:[]};if(i){p.ls=pick(G,Object.keys(SP));p.lr=pick(G,Object.keys(RO));p.sl=[0,.25,.45][i-1]}G.pl.push(p);give(G,p,pick(G,BYC[1]));p.cap=capR(1);fill(p);deal(G,p)}return G}
+function create(seed,name,n){n=n===2||n===3?n:4;const G={v:2,sd:seed|0,rd:1,uid:1,pl:[],lastV:{},hp0:HPN[n]};const nm=shuf(G,BN.slice());for(let i=0;i<n;i++){const p={i,n:i?nm[i-1]:name||'나',bot:i?1:0,hp:G.hp0,g:INC,sk:0,bd:[],bn:Array(NB0).fill(null),shop:[],pos:0,au:[]};if(i){p.ls=pick(G,Object.keys(SP));p.lr=pick(G,Object.keys(RO));p.sl=[0,.25,.45][i-1]}G.pl.push(p);give(G,p,pick(G,BYC[1]));p.cap=capR(1);fill(p);deal(G,p)}return G}
 const capR=rd=>Math.min(6,2+Math.ceil(rd/2)),cap=p=>(p.cap||3)+(has(p,'seat')?1:0);
 const all=p=>p.bd.concat(p.bn.filter(Boolean)),worth=u=>U[u.u].pr*2**(u.s-1)-1;
 /* 같은 펫, 같은 별 2마리면 바로 합쳐짐 */
@@ -64,11 +64,12 @@ function take(G,p,k){const A=all(p);let m='';p.cr=G.rd;p.of=null;if(!CD[k][2]){(
  else if(k==='chg'){const o=pick(G,A.filter(o=>U[o.u].c<5));if(o){const a=U[o.u].n;o.u=pick(G,BYC[U[o.u].c+1]);m=a+' → '+U[o.u].n;merge(p)}}return m}
 /* ---- 라운드 ---- */
 function next(G){G.rd++;for(const p of G.pl){if(p.hp<=0)continue;p.g+=INC+(has(p,'sav')?2:0);p.cap=capR(G.rd);if(p.hu)continue;if(p.bot&&CDR.includes(G.rd)&&p.cr!==G.rd){const L=CDP.filter(k=>!has(p,k));take(G,p,R(G)<.7?pick(G,L):pick(G,['gold','twin','gift']))}deal(G,p);if(p.bot)bot(G,p);else fill(p)}}
-function pairs(G){const A=G.pl.filter(p=>p.hp>0).map(p=>p.i);let L=null;for(let k=0;k<12;k++){const B=shuf(G,A.slice());let bad=0;for(let i=0;i+1<B.length;i+=2)if(G.lastV[B[i]]===B[i+1])bad++;if(!L||bad<L.bad)L={bad,B};if(!bad)break}const o=[],B=L.B;for(let i=0;i+1<B.length;i+=2){o.push([B[i],B[i+1],0]);G.lastV[B[i]]=B[i+1];G.lastV[B[i+1]]=B[i]}if(B.length%2){const a=B[B.length-1],g=pick(G,B.slice(0,-1));o.push([a,g,1]);G.lastV[a]=g}return o}
+function pairs(G){let A=G.pl.filter(p=>p.hp>0).map(p=>p.i);const o=[];/* 홀수면 한 명은 분신과 싸움: 덜 해 본 사람부터 돌아가며 */if(A.length%2&&A.length>1){const m=Math.min(...A.map(i=>G.pl[i].gc||0)),a=pick(G,A.filter(i=>(G.pl[i].gc||0)===m)),O=A.filter(i=>i!==a),N=O.filter(i=>G.lastV[a]!==i),g=pick(G,N.length?N:O);G.pl[a].gc=(G.pl[a].gc||0)+1;o.push([a,g,1]);G.lastV[a]=g;A=O}
+ let L=null;for(let k=0;k<12;k++){const B=shuf(G,A.slice());let bad=0;for(let i=0;i+1<B.length;i+=2)if(G.lastV[B[i]]===B[i+1])bad++;if(!L||bad<L.bad)L={bad,B};if(!bad)break}const B=L.B,q=[];for(let i=0;i+1<B.length;i+=2){q.push([B[i],B[i+1],0]);G.lastV[B[i]]=B[i+1];G.lastV[B[i+1]]=B[i]}return q.concat(o)}
 /* w: 0 앞쪽 승, 1 뒤쪽 승, -1 비김. 진 쪽은 하트 1 + 살아남은 적 2마리마다 1 */
 function settle(G,a,b,gh,w,left){const W=p=>{p.sk=p.sk>0?p.sk+1:1},L=(p,n)=>{p.sk=p.sk<0?p.sk-1:-1;p.hp=Math.max(0,p.hp-n);p.ld=n;if(p.hp<=0&&!p.pos)p.nd=1},d=1+Math.ceil(left/2);if(w===0){W(a);if(!gh)L(b,d)}else if(w===1){L(a,d);if(!gh)W(b)}else{L(a,1);if(!gh)L(b,1)}}
 function deaths(G){const al=G.pl.filter(p=>p.hp>0).length,D=G.pl.filter(p=>p.nd).sort((a,b)=>b.ld-a.ld||b.i-a.i);D.forEach((p,i)=>{p.pos=al+D.length-i;delete p.nd});if(al===1)G.pl.find(p=>p.hp>0).pos=1;return D.length}
-/* ---- 컴퓨터 상대 ---- */
+/* ---- AI 상대 ---- */
 function want(p,u){const q=U[u],A=all(p),n=A.filter(o=>o.u===u&&o.s<3).length;if(!n&&A.some(o=>o.u===u))return -5;return(n?4:0)+(q.sp===p.ls?2:0)+(q.ro===p.lr?2:0)+q.c*.7}
 const pwr=o=>U[o.u].c**.6*[1,2.3,5.4][o.s-1];
 function bot(G,p){let n=0;while(n++<12){let b=-1,v=-1;p.shop.forEach((u,i)=>{if(p.g<U[u].pr||R(G)<p.sl)return;const w=want(p,u);if(w>v){v=w;b=i}});if(b>=0&&(v>2.2||all(p).length<cap(p)||p.g>9)){if(buy(G,p,b)<0){const x=p.bn.slice().sort((a,b)=>pwr(a)-pwr(b))[0];sell(G,p,x.id);if(buy(G,p,b)<1)break}}else if(p.g>=5)reroll(G,p);else break}field(G,p)}
@@ -136,4 +137,4 @@ function tick(F,dt){if(F.end)return;F.t+=dt;if(F.q.length){const L=F.q.filter(q=
   if(dist(u,u.tg)<=u.rg){if(u.ab&&u.mn>=u.mx&&!(u.lk>0)){cast(F,u);continue}if(u.atk<=0){swing(F,u,u.tg);u.atk=1/asp(F,u)}}else if((u.wt=(u.wt||0)-dt)<=0){if(!step(F,u,u.tg)){u.wt=.2;const L=foe(F,u).filter(e=>dist(u,e)<=u.rg);if(L.length)u.tg=near(F,u,L)}}}
  const a=al(F,0).length,b=al(F,1).length;if(!a||!b||F.t>=32){F.end=F.t;F.w=a&&!b?0:b&&!a?1:-1;F.left=F.w===0?a:b}}
 function sim(F,dt){let n=0;while(!F.end&&n++<4000){tick(F,dt||.05);F.ev.length=0}return F}
-return{CD,CDR,CDP,offer,take,SP,RO,BP,NC,NR,NB0,HP0,INC,SV,TD,U,IDS,BYC,ODD,R,pick,create,all,worth,cap,give,merge,deal,reroll,buy,sell,move,traits,next,pairs,settle,deaths,bot,field,fill,fight,tick,sim,cell,pos,dist,HX,HZ}})();
+return{BN,CD,CDR,CDP,offer,take,SP,RO,BP,NC,NR,NB0,HP0,HPN,INC,SV,TD,U,IDS,BYC,ODD,R,pick,create,all,worth,cap,give,merge,deal,reroll,buy,sell,move,traits,next,pairs,settle,deaths,bot,field,fill,fight,tick,sim,cell,pos,dist,HX,HZ}})();

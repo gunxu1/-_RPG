@@ -33,7 +33,7 @@ export function hero(cls,sk){const k=(sk==='s'||sk==='f')?sk:HERO[cls]?cls:'none
 export function arm(o,k,type,g,col,en){const key=k+type+g+(en>=10?'b':en>=5?'a':'');if(o.wk===key)return;o.wk=key;if(o.wm){o.wm.parent.remove(o.wm);o.wm=null}const d=k==='tool'?TOOL[type]:WPN[type];if(!d)return;const mt=new T.MeshLambertMaterial({vertexColors:true,flatShading:true});if(g>=2||k==='tool'){mt.emissive.set(col);mt.emissiveIntensity=k==='tool'?.35:Math.min(1.5,.1+g*.13+(en>=10?.35:en>=5?.15:0));mt.color.set(col).lerp(new T.Color(1,1,1),.55)}
  const m=new T.Mesh(geo(d[0]),mt);m.castShadow=true;m.scale.setScalar(d[1]*(k==='tool'?1:1+Math.min(9,g)*.035));if(m.geometry.attributes.sn)m.add(new T.Mesh(m.geometry,outMat('#1d1830',.022,{a:'sn'})));const bow=type==='bow';if(bow)m.rotation.set(0,1.57,0);(bow?o.L:o.R).add(m);o.wm=m}
 /* 겉에 보이는 방어구. 산타·눈의 요정 옷을 입으면 (2D와 같이) 옷이 위에 보임 */
-export const wear=(o,e)=>{const z=o.cos||!e;wear0(o,o.rn,z?-1:e.a,z?-1:e.h,z?-1:e.f,z?0:e.ae,z?0:e.he,z?0:e.fe)};export {metal,glowOf};
+export const wear=(o,e,w=-1)=>{const z=o.cos||!e,wg=e?Math.max(w,+e.a||0,+e.h||0,+e.f||0):w;wear0(o,o.rn,z?-1:e.a,z?-1:e.h,z?-1:e.f,z?0:e.ae,z?0:e.he,z?0:e.fe,wg)};export {metal,glowOf};
 export const WPNS=WPN;
 /* 1인칭에서 보이는 손: 가죽 장갑과 소매 */
 /* gl=[색, 세기]: 등급 높은 장갑은 빛남 */const gm=(c,gl)=>pm(c,gl&&gl[1]>.3?{em:gl[0],ei:gl[1]*.32}:undefined);

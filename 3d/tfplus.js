@@ -4,7 +4,7 @@ const tfGl=k=>'<svg viewBox="0 0 24 24" class=g aria-hidden=true><path fill="cur
 const tfCdOn=()=>{const G=TF.G,p=G&&tfMe();return!!(p&&TF.sc==='plan'&&p.hp>0&&TFC.CDR.includes(G.rd)&&p.cr!==G.rd)};
 function tfCards(){const G=TF.G,p=tfMe();if(!tfCdOn())return 0;if(!p.of){p.of=TFC.offer(G,p);tfSave()}tfMo('<h2>랜덤 카드</h2><p>한 장을 골라요.</p><div class=tfcs>'+p.of.map((k,i)=>'<button data-a=card data-k='+k+' class="'+(TFC.CD[k][2]?'now':'')+'" style="--d:'+i*.09+'s"><i>'+tfGl(k)+'</i><b>'+TFC.CD[k][0]+'</b><span>'+TFC.CD[k][1]+'</span><small>'+(TFC.CD[k][2]?'바로 받기':'끝까지 유지')+'</small></button>').join('')+'</div>','cards');tfSn('lv');return 1}
 function tfTake(k){const G=TF.G,p=tfMe();if(!tfCdOn()||!p.of||!p.of.includes(k))return;const r=TFC.take(G,p,k);tfMo();tfSn('up');toast(TFC.CD[k][0]+(r?': '+r:''),'#ffe9a8');TFC.fill(p);if(p.mg)tfMg();tfSave();tfAll()}
-/* ---- 승수: 이 기기에 저장하고 순위표에 알림. 보상 없음 ---- */
+/* ---- 승수(AI 없이 사람끼리 한 판만, G.rk): 이 기기에 저장하고 순위표에 알림. 보상 없음 ---- */
 const TFW='jgtfw',tfWn=()=>{try{const o=JSON.parse(localStorage.getItem(TFW)||'{}'),w=o.w|0,g=o.g|0;return{w:Math.max(0,Math.min(w,g)),g:Math.max(0,g)}}catch(e){return{w:0,g:0}}},tfWs=o=>{try{localStorage.setItem(TFW,JSON.stringify(o))}catch(e){}};
 const tfLR=(o)=>o&&Number.isInteger(o.w)&&Number.isInteger(o.g)&&o.w>=0&&o.g>0&&o.g<1e6&&o.w<=o.g?{n:mpNm(o.n),w:o.w,g:o.g}:null;
 let TFLB=null;/* 순위표 연결: {rows:Map, me, set, err} */
@@ -15,7 +15,7 @@ async function tfLb(){if(TFLB&&!TFLB.err)return TFLB;const L=TFLB={rows:new Map(
  L.err=1;tfLbR();return L}
 /* 다른 기기에서 이긴 기록이 더 많으면 그쪽을 따라감 */
 function tfLs(L){const a=tfWn(),b=L.me&&L.rows.get(L.me);if(b&&b.g>a.g)tfWs({w:Math.max(a.w,b.w),g:b.g});else if(L.rd&&a.g&&L.set&&(!b||b.g<a.g)&&L.st!==a.g){L.st=a.g;L.set({n:String(P.nick||'이름 없음').slice(0,12),w:Math.max(a.w,b?b.w:0),g:a.g})}}
-function tfRec(){const G=TF.G,p=G&&tfMe();if(!p||G.rec||!p.pos)return;G.rec=1;const o=tfWn();o.g++;if(p.pos===1)o.w++;tfWs(o);tfLb().then(L=>{if(L.rd)tfLs(L)}).catch(()=>{})}
+function tfRec(){const G=TF.G,p=G&&tfMe();if(!p||!G.rk||G.rec||!p.pos)return;G.rec=1;const o=tfWn();o.g++;if(p.pos===1)o.w++;tfWs(o);tfLb().then(L=>{if(L.rd)tfLs(L)}).catch(()=>{})}
 function tfLbO(){tfMo('<h2>승수 순위</h2><div class=tflb id=tflb></div><button class=pri data-a=lbx>닫기</button>','rank');tfLbR();tfLb().then(tfLbR)}
 function tfLbR(){const e=$('tflb');if(!e)return;const L=TFLB,a=tfWn(),S=L?[...L.rows].sort((x,y)=>y[1].w-x[1].w||x[1].g-y[1].g||(x[0]<y[0]?-1:1)):[],i=L&&L.me?S.findIndex(x=>x[0]===L.me):-1,row=(r,n,w,g,me)=>'<div class="'+(me?'me ':'')+(r>0&&r<4?'t'+r:'')+'"><b>'+(r||'-')+'</b><span>'+esc(n)+'</span><em>'+w+'승</em><small>'+g+'판</small></div>';let h=S.slice(0,20).map((x,k)=>row(k+1,x[1].n,x[1].w,x[1].g,k===i)).join('');if(!h)h='<p>'+(L&&L.err?'순위를 불러오지 못했어요.':L&&L.rd?'아직 기록이 없어요. 첫 승을 올려 보세요!':'불러오는 중이에요')+'</p>';if(i>=20||i<0)h+='<hr>'+row(i<0?0:i+1,String(P.nick||'나').slice(0,12),a.w,a.g,1);if(e._h!==h){e._h=h;e.innerHTML=h}}
 /* ---- 관전 ---- */
