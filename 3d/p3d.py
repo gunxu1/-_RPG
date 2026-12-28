@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=199');r('var MY=194','var MY=199')
+r('JGV=194','JGV=200');r('var MY=194','var MY=200')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -147,7 +147,9 @@ r("#cnsk{position:absolute;","body.fp3 #lg{font-size:12px;right:auto;max-width:m
 r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
-{day:'2026-12-28',until:'2026-12-28',v:'v199',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+{day:'2026-12-28',until:'2026-12-28',v:'v200',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'🧑 내 캐릭터가 새 모습이 됐어요',items:[
+  ['🧑','새 3D 캐릭터','2D의 갈색 머리 주인공을 3D로 새로 만들었어요. 모든 직업이 같은 얼굴이고, 옷 색은 직업마다 달라요']]},
  {h:'🎬 때리는 맛을 새로 만들었어요',items:[
  ['💥','타격감','닿는 순간 잠깐 멈추고, 몬스터가 하얗게 번쩍이며 밀려나요. 불꽃 조각과 피해 숫자도 새로 만들었어요'],
  ['🧣','캐릭터 동작','휘두르기 전에 움츠리고 끝나면 몸이 더 넘어가요. 흔들리는 목도리도 생겼어요'],
