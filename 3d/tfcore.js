@@ -25,6 +25,7 @@ const U0=[
 ['mA','폭죽 버섯재형','m','A',4,[0,70],{k:'ml',n:'버섯 폭죽',v:[170,255,650],c:7,r:1}],
 ['yM','신선 용바오','y','M',5,[40,110],{k:'mt',n:'대나무 숲이 내린다',v:[290,435,1800],c:7,st:.5}],
 ['dP','황금신 도지','d','P',5,[40,110],{k:'gd',n:'황금 비',v:[380,570,2300],h:[380,570,2300]}]];
+const has=(p,k)=>!!p.cd&&p.cd.includes(k);
 const RB={W:[740,60,.75,45,1],T:[820,50,.65,55,1],A:[480,55,.75,20,4],M:[500,40,.7,20,4],S:[560,52,.78,28,1],P:[550,40,.7,25,3]},CH=[1,1.1,1.22,1.42,1.65],CA=[1,1.08,1.18,1.32,1.5];
 const PRC=[0,5,6,8,10,13];/* 등급별 값 */const U={};for(const [id,n,sp,ro,c,mn,ab] of U0){const b=RB[ro];U[id]={id,n,sp,ro,c,pr:PRC[c],mn,ab,hp:Math.round(b[0]*CH[c-1]/10)*10,ad:Math.round(b[1]*CA[c-1]),as:b[2],ar:b[3],mr:b[3],rg:b[4]}}
 const IDS=Object.keys(U),BYC=[0,1,2,3,4,5].map(c=>IDS.filter(i=>U[i].c===c));
@@ -36,7 +37,7 @@ function R(G){G.sd=(G.sd+0x6D2B79F5)|0;let t=Math.imul(G.sd^G.sd>>>15,1|G.sd);t=
 const pick=(G,a)=>a[Math.floor(R(G)*a.length)],shuf=(G,a)=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(R(G)*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const BN=['밭 갈던 농부','대숲 도사','깃발 든 참새','동전 수집가','바둑 두는 곰','버섯 박사','잠꾸러기 기사','떡볶이 대장','달빛 여우','번개 두더지'];
 function create(seed,name){const G={v:2,sd:seed|0,rd:1,uid:1,pl:[],lastV:{}};const nm=shuf(G,BN.slice());for(let i=0;i<4;i++){const p={i,n:i?nm[i-1]:name||'나',bot:i?1:0,hp:HP0,g:INC,sk:0,bd:[],bn:Array(NB0).fill(null),shop:[],pos:0,au:[]};if(i){p.ls=pick(G,Object.keys(SP));p.lr=pick(G,Object.keys(RO));p.sl=[0,.25,.45][i-1]}G.pl.push(p);give(G,p,pick(G,BYC[1]));p.cap=capR(1);fill(p);deal(G,p)}return G}
-const capR=rd=>Math.min(6,2+Math.ceil(rd/2)),cap=p=>p.cap||3;
+const capR=rd=>Math.min(6,2+Math.ceil(rd/2)),cap=p=>(p.cap||3)+(has(p,'seat')?1:0);
 const all=p=>p.bd.concat(p.bn.filter(Boolean)),worth=u=>U[u.u].pr*2**(u.s-1)-1;
 /* 같은 펫, 같은 별 2마리면 바로 합쳐짐 */
 function give(G,p,u){const o={id:G.uid++,u,s:1,it:[]},i=p.bn.indexOf(null);if(i<0){const m=all(p).find(q=>q.u===u&&q.s===1);if(!m)return null;m.s=2;p.mg=m.id;merge(p);return m}p.bn[i]=o;merge(p);return o}
@@ -44,7 +45,7 @@ function merge(p){for(;;){const c={};let hit=0;for(const o of all(p)){if(o.s>2)c
 /* 가진 펫은 3배 잘 나옴 (합치기 쉽게) */
 function draw1(G,p){const o=ODD(G.rd);let r=R(G)*100,c=1;for(let i=0;i<5;i++){if(r<o[i]){c=i+1;break}r-=o[i]}const A=all(p),W=BYC[c].map(u=>p.shop.includes(u)?0:A.some(q=>q.u===u&&q.s<3)?3:1),n=W.reduce((a,b)=>a+b,0);let q=R(G)*n;for(let i=0;i<W.length;i++){q-=W[i];if(q<0)return BYC[c][i]}return pick(G,BYC[1])}
 function deal(G,p){p.shop=[];for(let i=0;i<3;i++)p.shop.push(draw1(G,p))}
-function reroll(G,p){if(p.g<1)return 0;p.g--;deal(G,p);return 1}
+function reroll(G,p){if(p.fr>0)p.fr--;else{if(p.g<1)return 0;p.g--}deal(G,p);return 1}
 /* 한 장 사면 카드 3장이 모두 새로 나옴 */
 function buy(G,p,i){const u=p.shop[i];if(!u||p.g<U[u].pr)return 0;if(p.bn.indexOf(null)<0&&!all(p).some(o=>o.u===u&&o.s===1))return -1;p.g-=U[u].pr;give(G,p,u);deal(G,p);return 1}
 function sell(G,p,id){const o=all(p).find(q=>q.id===id);if(!o)return 0;p.g+=worth(o);let j=p.bd.indexOf(o);if(j>=0)p.bd.splice(j,1);j=p.bn.indexOf(o);if(j>=0)p.bn[j]=null;return 1}
@@ -52,8 +53,17 @@ function sell(G,p,id){const o=all(p).find(q=>q.id===id);if(!o)return 0;p.g+=wort
 function move(p,id,to,noB){const o=all(p).find(q=>q.id===id);if(!o)return 0;const fb=p.bn.indexOf(o),on=fb<0;if(noB&&(on||to.b==null))return 0;if(to.b!=null){if(to.b<0||to.b>=NB0)return 0;const x=p.bn[to.b];if(x===o)return 0;if(on){if(x){x.r=o.r;x.c=o.c;p.bd.push(x)}p.bd.splice(p.bd.indexOf(o),1);delete o.r;delete o.c}else p.bn[fb]=x;p.bn[to.b]=o;return 1}
  if(!(to.r>=0&&to.r<NR&&to.c>=0&&to.c<NC))return 0;const x=p.bd.find(q=>q.r===to.r&&q.c===to.c);if(x===o)return 0;if(x){if(on){x.r=o.r;x.c=o.c}else{p.bd.splice(p.bd.indexOf(x),1);delete x.r;delete x.c;p.bn[fb]=x}}else if(!on){if(p.bd.length>=cap(p))return -1;p.bn[fb]=null}if(!on)p.bd.push(o);o.r=to.r;o.c=to.c;return 1}
 function traits(p){const s={},c={};for(const o of p.bd)s[o.u]=1;for(const u in s){c[U[u].sp]=(c[U[u].sp]||0)+1;c[U[u].ro]=(c[U[u].ro]||0)+1}return Object.keys(c).map(k=>{let l=0;BP.forEach((b,i)=>{if(c[k]>=b)l=i+1});return{k,n:c[k],l}}).sort((a,b)=>b.l-a.l||b.n-a.n)}
+/* ---- 랜덤 카드: 정해진 라운드마다 3장 중 하나. 셋째 값 1 = 바로 받는 것, 0 = 끝까지 유지 ---- */
+const CDR=[2,4,6,8],CD={gold:['용돈 봉투','골드 9개를 받아요',1],box:['두근두근 상자','골드 1개부터 20개까지 무작위로 나와요',1],gift:['깜짝 선물','별 2개짜리 펫 한 마리가 와요',1],twin:['쌍둥이 마법','내 펫 하나의 별이 1개 늘어요',1],free:['공짜 구경','다른 카드 보기 6번이 공짜예요',1],chg:['변신 물약','내 펫 하나가 더 비싼 펫으로 변해요',1],
+seat:['한 자리 더','펫을 1마리 더 놓을 수 있어요',0],hp:['든든한 도시락','모든 내 펫의 체력 +12%',0],ad:['매운 떡볶이','모든 내 펫의 공격력 +12%',0],as:['번개 팽이','모든 내 펫의 공격 속도 +15%',0],df:['솜이불','모든 내 펫의 방어력·마법 저항력 +18',0],sh:['물풍선 막','전투를 시작할 때 체력의 12%만큼 보호막',0],mn:['낮잠 베개','모든 내 펫이 마나 20을 더 갖고 시작해요',0],cr:['뾰족 고깔','모든 내 펫의 치명타 확률 +15%',0],rv:['두 번째 기회','가장 센 내 펫이 쓰러지면 한 번 되살아나요',0],boom:['깜짝 폭죽','전투를 시작하면 모든 적의 체력이 8% 줄어요',0],nap:['자장가','전투를 시작하면 가까운 적 2마리가 2.5초 잠들어요',0],sav:['돼지 저금통','라운드마다 2골드를 더 받아요',0]},CDP=Object.keys(CD).filter(k=>!CD[k][2]);
+function offer(G,p){const A=all(p);return shuf(G,Object.keys(CD).filter(k=>!has(p,k)&&(k!=='twin'||A.some(o=>o.s<3))&&(k!=='chg'||A.some(o=>U[o.u].c<5)))).slice(0,3)}
+function take(G,p,k){const A=all(p);let m='';p.cr=G.rd;p.of=null;if(!CD[k][2]){(p.cd=p.cd||[]).push(k);return m}
+ if(k==='gold')p.g+=9;else if(k==='box'){const n=1+Math.floor(R(G)*20);p.g+=n;m=n+'골드가 나왔어요'}else if(k==='free')p.fr=(p.fr||0)+6;
+ else if(k==='gift'){const c=1+Math.floor(R(G)*Math.min(3,1+G.rd/3)),u=pick(G,BYC[c]);const i=p.bn.indexOf(null);if(i<0&&!A.some(o=>o.u===u&&o.s===2)){p.g+=U[u].pr*2-1;m='자리가 없어 '+(U[u].pr*2-1)+'골드로 받았어요'}else{const o={id:G.uid++,u,s:2,it:[]};if(i>=0)p.bn[i]=o;else{const q=A.find(o=>o.u===u&&o.s===2);q.s=3;p.mg=q.id}merge(p);m=U[u].n}}
+ else if(k==='twin'){const o=pick(G,A.filter(o=>o.s<3));if(o){o.s++;p.mg=o.id;m=U[o.u].n;merge(p)}}
+ else if(k==='chg'){const o=pick(G,A.filter(o=>U[o.u].c<5));if(o){const a=U[o.u].n;o.u=pick(G,BYC[U[o.u].c+1]);m=a+' → '+U[o.u].n;merge(p)}}return m}
 /* ---- 라운드 ---- */
-function next(G){G.rd++;for(const p of G.pl){if(p.hp<=0)continue;p.g+=INC;p.cap=capR(G.rd);if(p.hu)continue;deal(G,p);if(p.bot)bot(G,p);else fill(p)}}
+function next(G){G.rd++;for(const p of G.pl){if(p.hp<=0)continue;p.g+=INC+(has(p,'sav')?2:0);p.cap=capR(G.rd);if(p.hu)continue;if(p.bot&&CDR.includes(G.rd)&&p.cr!==G.rd){const L=CDP.filter(k=>!has(p,k));take(G,p,R(G)<.7?pick(G,L):pick(G,['gold','twin','gift']))}deal(G,p);if(p.bot)bot(G,p);else fill(p)}}
 function pairs(G){const A=G.pl.filter(p=>p.hp>0).map(p=>p.i);let L=null;for(let k=0;k<12;k++){const B=shuf(G,A.slice());let bad=0;for(let i=0;i+1<B.length;i+=2)if(G.lastV[B[i]]===B[i+1])bad++;if(!L||bad<L.bad)L={bad,B};if(!bad)break}const o=[],B=L.B;for(let i=0;i+1<B.length;i+=2){o.push([B[i],B[i+1],0]);G.lastV[B[i]]=B[i+1];G.lastV[B[i+1]]=B[i]}if(B.length%2){const a=B[B.length-1],g=pick(G,B.slice(0,-1));o.push([a,g,1]);G.lastV[a]=g}return o}
 /* w: 0 앞쪽 승, 1 뒤쪽 승, -1 비김. 진 쪽은 하트 1 + 살아남은 적 2마리마다 1 */
 function settle(G,a,b,gh,w,left){const W=p=>{p.sk=p.sk>0?p.sk+1:1},L=(p,n)=>{p.sk=p.sk<0?p.sk-1:-1;p.hp=Math.max(0,p.hp-n);p.ld=n;if(p.hp<=0&&!p.pos)p.nd=1},d=1+Math.ceil(left/2);if(w===0){W(a);if(!gh)L(b,d)}else if(w===1){L(a,d);if(!gh)W(b)}else{L(a,1);if(!gh)L(b,1)}}
@@ -61,7 +71,7 @@ function deaths(G){const al=G.pl.filter(p=>p.hp>0).length,D=G.pl.filter(p=>p.nd)
 /* ---- 컴퓨터 상대 ---- */
 function want(p,u){const q=U[u],A=all(p),n=A.filter(o=>o.u===u&&o.s<3).length;if(!n&&A.some(o=>o.u===u))return -5;return(n?4:0)+(q.sp===p.ls?2:0)+(q.ro===p.lr?2:0)+q.c*.7}
 const pwr=o=>U[o.u].c**.6*[1,2.3,5.4][o.s-1];
-function bot(G,p){let n=0;while(n++<12){let b=-1,v=-1;p.shop.forEach((u,i)=>{if(p.g<U[u].pr||R(G)<p.sl)return;const w=want(p,u);if(w>v){v=w;b=i}});if(b>=0&&(v>2.2||all(p).length<p.cap||p.g>9)){if(buy(G,p,b)<0){const x=p.bn.slice().sort((a,b)=>pwr(a)-pwr(b))[0];sell(G,p,x.id);if(buy(G,p,b)<1)break}}else if(p.g>=5)reroll(G,p);else break}field(G,p)}
+function bot(G,p){let n=0;while(n++<12){let b=-1,v=-1;p.shop.forEach((u,i)=>{if(p.g<U[u].pr||R(G)<p.sl)return;const w=want(p,u);if(w>v){v=w;b=i}});if(b>=0&&(v>2.2||all(p).length<cap(p)||p.g>9)){if(buy(G,p,b)<0){const x=p.bn.slice().sort((a,b)=>pwr(a)-pwr(b))[0];sell(G,p,x.id);if(buy(G,p,b)<1)break}}else if(p.g>=5)reroll(G,p);else break}field(G,p)}
 function field(G,p){const A=all(p),B=[],C=cap(p),fake={bd:B},L=A.slice();while(B.length<C&&L.length){let b=0,v=-1;L.forEach((o,i)=>{B.push(o);const s=pwr(o)+traits(fake).reduce((a,t)=>a+t.l*1.2,0);B.pop();if(s>v){v=s;b=i}});B.push(L.splice(b,1)[0])}p.bd=B;p.bn=Array(NB0).fill(null);for(const o of L){delete o.r;delete o.c;const i=p.bn.indexOf(null);if(i>=0)p.bn[i]=o;else p.g+=worth(o)}place(p)}
 const MID=[3,5,1,7,2,4,6,0],ROW={T:[5,4,3],W:[5,4,3],S:[3,4,2],P:[1,2,0],M:[3,2,1],A:[2,1,3]};
 /* 다른 펫과 겹쳐 보이지 않게 벌려서 놓음 */
@@ -75,8 +85,10 @@ const cub=(r,c)=>{const q=c-(r-(r&1))/2;return[q,r]},dist=(a,b)=>{const A=cub(a.
 function cu(F,o,sd,r,c){const u=U[o.u],hm=[1,1.8,3.24][o.s-1],am=[1,1.5,2.25][o.s-1];const x={id:F.n++,oid:o.id,sd,u:o.u,sp:u.sp,ro:u.ro,s:o.s,it:o.it.slice(),r,c,hp:u.hp*hm,mhp:u.hp*hm,ad:u.ad*am,ap:100,as:u.as,ar:u.ar,mr:u.mr,rg:u.rg,cr:.25,cd:1.4,mn:u.mn[0],mx:u.mn[1],vp:0,amp:0,dr:0,sh:[],stun:0,atk:0,bf:[],dot:[],n:0,rs:0,ds:0,tk:0,ab:u.ab,z:1};return x}
 function stat(x,t){if(t.ad)x.ad*=1+t.ad/100;if(t.as)x.as_=(x.as_||0)+t.as;if(t.ap)x.ap+=t.ap;if(t.mn)x.mn+=t.mn;if(t.df){x.ar+=t.df;x.mr+=t.df}if(t.hp){x.hp+=t.hp;x.mhp+=t.hp}if(t.rg&&x.rg>1)x.rg+=t.rg;if(t.vp)x.vp+=t.vp;for(const k of['ramp','am','rv','gs','fr','zp','ti','rg_','gr','cs','bn','mr_','ic','rd','th','sf'])if(t[k])x[k]=(x[k]||0)+t[k]}
 function side(F,p,sd){const L=[],T={};for(const t of traits(p))T[t.k]=t.l;for(const o of p.bd){const r=sd?NR*2-1-o.r:o.r,c=sd?NC-1-o.c:o.c;L.push(cu(F,o,sd,r,c))}const v=(k,a)=>SV[a||k][T[k]-1];
- for(const x of L){x.as_=0;for(const i of x.it)stat(x,ist(i));if(T.g&&x.sp==='g')x.sh.push([x.mhp*v('g')/100,12]);if(T.y&&x.sp==='y')x.rg_=(x.rg_||0)+v('y');if(T.k)x.as_+=v('k');if(T.d&&x.sp==='d')x.amp+=v('d');if(T.o&&x.sp==='o')x.o5=v('o');if(T.m&&x.sp==='m')x.po=v('m');if(T.W&&x.ro==='W'){x.ad*=1+v('W')/100;x.vp+=v('W','Wv')}if(T.T){const q=v('T')*(x.ro==='T'?1:1/3);x.ar+=q;x.mr+=q}if(T.A&&x.ro==='A')x.a10=v('A');if(T.M&&x.ro==='M')x.ap+=v('M');if(T.S&&x.ro==='S'){x.cr+=v('S')/100;x.cd+=v('S','Sd')/100}if(T.P)x.mn+=v('P');if(x.mx<1e8)x.mn=Math.min(x.mn,x.mx)}return L}
+ for(const x of L){x.as_=0;for(const i of x.it)stat(x,ist(i));if(T.g&&x.sp==='g')x.sh.push([x.mhp*v('g')/100,12]);if(T.y&&x.sp==='y')x.rg_=(x.rg_||0)+v('y');if(T.k)x.as_+=v('k');if(T.d&&x.sp==='d')x.amp+=v('d');if(T.o&&x.sp==='o')x.o5=v('o');if(T.m&&x.sp==='m')x.po=v('m');if(T.W&&x.ro==='W'){x.ad*=1+v('W')/100;x.vp+=v('W','Wv')}if(T.T){const q=v('T')*(x.ro==='T'?1:1/3);x.ar+=q;x.mr+=q}if(T.A&&x.ro==='A')x.a10=v('A');if(T.M&&x.ro==='M')x.ap+=v('M');if(T.S&&x.ro==='S'){x.cr+=v('S')/100;x.cd+=v('S','Sd')/100}if(T.P)x.mn+=v('P');if(x.mx<1e8)x.mn=Math.min(x.mn,x.mx)}cards(p,L);return L}
+function cards(p,L){if(!p.cd||!L.length)return;for(const x of L){if(has(p,'hp')){x.hp*=1.12;x.mhp*=1.12}if(has(p,'ad'))x.ad*=1.12;if(has(p,'as'))x.as_+=15;if(has(p,'df')){x.ar+=18;x.mr+=18}if(has(p,'sh'))x.sh.push([x.mhp*.12,12]);if(has(p,'mn')&&x.mx<1e8)x.mn=Math.min(x.mx,x.mn+20);if(has(p,'cr'))x.cr+=.15}if(has(p,'rv')){let b=L[0];for(const x of L)if(pwr({u:x.u,s:x.s})>pwr({u:b.u,s:b.s}))b=x;b.rv=1}}
 function fight(G,a,b,rng){const F={n:1,t:0,us:[],oc:{},ev:[],q:[],pj:[],end:0,w:-1,sd:rng||((G.sd^0x5bd1)+G.rd*131+a.i*7)};F.us=side(F,a,0);F.us.push(...side(F,b,1));for(const u of F.us)F.oc[u.r*NC+u.c]=u;
+ [a,b].forEach((p,sd)=>{if(has(p,'boom'))F.q.push({t:.5,f:()=>{for(const e of al(F,1-sd)){ev(F,'boom',e,{r:.4,c:'#ffb03a'});e.hp=Math.max(1,e.hp-e.mhp*.08)}}});if(has(p,'nap'))F.q.push({t:.6,f:()=>{const L=al(F,1-sd).sort((x,y)=>sd?y.r-x.r:x.r-y.r).slice(0,2);for(const e of L)stun(F,e,2.5)}})});
  /* 자객은 뒤로 뛰어듦 */for(const u of F.us)if(u.ro==='S'){let bst=null,bd=1e9;const rows=u.sd?[0,1,2]:[NR*2-1,NR*2-2,NR*2-3];for(const r of rows){for(let c=0;c<NC;c++)if(!F.oc[r*NC+c]){const d=Math.abs(c-(u.c))+Math.abs(r-rows[0])*2;if(d<bd){bd=d;bst=[r,c]}}if(bst)break}if(bst){F.q.push({t:.25,f:()=>{if(F.oc[bst[0]*NC+bst[1]]||u.dead)return;leave(F,u);u.fr=null;const f=[u.r,u.c];u.r=bst[0];u.c=bst[1];F.oc[u.r*NC+u.c]=u;u.jm={r:f[0],c:f[1],t:0,T:.5};u.stun=Math.max(u.stun,.55);ev(F,'jump',u)}})}}return F}
 const ev=(F,k,a,o)=>{if(F.ev.length<400)F.ev.push(Object.assign({k,a:a&&a.id,t:F.t},o))};
 const al=(F,sd)=>F.us.filter(u=>u.sd===sd&&!u.dead),foe=(F,u)=>al(F,1-u.sd);const leave=(F,u)=>{if(F.oc[u.r*NC+u.c]===u)delete F.oc[u.r*NC+u.c]};
@@ -124,4 +136,4 @@ function tick(F,dt){if(F.end)return;F.t+=dt;if(F.q.length){const L=F.q.filter(q=
   if(dist(u,u.tg)<=u.rg){if(u.ab&&u.mn>=u.mx&&!(u.lk>0)){cast(F,u);continue}if(u.atk<=0){swing(F,u,u.tg);u.atk=1/asp(F,u)}}else if((u.wt=(u.wt||0)-dt)<=0){if(!step(F,u,u.tg)){u.wt=.2;const L=foe(F,u).filter(e=>dist(u,e)<=u.rg);if(L.length)u.tg=near(F,u,L)}}}
  const a=al(F,0).length,b=al(F,1).length;if(!a||!b||F.t>=32){F.end=F.t;F.w=a&&!b?0:b&&!a?1:-1;F.left=F.w===0?a:b}}
 function sim(F,dt){let n=0;while(!F.end&&n++<4000){tick(F,dt||.05);F.ev.length=0}return F}
-return{SP,RO,BP,NC,NR,NB0,HP0,INC,SV,TD,U,IDS,BYC,ODD,R,pick,create,all,worth,cap,give,merge,deal,reroll,buy,sell,move,traits,next,pairs,settle,deaths,bot,field,fill,fight,tick,sim,cell,pos,dist,HX,HZ}})();
+return{CD,CDR,CDP,offer,take,SP,RO,BP,NC,NR,NB0,HP0,INC,SV,TD,U,IDS,BYC,ODD,R,pick,create,all,worth,cap,give,merge,deal,reroll,buy,sell,move,traits,next,pairs,settle,deaths,bot,field,fill,fight,tick,sim,cell,pos,dist,HX,HZ}})();
