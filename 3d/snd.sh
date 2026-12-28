@@ -33,3 +33,5 @@ latch metal_latch.ogg .4
 E
 
 for k in gopen:open:1.9 gfan:fan:3; do IFS=: read n f d <<<$k; ffmpeg -nostdin -v error -y -i ../aud/raw/$f.mp3 -ac 1 -ar 32000 -af "silenceremove=start_periods=1:start_threshold=-45dB,loudnorm=I=-16:TP=-1.5,afade=t=out:st=$(echo "$d-0.4"|bc):d=0.4" -t $d -b:a 56k -write_xing 0 -id3v2_version 0 snd/$n.mp3; done
+
+for k in wsw:sword3:0.85 wax:axe2:0.8 whm:hammer3:1.2; do IFS=: read n f d <<<$k; ffmpeg -nostdin -v error -y -i ../aud/$f.mp3 -ac 1 -ar 32000 -t $d -b:a 56k -write_xing 0 -id3v2_version 0 snd/$n.mp3; done
