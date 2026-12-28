@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=206');r('var MY=194','var MY=206')
+r('JGV=194','JGV=207');r('var MY=194','var MY=207')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -51,8 +51,8 @@ r('const on=ptWR()<=0;cx.save();cx.translate(p.x-cam.x,p.y-cam.y)','const on=ptW
 r("cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)","if(!D3DM){cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)")
 r("cx.stroke();cx.restore();\n const L=dumTxt(m)","cx.stroke();cx.restore()}\n const L=dumTxt(m)")
 # 펫 대격돌: 첫 화면 단추, 마을 입구, 온라인 연결
-r('<button onclick="go()" class="lgo">모험 시작</button>','<button onclick="go();window.tfQ=0" class="lgo">모험 시작</button><button onclick="tfTit()" class="lgo lgf">⚔️ 펫 대격돌</button>')
-r("let a=null;if(started&&P&&ptOK()","let a=null;if(started&&P&&!ui&&!DG&&!P.dead&&!PTU.on&&!CIN&&!PR.on&&Math.hypot(P.x-TFX,P.y-TFY-20)<95)a=['⚔️ 펫 대격돌 하기',()=>tfOpen()];else if(started&&P&&ptOK()")
+r('<button onclick="go()" class="lgo">모험 시작</button>','<button onclick="go();window.tfQ=0" class="lgo">모험 시작</button><button onclick="tfTit()" class="lgo lgf">⚔️ 패왕의 전장</button>')
+r("let a=null;if(started&&P&&ptOK()","let a=null;if(started&&P&&!ui&&!DG&&!P.dead&&!PTU.on&&!CIN&&!PR.on&&Math.hypot(P.x-TFX,P.y-TFY-20)<95)a=['⚔️ 패왕의 전장 들어가기',()=>tfOpen()];else if(started&&P&&ptOK()")
 r("cnDraw(T);cx.restore()}","cnDraw(T);tfMk();cx.restore()}")
 r("const R={me,up(){","const R={me,/* 펫 대격돌 방 */tfJoin(code,cb){if(!(cl&&cl.connected)||!/^(\\d{4}|list)$/.test(code))return null;const tb=NS+'_tft/'+code+'/',o={tb,cb};R._tf.add(o);cl.subscribe(tb+'+');return{set(v){try{if(cl.connected)cl.publish(tb+me,JSON.stringify(v),{qos:1,retain:false})}catch(e){}},off(){R._tf.delete(o);for(const q of R._tf)if(q.tb===tb)return;try{cl.unsubscribe(tb+'+')}catch(e){}}}},_tf:new Set(),up(){")
 r("c.on('message',(tp,buf)=>{","c.on('message',(tp,buf)=>{if(tp.startsWith(NS+'_tft/')){if(buf&&buf.length&&buf.length<8000)for(const o of [...R._tf])if(tp.startsWith(o.tb)&&tp!==o.tb+me)try{o.cb(JSON.parse(buf.toString()))}catch(e){}return}")
@@ -132,7 +132,8 @@ r("/* v165: 초보자 안내 */\n","""/* 연출 설정 */
 .dxz{margin:0 0 12px;border-radius:12px;overflow:hidden;background:#121a2c;border:1px solid #34435f}.dxz.all{border-color:#ffd34d}.dxz header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#0a0f1c77,#0a0f1c55),linear-gradient(90deg,var(--zc),#1c2740);text-shadow:0 1px 3px #000c}.dxz header b{font-size:15px}.dxz header small{font-size:12px;color:#e8eefc}.dxz header span{margin-left:auto;font-size:13px;font-weight:bold;color:#fff}.dxz.all header span{color:#ffe27a}
 .dxg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:7px;padding:8px}.dxc{position:relative;text-align:center;padding:6px 4px 8px;border-radius:10px;background:linear-gradient(#26344f,#18223a);min-width:0}.dxc>b{display:block;font-size:13px;line-height:1.25;word-break:keep-all}.dxc>small{font-size:12px;color:#a9bbdc}.dxc.bs{background:linear-gradient(#4d3a1c,#241a12);box-shadow:inset 0 0 0 1.5px #ffc94a}.dxc.bs>b{color:#ffe08a}.dxc em{position:absolute;z-index:1;top:5px;left:5px;font-style:normal;font-size:11px;font-weight:bold;padding:1px 6px;border-radius:6px;background:#ffc94a;color:#3a2400}
 .dxp{height:86px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:4px;background:radial-gradient(ellipse 42% 9% at 50% 95%,#0007,#0000)}.dxp img{height:84px;width:100%;max-width:92px;object-fit:contain}.dxp span{font-size:44px;line-height:80px}.dxc.no .dxp img,.dxc.no .dxp span{filter:brightness(0) opacity(.55)}.dxc.no{background:#161f33;box-shadow:none;outline:1px dashed #3c4c6c;outline-offset:-1px}.dxc.no>b{color:#7f90b2}.dxc.no>small{color:#7f90b2}.dxc.no em{background:#4a5672;color:#c9d4ea}
-/* 펫 대격돌 */
+/* 패왕의 전장 */
+.tfm h2.tlg{margin:-18px -18px 0;padding:20px 12px 16px;border-radius:20px 20px 0 0;background:radial-gradient(ellipse 70% 120% at 50% 0,#5a3aa8,#1c1440 72%);border-bottom:4px solid #f0b648;line-height:1}.tfm h2.tlg span{display:inline-block;font:400 clamp(34px,10.5vw,46px)/1.1 JGT,JGF,sans-serif;letter-spacing:.01em;color:#ffcf5a;background:linear-gradient(#fff8d8 12%,#ffd45a 46%,#e08a1e 54%,#ffe08a 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 0 #5a2a08) drop-shadow(0 4px 6px #0009)}@media(orientation:landscape) and (max-height:570px){.tfm:has(.tlg){gap:8px}.tfm h2.tlg{padding:9px 12px 6px}.tfm h2.tlg span{font-size:29px}}
 body.tfon #toast{top:auto;bottom:46%}
 #tfw{--ink:#4a2c18;--wd:#8a5a34;--wd2:#6b4226;--pp:#fff5de;--pp2:#ffe6b5;--or:#c8501c;--gr:#4f9a34;display:none;position:fixed;inset:0;z-index:39;overflow:hidden;background:#a9dbe0;color:var(--ink);font-family:JGF,sans-serif;font-size:15px;line-height:1.35;word-break:keep-all;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}#tfw *{box-sizing:border-box}#tfw i{font-style:normal}#tfw em{font-style:normal}
 #tfw button{font:inherit;margin:0;min-width:0;min-height:0;color:var(--ink);background:var(--pp2);border:2px solid var(--wd);border-radius:14px;padding:6px 10px;touch-action:manipulation;cursor:pointer}#tfw button.pri{background:var(--gr);border-color:#2f6a1d;color:#fff;box-shadow:0 3px 0 #2f6a1d}#tfw button.no{opacity:.5}#tfw button:focus-visible{outline:3px solid #2a7fc0}
@@ -203,8 +204,24 @@ r("<canvas id=pth></canvas><div class=pht></div></div>'","<canvas id=pth></canva
 r("if(t>=K.e&&!H.end){H.end=1;","if(t>=K.e&&!H.end){H.end=1;{const b=$('ptsk');b&&b.remove()}")
 r("#cnsk{position:absolute;","body.fp3 #lg{font-size:12px;right:auto;max-width:max(42vw,200px)}body.fp3 #lg div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}body.fp3 #lg div:nth-last-child(n+3){display:none}#ptw #ptsk,#cnsk{position:absolute;")
 r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
+# ---- 획득 장면 3D ----
+r("function cnPlay(g,it,S,done){const M=CNS[g],","function cnPlay(g,it,S,done){const M=D3S===2&&!S.no3?C3S[g]:CNS[g],")
+r("setTimeout(()=>fin(0),M.T*1000+700)","setTimeout(()=>fin(0),(M.T+(M.w||0))*1000+700)")
+r("if(g==9)cnBgm(0);\n const fr=","if(g==9||D3S===2)cnBgm(0);\n const fr=")
+r("const n=performance.now(),t=(n-t0)/1000;if(t>=M.T){fin(0);return}if(!au&&t<M.T-.3)au=cnAPlay(g,t);","const n=performance.now(),t=d3Ct(S,g,(n-t0)/1000,k);if(t>=M.T){fin(0);return}au=d3Au(au,g,t,S,M);")
+r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;S.c&&S.c.off&&S.c.off();sb2.remove();")
+r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
+r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-28',until:'2026-12-28',v:'v207',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'🌟 획득 장면을 전부 새로 만들었어요',items:[
+  ['🔨','전설','하늘 대장간에서 빛의 망치가 장비를 완성해요'],
+  ['⛓️','종결','붉은 달 아래에서 사슬이 끊어지고 봉인이 풀려요'],
+  ['👁️','레전드종결','세라핌이 내려오면 조이스틱으로 계단을 올라가 직접 얻어요. PC는 WASD나 방향키로 움직여요']]},
+ {h:'⚔️ 펫 대격돌의 새 이름: 패왕의 전장',items:[
+  ['⚔️','새 이름','펫 대격돌이 패왕의 전장으로 바뀌었어요'],
+  ['🏠','끝나면 첫 창으로','한 판이 끝나면 마을로 나가지 않고 패왕의 전장 첫 창으로 돌아가요']]}]},
 {day:'2026-12-28',until:'2026-12-28',v:'v206',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
  {h:'🃏 펫 대격돌이 더 재밌어졌어요',items:[
   ['🃏','랜덤 카드','2, 4, 6, 8라운드에 카드 3장 중 하나를 골라요. 모두 18가지예요'],
