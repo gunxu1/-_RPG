@@ -53,7 +53,7 @@ function move(p,id,to,noB){const o=all(p).find(q=>q.id===id);if(!o)return 0;cons
  if(!(to.r>=0&&to.r<NR&&to.c>=0&&to.c<NC))return 0;const x=p.bd.find(q=>q.r===to.r&&q.c===to.c);if(x===o)return 0;if(x){if(on){x.r=o.r;x.c=o.c}else{p.bd.splice(p.bd.indexOf(x),1);delete x.r;delete x.c;p.bn[fb]=x}}else if(!on){if(p.bd.length>=cap(p))return -1;p.bn[fb]=null}if(!on)p.bd.push(o);o.r=to.r;o.c=to.c;return 1}
 function traits(p){const s={},c={};for(const o of p.bd)s[o.u]=1;for(const u in s){c[U[u].sp]=(c[U[u].sp]||0)+1;c[U[u].ro]=(c[U[u].ro]||0)+1}return Object.keys(c).map(k=>{let l=0;BP.forEach((b,i)=>{if(c[k]>=b)l=i+1});return{k,n:c[k],l}}).sort((a,b)=>b.l-a.l||b.n-a.n)}
 /* ---- 라운드 ---- */
-function next(G){G.rd++;for(const p of G.pl){if(p.hp<=0)continue;p.g+=INC;p.cap=capR(G.rd);deal(G,p);if(p.bot)bot(G,p);else fill(p)}}
+function next(G){G.rd++;for(const p of G.pl){if(p.hp<=0)continue;p.g+=INC;p.cap=capR(G.rd);if(p.hu)continue;deal(G,p);if(p.bot)bot(G,p);else fill(p)}}
 function pairs(G){const A=G.pl.filter(p=>p.hp>0).map(p=>p.i);let L=null;for(let k=0;k<12;k++){const B=shuf(G,A.slice());let bad=0;for(let i=0;i+1<B.length;i+=2)if(G.lastV[B[i]]===B[i+1])bad++;if(!L||bad<L.bad)L={bad,B};if(!bad)break}const o=[],B=L.B;for(let i=0;i+1<B.length;i+=2){o.push([B[i],B[i+1],0]);G.lastV[B[i]]=B[i+1];G.lastV[B[i+1]]=B[i]}if(B.length%2){const a=B[B.length-1],g=pick(G,B.slice(0,-1));o.push([a,g,1]);G.lastV[a]=g}return o}
 /* w: 0 앞쪽 승, 1 뒤쪽 승, -1 비김. 진 쪽은 하트 1 + 살아남은 적 2마리마다 1 */
 function settle(G,a,b,gh,w,left){const W=p=>{p.sk=p.sk>0?p.sk+1:1},L=(p,n)=>{p.sk=p.sk<0?p.sk-1:-1;p.hp=Math.max(0,p.hp-n);p.ld=n;if(p.hp<=0&&!p.pos)p.nd=1},d=1+Math.ceil(left/2);if(w===0){W(a);if(!gh)L(b,d)}else if(w===1){L(a,d);if(!gh)W(b)}else{L(a,1);if(!gh)L(b,1)}}
@@ -123,5 +123,5 @@ function tick(F,dt){if(F.end)return;F.t+=dt;if(F.q.length){const L=F.q.filter(q=
   if(u.dead)continue;if(u.stun>0){u.stun-=dt;continue}if(u.mv){u.mv.t+=dt;if(u.mv.t>=u.mv.T)u.mv=null;continue}if(u.cst>0)continue;if(!u.tg||u.tg.dead||dist(u,u.tg)>u.rg&&!(u.stk>0)){const L=foe(F,u);if(!L.length)continue;u.tg=near(F,u,L)}u.stk=(u.stk||0)-dt;u.atk-=dt;
   if(dist(u,u.tg)<=u.rg){if(u.ab&&u.mn>=u.mx&&!(u.lk>0)){cast(F,u);continue}if(u.atk<=0){swing(F,u,u.tg);u.atk=1/asp(F,u)}}else if((u.wt=(u.wt||0)-dt)<=0){if(!step(F,u,u.tg)){u.wt=.2;const L=foe(F,u).filter(e=>dist(u,e)<=u.rg);if(L.length)u.tg=near(F,u,L)}}}
  const a=al(F,0).length,b=al(F,1).length;if(!a||!b||F.t>=32){F.end=F.t;F.w=a&&!b?0:b&&!a?1:-1;F.left=F.w===0?a:b}}
-function sim(F){let n=0;while(!F.end&&n++<1000){tick(F,.05);F.ev.length=0}return F}
+function sim(F,dt){let n=0;while(!F.end&&n++<4000){tick(F,dt||.05);F.ev.length=0}return F}
 return{SP,RO,BP,NC,NR,NB0,HP0,INC,SV,TD,U,IDS,BYC,ODD,R,pick,create,all,worth,cap,give,merge,deal,reroll,buy,sell,move,traits,next,pairs,settle,deaths,bot,field,fill,fight,tick,sim,cell,pos,dist,HX,HZ}})();
