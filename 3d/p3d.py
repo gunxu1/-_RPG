@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=207');r('var MY=194','var MY=207')
+r('JGV=194','JGV=208');r('var MY=194','var MY=208')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -214,6 +214,14 @@ r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cn
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-28',until:'2026-12-28',v:'v208',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'👑 획득 장면을 더 다듬었어요',items:[
+  ['👑','전설','왕을 베는 장면으로 돌아왔어요. 밤의 왕좌실에서 스쳐 지나가며 한 번에 베어요'],
+  ['⛓️','종결','장비가 월식 앞까지 떠올라 번개를 모은 뒤 끊김 없이 내리꽂혀요']]},
+ {h:'🗺️ 맵과 날씨를 고쳤어요',items:[
+  ['🌤️','낮과 밤','너무 빨리 바뀌던 낮과 밤이 이제 5분마다 바뀌어요'],
+  ['🏘️','2D 로비와 훈련장','겹치고 비어 있던 건물, 길, 나무를 넓어진 맵에 맞게 다시 놓았어요'],
+  ['🌲','2D 사냥터','넓어진 만큼 눈밭과 장식을 채웠어요']]}]},
 {day:'2026-12-28',until:'2026-12-28',v:'v207',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
  {h:'🌟 획득 장면을 전부 새로 만들었어요',items:[
   ['🔨','전설','하늘 대장간에서 빛의 망치가 장비를 완성해요'],
@@ -326,6 +334,7 @@ r("const NOTES=[\n","""const NOTES=[
  ['✨','스킬 소리','불, 얼음, 번개, 빛, 시간 같은 속성마다 소리가 달라요'],
  ['⚙️','화질 바꾸기','렉이 있으면 설정의 3D 화질에서 낮춰 주세요. 2D로 되돌릴 수도 있어요']]}]},
 """)
+exec(open('map2d.py',encoding='utf-8').read())
 # ---- 3D 코드 넣기 ----
 g=(open('d3glue.js',encoding='utf-8').read()+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None

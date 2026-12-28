@@ -134,9 +134,9 @@ function d3Busy(){if(TF.on)return 1;const h=D3S===2&&PTU.on&&PTU.hat,p=D3S===2&&
 function d3Hat(H,k,W0,Q0,t,C){if(H.no3||!D3.ok())return 0;try{const id=H.id,D=PTD[id],e=t-HT.x;D3CN=1;if(!H.ic){D3.cineOff();H.ic=H.f.concat(-1).map(f=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');g.translate(64,64);g.scale(2.6,2.6);f<0?pElm(g,H.e,0):pFr(g,f);return c})}
  let tx=null;if(!H.tx||t>HT.c[0]-.25&&t<HT.x){if(!H.tx){H.tx=document.createElement('canvas');H.tx.width=H.tx.height=512}const g=H.tx.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,512,512);g.drawImage(htEgg(id),0,0,512,512);g.setTransform(6.4,0,0,6.4,256,268.8);const L=cnS(t,HT.c[0],HT.h);if(L>0){g.save();g.clip(pP2(HEP));g.globalCompositeOperation='lighter';cnGlow(g,0,0,46,C,L*.4);if(L>.4)pDrIn(g,id,L*.7);g.restore()}htCrk(g,id,t,1);if(id==='o')for(let i=0;i<5;i++){const q=cnS(t,HT.c[0]+i*.24-.2,HT.c[0]+i*.24);if(q>0){g.save();g.globalAlpha=q;g.translate((i-2)*9.4,-(i-2)*6.8);const z=.78*(1+(1-q*q)*3);htIt(g,'o',i,z,0);g.restore()}}tx=H.tx}
  D3.resize(W0,Q0,Math.min(devicePixelRatio||1,2));if(!D3.cine('hatch',{t,id,C,sh:H.sh?1:0,HT,P:htPose(id,Math.min(t,HT.x)),Z0:htPose(id,HT.x),R:e>0?htEnt(id,e):null,es:e>0?htS(e):0,ic:H.ic,e1:PEL[D[1]][1],e2:PEL[D[2]][1],tex:tx,lite:LFX}))return 0;d3Cpy(k,k.getContext('2d'));return 1}catch(x){console.error(x);H.no3=1;return 0}}
-function d3Cin(g,c,k,t,W,H,it,S){if(D3S!==2||S.no3||!D3.ok())return 0;try{D3CN=1;D3.resize(innerWidth,innerHeight,Math.min(devicePixelRatio||1,2));if(!D3.cine(g,d3CiS(it,S,t)))return 0;const m=c.getTransform();d3Cpy(k,c);c.setTransform(m);if(g===9){cn9T(c,t+1.35,W,H);if(S.c)d3Joy(c,k,S)}return 1}catch(x){console.error(x);S.no3=1;return 0}}
+function d3Cin(g,c,k,t,W,H,it,S){if(D3S!==2||S.no3||!D3.ok())return 0;try{D3CN=1;D3.resize(innerWidth,innerHeight,Math.min(devicePixelRatio||1,2));if(!D3.cine(g,d3CiS(it,S,t)))return 0;const m=c.getTransform();d3Cpy(k,c);c.setTransform(m);if(g===9){cn9T(c,t+1.35,W,H);if(S.c)d3Joy(c,k,S)}{const M=C3S[g],f=M?cnS(t,M.T-.5,M.T-.04):0;if(f>0){c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=f;c.fillStyle=M.c;c.fillRect(0,0,k.width,k.height);c.restore()}}return 1}catch(x){console.error(x);S.no3=1;return 0}}
 /* 획득 장면 3D: 길이·소리·레전드종결 직접 조작 */
-const C3S={9:{T:13.1,w:32,f:cn9,c:'#07041a',s:[]},8:{T:8.2,w:0,f:cn8,c:'#0c0206',s:[]},7:{T:7.4,w:0,f:cn7,c:'#120a02',s:[]}},C3={a:5.6,g:9.05,z0:9.7,tz:-2.88};
+const C3S={9:{T:13.1,w:32,f:cn9,c:'#07041a',s:[]},8:{T:8.9,w:0,f:cn8,c:'#0c0206',s:[]},7:{T:8.0,w:0,f:cn7,c:'#120a02',s:[]}},C3={a:5.6,g:9.05,z0:9.7,tz:-2.88};
 const c3K=g=>D3S===2?'3'+g:g;
 /* 5.6초까지는 그냥 보고, 그다음은 내가 걸어가서 닿을 때까지 기다림. 가만히 있으면 8초 뒤 혼자 걸어감 */
 function d3Ct(S,g,r,k){S.a=r;if(g!==9||D3S!==2||S.no3)return S.g9!=null?C3.g+r-S.g9:r;if(r<C3.a)return r;let C=S.c;if(!C){C=S.c={x:0,z:C3.z0,ry:0,mv:0,t:0,st:0,id:0,l:r,jx:0,jy:0,K:{}};d3JoyOn(S,k)}const dt=Math.min(.05,Math.max(0,r-C.l));C.l=r;
@@ -226,8 +226,8 @@ const JFL=[['타격감',[['hs','역경직','칼이 닿는 순간 나와 몬스�
  ['스킬·발사체',[['ch','기 모으기','마력탄·화살·카드가 다시 준비되기 1.2초 전부터 손에 빛이 모이고, 다 차면 깜빡여요'],['mz','발사 섬광','쏘는 순간 손앞에서 별 모양 불꽃이 터져요'],['tl','꼬리','날아가는 자리에 주황·금색 꼬리가 남아요']]],
  ['빛·날씨',[['dn','낮과 밤','하루가 지나가는 시간(초). 던전과 펫 방은 그대로'],['li','조명과 그림자','밤과 던전이 어두워지고, 등불 반대쪽으로 그림자가 늘어져요'],['fk','흔들리는 불빛','등불의 밝기와 넓이가 일렁여요'],['rn','비','폭포와 호수에만 내려요'],['sn','눈','설산에만 내려요'],['wd','바람','풀과 나무가 흔들리고, 지나가면 풀이 눕어요']]],
  ['소리·진동',[['hsn','타격음','맞는 순간 짧고 날카로운 소리가 겹쳐요'],['pt','소리 높낮이','같은 소리도 매번 조금씩 다르게 나요'],['bs','묵직한 저음','타격음 아래에 "쿵" 소리가 깔려요'],['hp','진동','맞거나 치명타일 때 울려요 (안드로이드 폰, 게임패드)']]]];
-const JK=[].concat(...JFL.map(g=>g[1].map(q=>q[0]))),JD=k=>k==='dn'?29:100,JW={tr:1,fl:1,hs:1,sp:1,mz:1,fk:1,hp:1};let JCF={},JRD=0,JOP=0;
-try{const q=JSON.parse(localStorage.getItem('jgfx3')||'{}');JRD=q.r?1:0;for(const k of JK){const a=q.c&&q.c[k];if(Array.isArray(a))JCF[k]=[a[0]?1:0,jClamp(k,a[1])]}}catch(e){}
+const JK=[].concat(...JFL.map(g=>g[1].map(q=>q[0]))),JD=k=>k==='dn'?600:100,JW={tr:1,fl:1,hs:1,sp:1,mz:1,fk:1,hp:1};let JCF={},JRD=0,JOP=0;
+try{const q=JSON.parse(localStorage.getItem('jgfx3')||'{}');JRD=q.r?1:0;for(const k of JK){const a=q.c&&q.c[k];if(Array.isArray(a)&&!(k==='dn'&&a[1]===29))/* 예전 기본값(29초)은 새 기본값으로 */JCF[k]=[a[0]?1:0,jClamp(k,a[1])]}}catch(e){}
 function jClamp(k,v){v=Math.round(+v);if(!isFinite(v))v=JD(k);return k==='dn'?Math.max(10,Math.min(1800,v)):Math.max(0,Math.min(200,v))}
 const jG=k=>JCF[k]||[1,JD(k)];
 function jSave(){try{localStorage.setItem('jgfx3',JSON.stringify({r:JRD,c:JCF}))}catch(e){}}
