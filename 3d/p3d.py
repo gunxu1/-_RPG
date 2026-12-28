@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=210');r('var MY=194','var MY=210')
+r('JGV=194','JGV=211');r('var MY=194','var MY=211')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -213,7 +213,12 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[1].t,pages:NOTES[0].pages.concat(NOTES[1].pages)},")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v211',lab:'',t:'❤️ 던전 체력바',pages:[
+ {h:'❤️ 던전 체력바',items:[
+  ['❤️','머리 위 체력바','던전에 들어가면 내 캐릭터 머리 위에 체력바가 보여요. 많이 닳으면 빨간색으로 바뀌어요'],
+  ['👥','파티 친구도','파티 던전에서는 같이 간 친구들 머리 위에도 체력바가 보여요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v210',lab:'',t:'🧊 3D 업데이트',pages:[
  {h:'🧊 종결RPG가 3D가 됐어요',items:[
   ['🖥️','2D와 3D 고르기','처음 들어오면 3D와 2D 중에 골라요. 설정에서 언제든 바꿀 수 있고, 어느 쪽이든 기록은 그대로 이어져요'],
@@ -256,6 +261,10 @@ r("const NOTES=[\n","""const NOTES=[
 # ---- 3D가 고장 나면 스스로 2D로 ----
 r("if(D3S>0)d3Draw();else{","if(D3S>0)try{d3Draw();D3ER=0}catch(e){console.error(e);if(++D3ER>12)d3Fail()}else{")
 r("n.day.replace(/-/g,'.')+(n.lab||'')+'</span>","n.day.replace(/-/g,'.')+(/^v/.test(n.v||'')?' · '+n.v:'')+(n.lab||'')+'</span>")
+# ---- 던전 머리 위 체력바 ----
+r("function bar(x,y,w,h,p,c){","/* 던전에서 사람 머리 위 체력바 (x=가운데, y=위쪽) */const DHP={},DHL=[];function dgHp(k,v,x,y){v=Math.max(0,Math.min(1,+v||0));const o=DHP[k]??v,q=DHP[k]=Math.abs(o-v)<.004?v:o+(v-o)*.25,W=46,c=v>.3?['#8af59a','#22b04c']:['#ff9a8a','#d0202a'];cx.globalAlpha=1;cx.fillStyle='#000c';cx.fillRect(x-W/2-1,y,W+2,7);const g=cx.createLinearGradient(0,y+1,0,y+6);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);cx.fillStyle=g;cx.fillRect(x-W/2,y+1,W*q,5)}\nfunction bar(x,y,w,h,p,c){")
+r("String(q.n).slice(0,12),X,Y-50-qy);","String(q.n).slice(0,12),X,Y-50-qy);if(DG&&!q.dd)DHL.push([p.peer,(+q.php||0)/100,X,Y-42-qy]);")
+r("cx.fillText((ADM?'👑 ':'')+(P.nick||''),PX,PY-50-my_);","cx.fillText((ADM?'👑 ':'')+(P.nick||''),PX,PY-50-my_);if(DG){for(const a of DHL)dgHp(...a);if(!P.dead)dgHp('me',P.hp/MHP(),PX,PY-42-my_)}DHL.length=0;")
 # ---- 파괴 확률: +5부터 1%p씩 (요청) ----
 r(".01,.01,.02,.02,.03,.03,.04,.04,.05,.05,.06,.07,.08,.09,.10,.12][e]??.12",".02,.02,.03,.03,.04,.04,.05,.05,.06,.06,.07,.08,.09,.10,.11,.13][e]??.13")
 # ---- 대장간 3D ----
