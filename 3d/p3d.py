@@ -88,13 +88,29 @@ r("cx=c;M.f(c,t,k.width/u,k.height/u,it,S)}","cx=c;d3Cin(g,c,k,t,k.width/u,k.hei
 r("const S={lo:LFX,eq,cls:P.cls},J=[()=>cnSp(it.t,it.g),","const S={lo:LFX,eq,cls:P.cls};if(D3S===2){setTimeout(()=>{D3CN=1;D3.cineWarm(g,d3CiS(it,S,0))},260);return S}const J=[()=>cnSp(it.t,it.g),")
 r("g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';","g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';d3Pl(it,top);")
 r("탭하여 닫기</p>';gcok=1;","탭하여 닫기</p>';d3PlO();gcok=1;")
-r("#gc button{pointer-events:auto}","#d3v{position:fixed;display:none;z-index:3;transform:translateX(-50%);padding:4px 9px;border-radius:9px;border:1.5px solid #8fb4e8;background:#141d33d9;color:#dff0ff;font-size:12px;font-weight:bold;white-space:nowrap;touch-action:manipulation}body.ptin #d3v{display:none!important}#gc button{pointer-events:auto}#gc .g3c{position:absolute;inset:0;width:100%;height:100%}#gc.g3>:not(.g3c){position:relative}#gc.g3{justify-content:flex-end;padding:0 10px calc(5vh + env(safe-area-inset-bottom,0px));box-sizing:border-box}#gc.g3.g10[style*=\"flex\"]{display:grid!important;grid-template-columns:1fr 1fr;align-content:end;justify-items:center;gap:4px 6px}#gc.g3.g10>:not(.rv):not(.g3c){grid-column:1/3}#gc.g3.g10 .rv[style*=\"34px\"]{grid-column:1/3;width:auto;font-size:24px!important;padding:2px 16px}#gc.g3.g10 .rv:not([style*=\"34px\"]){margin:0;width:100%;box-sizing:border-box;padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden}#gc.g3 .rv{padding:3px 14px;border-radius:12px;background:#120c30b8;font-size:16px}#gc.g3 p{margin:4px 0;text-shadow:0 1px 4px #000}@media (min-aspect-ratio:1/1){#gc.g3{justify-content:center;padding:6px 3vw 6px 51vw}#gc.g3.g10{align-content:center}}")
+r("#gc button{pointer-events:auto}","#d3v,#d3l{position:fixed;display:none;z-index:3;transform:translateX(-50%);padding:4px 9px;border-radius:9px;border:1.5px solid #8fb4e8;background:#141d33d9;color:#dff0ff;font-size:12px;font-weight:bold;white-space:nowrap;touch-action:manipulation}body.ptin #d3v,body.ptin #d3l{display:none!important}#d3l.on{border-color:#ffd34d;color:#ffd34d}#gc button{pointer-events:auto}#gc .g3c{position:absolute;inset:0;width:100%;height:100%}#gc.g3>:not(.g3c){position:relative}#gc.g3{justify-content:flex-end;padding:0 10px calc(5vh + env(safe-area-inset-bottom,0px));box-sizing:border-box}#gc.g3.g10[style*=\"flex\"]{display:grid!important;grid-template-columns:1fr 1fr;align-content:end;justify-items:center;gap:4px 6px}#gc.g3.g10>:not(.rv):not(.g3c){grid-column:1/3}#gc.g3.g10 .rv[style*=\"34px\"]{grid-column:1/3;width:auto;font-size:24px!important;padding:2px 16px}#gc.g3.g10 .rv:not([style*=\"34px\"]){margin:0;width:100%;box-sizing:border-box;padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden}#gc.g3 .rv{padding:3px 14px;border-radius:12px;background:#120c30b8;font-size:16px}#gc.g3 p{margin:4px 0;text-shadow:0 1px 4px #000}@media (min-aspect-ratio:1/1){#gc.g3{justify-content:center;padding:6px 3vw 6px 51vw}#gc.g3.g10{align-content:center}}")
 # 설정
 k=s.index("let h='<h3 style=\"margin:6px 0\">⚙️ 설정</h3>");e=s.index("<div class=sbox><b>🔊 소리</b>",k)
-s=s[:e]+"<div class=sbox><b>🧊 3D 화면</b><div class=srow><span>3D로 보기</span><button onclick=\"d3Set('+(D3EN&&D3S>0?0:1)+')\">'+(D3S>0?'켜짐':'꺼짐')+'</button></div><div class=srow><span>3D 화질</span>'+[['낮음',0],['보통',1],['높음',2]].map(q=>'<button onclick=\"d3Qset('+q[1]+')\"'+(D3QF.q===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>시점</span>'+[['기본',0],['1인칭',1]].map(q=>'<button onclick=\"d3View('+q[1]+')\"'+(D3V.on===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div></div>"+s[e:]
+s=s[:e]+"<div class=sbox><b>🧊 3D 화면</b><div class=srow><span>3D로 보기</span><button onclick=\"d3Set('+(D3EN&&D3S>0?0:1)+')\">'+(D3S>0?'켜짐':'꺼짐')+'</button></div><div class=srow><span>3D 화질</span>'+[['낮음',0],['보통',1],['높음',2]].map(q=>'<button onclick=\"d3Qset('+q[1]+')\"'+(D3QF.q===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>시점</span>'+[['기본',0],['1인칭',1]].map(q=>'<button onclick=\"d3View('+q[1]+')\"'+(D3V.on===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 화면 고정</span>'+[['끄기',0],['켜기',1]].map(q=>'<button onclick=\"d3Lock('+q[1]+')\"'+(D3V.lk===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div></div>"+s[e:]
+# ---- 스킬 3D 연결 · 부화 건너뛰기 ----
+r("SCH.push=function(...a){if(typeof CURSK!=='undefined'&&CURSK)a.forEach(c=>{if(c&&!c.sk)c.sk=CURSK});","SCH.push=function(...a){if(typeof CURSK!=='undefined'&&CURSK)a.forEach(c=>{if(c&&!c.sk){c.sk=CURSK;c.fn=d3Tag(c.fn)}});")
+r("if(wd>0){skWind(id);","if(wd>0){d3Tag(skWind)(id);")
+r("/* v57: 보스 고유 스킬 획득 연출","d3SkWrap();\n/* v57: 보스 고유 스킬 획득 연출")
+r("if(P.shd>0&&!(D3S>0&&!D3PH)){","if(P.shd>0&&!(D3S>0)){")
+r("for(const f of SFX){if(!f.g)continue;const q=","for(const f of SFX){if(!f.g||D3S>0&&(f.s3||f.k=='tm'||f.k=='bx'))continue;const q=")
+r("for(const p of PJ){if(D3S>0){if(!D3PH)break;","for(const p of PJ){if(D3S>0){if(!D3PH||D3S===2)break;")
+r("<canvas id=pth></canvas><div class=pht></div></div>'","<canvas id=pth></canvas><div class=pht></div><button id=ptsk>건너뛰기 ⏭</button></div>'")
+r("if(t>=K.e&&!H.end){H.end=1;","if(t>=K.e&&!H.end){H.end=1;{const b=$('ptsk');b&&b.remove()}")
+r("#cnsk{position:absolute;","#ptw #ptsk,#cnsk{position:absolute;")
+r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
 {day:'2026-12-28',until:'2026-12-28',v:'v194',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'⚡ 스킬이 모두 3D가 됐어요',items:[
+ ['⚡','스킬 31개','기본 스킬, 직업 스킬, 보스 스킬의 연출을 하나하나 입체로 새로 만들었어요. 피해와 범위, 쿨타임은 그대로예요'],
+ ['🔒','1인칭 화면 고정','1인칭에서 고정 단추(PC는 L키)를 누르면 화면이 돌거나 흔들리지 않아요'],
+ ['🐣','부화 건너뛰기','펫이 태어나는 장면 오른쪽 위에 건너뛰기 버튼이 생겼어요'],
+ ['📏','크기','캐릭터는 더 크게, 사냥터 몬스터는 더 작게 보여요. 맞는 범위는 그대로예요']]},
  {h:'👁 1인칭 시점이 생겼어요',items:[
  ['👁','보는 방법','작은 지도 아래 단추, 설정, PC는 V키로 켜고 꺼요. 처음에는 기본 시점이에요'],
  ['👆','움직이는 방법','왼쪽 조이스틱으로 걷고 화면 오른쪽을 밀면 둘러봐요. PC는 마우스나 ← → 키로 돌려요'],
@@ -123,7 +139,7 @@ r("const NOTES=[\n","""const NOTES=[
 # ---- 3D 코드 넣기 ----
 g=open('d3glue.js',encoding='utf-8').read().replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
-s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{d3View,d3Set,d3Qset});\n/*JGEND*/",1)
+s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
 s=s[:k]+g+s[k:]
 eng=open(B+'d3.min.js',encoding='utf-8').read().replace('</script','<\\/script')
