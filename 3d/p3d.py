@@ -1,5 +1,5 @@
 import json,base64,re
-s=open('new193.html',encoding='utf-8').read()
+s=open('new194.html',encoding='utf-8').read()
 def r(o,n,c=1):
     global s
     k=s.count(o)
@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=193','JGV=194');r('var MY=193','var MY=194')
+r('JGV=194','JGV=195');r('var MY=194','var MY=195')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -52,12 +52,12 @@ r("cx.stroke();cx.restore();\n const L=dumTxt(m)","cx.stroke();cx.restore()}\n c
 # 펫
 r("function pbDraw(id){ptPowD();","function pbDraw(id){if(D3S<1)ptPowD();")
 r("const S=PB,X=S.x-cam.x,Y=S.y-cam.y;if(X<-90","const S=PB,X=S.x-cam.x,Y=S.y-cam.y;if(D3S>0){const A=S.at&&S.at.k===id?ptPose(S.at):null;D3P.push({id:'pme',k:id,sh:ptShn(id)?1:0,x:S.x+(A?A.x:0),y:S.y+(A?A.y:0),lift:A?A.h:0,A:A?{r:A.r,f:A.f,sx:A.sx,sy:A.sy,spin:A.spin||0,dx:S.at.x,dy:S.at.y}:null,st:S.st,tt:A?S.at.t:S.st==='idle'||S.st==='sleep'?S.T:S.t,w:S.w,mv:!A&&S.st==='walk',f:S.f,home:1,nm:PTD[id][0]});return}if(X<-90")
-r("PTON>=(LFX?4:12))return;PTON++;","PTON>=(LFX?4:12))return;PTON++;if(D3S>0){D3P.push({id:'p'+id,k,sh:q.ps===1?1:0,x:S.x,y:S.y,mv:S.mv,st:S.mv?'walk':'idle',tt:S.T,w:S.w,f:S.f,home:1,nm:PTD[k][0]});return}")
+r("PTON++;if(k==='g')return petPeer(S,q,x,y,id);","PTON++;if(k==='g')return petPeer(S,q,x,y,id);if(D3S>0){D3P.push({id:'p'+id,k,sh:q.ps===1?1:0,x:S.x,y:S.y,mv:S.mv,st:S.mv?'walk':'idle',tt:S.T,w:S.w,f:S.f,home:1,nm:PTD[k][0]});return}")
 r("const X=S.x-cam.x,Y=S.y-cam.y;if(X<-60||X>VW*ZOOM+60||Y<-10||Y>VH*ZOOM+80||PTON","const X=S.x-cam.x,Y=S.y-cam.y;if(D3S<1&&(X<-60||X>VW*ZOOM+60||Y<-10||Y>VH*ZOOM+80)||PTON")
 # 감자욱: 구르기·땅파기·새싹
 r("petUpd(dt);const S=PET,X=S.x-cam.x,Y=S.y-cam.y;if(X<-80||X>VW*ZOOM+80||Y<-120||Y>VH*ZOOM+80)return drawPetParts(X,Y);","petUpd(dt);const S=PET,X=S.x-cam.x,Y=S.y-cam.y;if(D3S<1&&(X<-80||X>VW*ZOOM+80||Y<-120||Y>VH*ZOOM+80))return drawPetParts(X,Y);if(D3S<1){")
 r("cx.ellipse(X,Y+2,13-Math.min(4,air/10),4.6,0,0,6.3);cx.fill();cx.restore();","cx.ellipse(X,Y+2,13-Math.min(4,air/10),4.6,0,0,6.3);cx.fill();cx.restore()}")
-r(" const k=1;cx.save();\n if(S.st==='bury'"," if(D3S>0){const lk=S.st==='dig'?(t<.5?0:Math.min(1,(t-.5)/.35)):S.st==='bury'?1:S.st==='out'?(t<.5?1:Math.max(0,1-(t-.5)/.28)):0,gr=S.st==='dig'?Math.max(t<.5?.62*(1-t*2):0,Math.min(.1,Math.max(0,t-1)*.7)):S.st==='bury'?Math.max(.1,spr):S.st==='out'?(t<.5?spr:.62*Math.min(1,(t-.5)/.28)):S.st==='roll'?.3:.62;S.lk3=lk;D3P.push({id:'pme',k:'g',sh:ptShn('g')?1:0,x:S.x,y:S.y,g:{sx,sy,rot,hop,depth,mode,limbs,arm,spr:gr,sw,roll:S.st==='roll'?1:0},st:S.st==='happy'?'happy':'idle',tt:t,f:S.face,home:1,nm:S.st==='bury'||S.st==='dig'?'':PTD.g[0]});return}\n const k=1;cx.save();\n if(S.st==='bury'")
+r(" const k=1;cx.save();\n if(S.st==='bury'"," if(D3S>0){const lk=S.st==='dig'?(t<.5?0:Math.min(1,(t-.5)/.35)):S.st==='bury'?1:S.st==='out'?(t<.5?1:Math.max(0,1-(t-.5)/.28)):0,gr=S.st==='dig'?Math.max(t<.5?.62*(1-t*2):0,Math.min(.1,Math.max(0,t-1)*.7)):S.st==='bury'?Math.max(.1,spr):S.st==='out'?(t<.5?spr:.62*Math.min(1,(t-.5)/.28)):S.st==='roll'?.3:.62;S.lk3=lk;D3P.push({id:PWO?'p'+PWO.id:'pme',k:'g',sh:petSh()?1:0,x:S.x,y:S.y,g:{sx,sy,rot,hop,depth,mode,limbs,arm,spr:gr,sw,roll:S.st==='roll'?1:0},st:S.st==='happy'?'happy':'idle',tt:t,f:S.face,home:1,nm:S.st==='bury'||S.st==='dig'?'':PTD.g[0]});return}\n const k=1;cx.save();\n if(S.st==='bury'")
 # 1인칭: 펫 자리 · 이동 방향
 r("const tx=P.x+(P.fx<0?52:-52),ty=P.y+13,","const [tx,ty]=d3Pt(P.x+(P.fx<0?52:-52),P.y+13),")
 r("const tx=P.x+sg*46,ty=P.y+13,","const [tx,ty]=d3Pt(P.x+sg*46,P.y+13),")
@@ -70,7 +70,10 @@ r("top==9?1400:1500)}else setTimeout(()=>rev(),1500)","top==9?2400:2500)}else se
 r("for(let i=0;i<12;i++)setTimeout(()=>snd(180+i*50,.08,'square',.06),i*110);","for(let i=0;i<12;i++)setTimeout(()=>snd(180+i*50,.08,'square',.06),i*(205-i*2));")
 r("setTimeout(tck,1700)","setTimeout(tck,2700)")
 # ---- 이펙트·소리 연결 ----
-r("function atkFx(g,t){","function atkFx(g,t){d3Swing(g,t);if(D3S===2&&g<6)return;")
+r("function hitFx(m){const g=P.w?P.w.g:0;","function hitFx(m){const g=P.w?P.w.g:0;if(D3S===2){if(g>=6)D3.skill('hit',{x:m.x,y:m.y,g});return}")
+# 1인칭: 보고 있는 쪽의 적을 먼저 때림 (범위·피해는 그대로)
+r("for(const m of Ms)if(canHit(m)){const d=Math.hypot(m.x-P.x,m.y-P.y);if(d<nd){nd=d;n=m}}\nif(n){const d=Math.hypot(n.x-P.x,n.y-P.y)||1;P.fx=","for(const m of Ms)if(canHit(m)){let d=Math.hypot(m.x-P.x,m.y-P.y);if(D3FP()&&d<s.rg+m.r&&(m.x-P.x)*Math.cos(D3V.yaw)+(m.y-P.y)*Math.sin(D3V.yaw)>d*.6)d=d*.3-80;if(d<nd){nd=d;n=m}}\nif(n){const d=Math.hypot(n.x-P.x,n.y-P.y)||1;P.fx=")
+r("function atkFx(g,t){","function atkFx(g,t){d3Swing(g,t);if(D3S===2)return;")
 r("P.mp-=k.mp;SKCD[id]=k.cd;","P.mp-=k.mp;SKCD[id]=k.cd;d3Cast(id);")
 r("dumRec(m,d,c);hitFx(m);snd(c?420:220,.07,'sawtooth');","dumRec(m,d,c);hitFx(m);d3Hit(m,d,c);")
 r("if(d>P.tt.md)P.tt.md=d;snd(c?420:220,.07,'sawtooth');","if(d>P.tt.md)P.tt.md=d;d3Hit(m,d,c);")
@@ -91,7 +94,7 @@ r("탭하여 닫기</p>';gcok=1;","탭하여 닫기</p>';d3PlO();gcok=1;")
 r("#gc button{pointer-events:auto}","#d3v,#d3l{position:fixed;display:none;z-index:3;transform:translateX(-50%);padding:4px 9px;border-radius:9px;border:1.5px solid #8fb4e8;background:#141d33d9;color:#dff0ff;font-size:12px;font-weight:bold;white-space:nowrap;touch-action:manipulation}body.ptin #d3v,body.ptin #d3l{display:none!important}#d3l.on{border-color:#ffd34d;color:#ffd34d}#gc button{pointer-events:auto}#gc .g3c{position:absolute;inset:0;width:100%;height:100%}#gc.g3>:not(.g3c){position:relative}#gc.g3{justify-content:flex-end;padding:0 10px calc(5vh + env(safe-area-inset-bottom,0px));box-sizing:border-box}#gc.g3.g10[style*=\"flex\"]{display:grid!important;grid-template-columns:1fr 1fr;align-content:end;justify-items:center;gap:4px 6px}#gc.g3.g10>:not(.rv):not(.g3c){grid-column:1/3}#gc.g3.g10 .rv[style*=\"34px\"]{grid-column:1/3;width:auto;font-size:24px!important;padding:2px 16px}#gc.g3.g10 .rv:not([style*=\"34px\"]){margin:0;width:100%;box-sizing:border-box;padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden}#gc.g3 .rv{padding:3px 14px;border-radius:12px;background:#120c30b8;font-size:16px}#gc.g3 p{margin:4px 0;text-shadow:0 1px 4px #000}@media (min-aspect-ratio:1/1){#gc.g3{justify-content:center;padding:6px 3vw 6px 51vw}#gc.g3.g10{align-content:center}}")
 # 설정
 k=s.index("let h='<h3 style=\"margin:6px 0\">⚙️ 설정</h3>");e=s.index("<div class=sbox><b>🔊 소리</b>",k)
-s=s[:e]+"<div class=sbox><b>🧊 3D 화면</b><div class=srow><span>3D로 보기</span><button onclick=\"d3Set('+(D3EN&&D3S>0?0:1)+')\">'+(D3S>0?'켜짐':'꺼짐')+'</button></div><div class=srow><span>3D 화질</span>'+[['낮음',0],['보통',1],['높음',2]].map(q=>'<button onclick=\"d3Qset('+q[1]+')\"'+(D3QF.q===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>시점</span>'+[['기본',0],['1인칭',1]].map(q=>'<button onclick=\"d3View('+q[1]+')\"'+(D3V.on===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 화면 고정</span>'+[['끄기',0],['켜기',1]].map(q=>'<button onclick=\"d3Lock('+q[1]+')\"'+(D3V.lk===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div></div>"+s[e:]
+s=s[:e]+"<div class=sbox><b>🧊 3D 화면</b><div class=srow><span>3D로 보기</span><button onclick=\"d3Set('+(D3EN&&D3S>0?0:1)+')\">'+(D3S>0?'켜짐':'꺼짐')+'</button></div><div class=srow><span>3D 화질</span>'+[['낮음',0],['보통',1],['높음',2]].map(q=>'<button onclick=\"d3Qset('+q[1]+')\"'+(D3QF.q===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>시점</span>'+[['기본',0],['1인칭',1]].map(q=>'<button onclick=\"d3View('+q[1]+')\"'+(D3V.on===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 화면 고정</span>'+[['끄기',0],['켜기',1]].map(q=>'<button onclick=\"d3Lock('+q[1]+')\"'+(D3V.lk===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 감도</span>'+[['느림',0],['보통',1],['빠름',2]].map(q=>'<button onclick=\"d3Sens('+q[1]+')\"'+(D3V.sn===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div></div>"+s[e:]
 # ---- 스킬 3D 연결 · 부화 건너뛰기 ----
 r("SCH.push=function(...a){if(typeof CURSK!=='undefined'&&CURSK)a.forEach(c=>{if(c&&!c.sk)c.sk=CURSK});","SCH.push=function(...a){if(typeof CURSK!=='undefined'&&CURSK)a.forEach(c=>{if(c&&!c.sk){c.sk=CURSK;c.fn=d3Tag(c.fn)}});")
 r("if(wd>0){skWind(id);","if(wd>0){d3Tag(skWind)(id);")
@@ -101,11 +104,17 @@ r("for(const f of SFX){if(!f.g)continue;const q=","for(const f of SFX){if(!f.g||
 r("for(const p of PJ){if(D3S>0){if(!D3PH)break;","for(const p of PJ){if(D3S>0){if(!D3PH||D3S===2)break;")
 r("<canvas id=pth></canvas><div class=pht></div></div>'","<canvas id=pth></canvas><div class=pht></div><button id=ptsk>건너뛰기 ⏭</button></div>'")
 r("if(t>=K.e&&!H.end){H.end=1;","if(t>=K.e&&!H.end){H.end=1;{const b=$('ptsk');b&&b.remove()}")
-r("#cnsk{position:absolute;","#ptw #ptsk,#cnsk{position:absolute;")
+r("#cnsk{position:absolute;","body.fp3 #lg{font-size:12px;right:auto;max-width:max(42vw,200px)}body.fp3 #lg div{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}body.fp3 #lg div:nth-last-child(n+3){display:none}#ptw #ptsk,#cnsk{position:absolute;")
 r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
-{day:'2026-12-28',until:'2026-12-28',v:'v194',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+{day:'2026-12-28',until:'2026-12-28',v:'v195',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'⚔️ 무기와 장비가 3D로 보여요',items:[
+ ['🛡️','입은 장비가 겉으로 보여요','투구, 갑옷, 신발이 등급마다 다른 모양과 색으로 보여요. 다른 유저 것도 보여요. 산타 옷과 눈의 요정 옷을 입으면 옷이 위에 보여요'],
+ ['⚔️','무기 동작','검은 베기와 찌르기, 도끼는 찍기와 돌려베기, 망치는 두 손 내려찍기로 바뀌었어요. 등급별 타격 연출도 모두 3D예요. 피해와 범위, 속도는 그대로예요'],
+ ['💀','종말의 지배자','해골 왕의 모습을 처음부터 새로 만들었어요. 맞는 범위와 공격은 그대로예요'],
+ ['👁','1인칭이 편해졌어요','때릴 때 화면이 휙휙 돌지 않아요. 보는 쪽의 적을 먼저 때리고, 뒤에서 맞으면 붉은 표시가 떠요. 작은 지도는 보는 쪽이 위예요'],
+ ['🎚️','1인칭 감도','설정에서 느림, 보통, 빠름을 고를 수 있어요']]},
  {h:'⚡ 스킬이 모두 3D가 됐어요',items:[
  ['⚡','스킬 31개','기본 스킬, 직업 스킬, 보스 스킬의 연출을 하나하나 입체로 새로 만들었어요. 피해와 범위, 쿨타임은 그대로예요'],
  ['🔒','1인칭 화면 고정','1인칭에서 고정 단추(PC는 L키)를 누르면 화면이 돌거나 흔들리지 않아요'],
@@ -139,7 +148,7 @@ r("const NOTES=[\n","""const NOTES=[
 # ---- 3D 코드 넣기 ----
 g=open('d3glue.js',encoding='utf-8').read().replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
-s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
+s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{d3Sens,d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
 s=s[:k]+g+s[k:]
 eng=open(B+'d3.min.js',encoding='utf-8').read().replace('</script','<\\/script')

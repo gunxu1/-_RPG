@@ -1,10 +1,10 @@
 import {T,U,V3,geo,mat,mats,rimFn,snow,wind,fromHsl,toHsl} from './core.js';
 import {pm,mk,sph,box,ico,ico1,cyl,cone,tor,golem,chunk,rock} from './proc.js';
 import {blobT} from './finish.js';
-export const cut={p:{value:new V3()},c:{value:new V3()}};
+export const cut={p:{value:new V3()},c:{value:new V3()},k:{value:1}};
 /* 내 캐릭터를 가리는 나무·집은 점점이 비치게 */
-const addCut=m=>{const f=m.onBeforeCompile;m.onBeforeCompile=sh=>{f&&f(sh);sh.uniforms.uCP=cut.p;sh.uniforms.uCC=cut.c;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWP=(modelMatrix*wq).xyz;}');
- sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform vec3 uCP;uniform vec3 uCC;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n{vec3 cd=uCP-uCC;float cl=length(cd);cd/=cl;float ct=dot(vWP-uCC,cd);if(ct<cl-.9&&vWP.y>.35){float dd=length(vWP-uCC-cd*ct);float ka=smoothstep(2.6,1.3,dd);vec2 gp=mod(gl_FragCoord.xy,2.);float th=(gp.x<1.?(gp.y<1.?.2:.7):(gp.y<1.?.95:.45));if(ka*.92>th)discard;}}')};return m};
+const addCut=m=>{const f=m.onBeforeCompile;m.onBeforeCompile=sh=>{f&&f(sh);sh.uniforms.uCP=cut.p;sh.uniforms.uCC=cut.c;sh.uniforms.uCK=cut.k;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWP=(modelMatrix*wq).xyz;}');
+ sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;uniform vec3 uCP;uniform vec3 uCC;uniform float uCK;').replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n{vec3 cd=uCP-uCC;float cl=length(cd);cd/=cl;float ct=dot(vWP-uCC,cd);if(ct<cl-.9&&vWP.y>.35){float dd=length(vWP-uCC-cd*ct)*uCK;float ka=smoothstep(2.6,1.3,dd);vec2 gp=mod(gl_FragCoord.xy,2.);float th=(gp.x<1.?(gp.y<1.?.2:.7):(gp.y<1.?.95:.45));if(ka*.92>th)discard;}}')};return m};
 let cutDone=0;const W3={};export let D=null;
 export function setup(d){D=d;if(!cutDone){cutDone=1;for(const k of['stat','tree'])addCut(mat(k))}}
 const cv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
