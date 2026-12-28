@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=203');r('var MY=194','var MY=203')
+r('JGV=194','JGV=204');r('var MY=194','var MY=204')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -180,6 +180,10 @@ r("#cnsk{position:absolute;","body.fp3 #lg{font-size:12px;right:auto;max-width:m
 r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-28',until:'2026-12-28',v:'v204',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'⚔️ 펫 대격돌 판이 넓어졌어요',items:[
+  ['🏟️','칸이 3배로','내 자리가 15칸에서 48칸으로 늘었어요. 펫을 넓게 벌려 놓을 수 있어요'],
+  ['🤝','단짝 표시는 켜진 것만','힘이 생긴 단짝만 보여서 화면이 덜 복잡해요']]}]},
 {day:'2026-12-28',until:'2026-12-28',v:'v203',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
  {h:'⚔️ 펫 대격돌이 간단해졌어요',items:[
   ['⭐','2마리면 바로 합성','같은 펫 2마리만 모으면 저절로 합쳐져요. 합쳐지는 카드에는 합성! 표시가 붙어요'],
