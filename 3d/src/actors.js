@@ -1,5 +1,5 @@
 import {T,U,V3,geo,rig,chMat,toHsl,fromHsl,mat,pack} from './core.js';
-import {golem,shroom,dummy,slime,santaHat,iceCrown,pm,mk,sph,tor,cone,ico,box,cyl} from './proc.js';import {pet} from './pets.js';import {outMat,oline} from './finish.js';import {wear as wear0,metal} from './gear.js';import {lord} from './lord.js';
+import {golem,shroom,dummy,slime,santaHat,iceCrown,pm,mk,sph,tor,cone,ico,box,cyl} from './proc.js';import {pet} from './pets.js';import {outMat,oline} from './finish.js';import {wear as wear0,metal,glowOf} from './gear.js';import {lord} from './lord.js';
 const cl=x=>Math.max(0,Math.min(1,x));export const hx=c=>{const n=parseInt(String(c).slice(1).length===3?String(c).slice(1).replace(/./g,'$&$&'):String(c).slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255]};
 /* 옷만 색 바꾸기 (피부·머리·금속은 그대로) */
 const skin=(h,s,l)=>h>.02&&h<.12&&s>.25&&l>.55;
@@ -29,12 +29,13 @@ export function hero(cls,sk){const k=(sk==='s'||sk==='f')?sk:HERO[cls]?cls:'none
 export function arm(o,k,type,g,col,en){const key=k+type+g+(en>=10?'b':en>=5?'a':'');if(o.wk===key)return;o.wk=key;if(o.wm){o.wm.parent.remove(o.wm);o.wm=null}const d=k==='tool'?TOOL[type]:WPN[type];if(!d)return;const mt=new T.MeshLambertMaterial({vertexColors:true,flatShading:true});if(g>=2||k==='tool'){mt.emissive.set(col);mt.emissiveIntensity=k==='tool'?.35:Math.min(1.5,.1+g*.13+(en>=10?.35:en>=5?.15:0));mt.color.set(col).lerp(new T.Color(1,1,1),.55)}
  const m=new T.Mesh(geo(d[0]),mt);m.castShadow=true;m.scale.setScalar(d[1]*(k==='tool'?1:1+Math.min(9,g)*.035));if(m.geometry.attributes.sn)m.add(new T.Mesh(m.geometry,outMat('#1d1830',.022,{a:'sn'})));const bow=type==='bow';if(bow)m.rotation.set(0,1.57,0);(bow?o.L:o.R).add(m);o.wm=m}
 /* 겉에 보이는 방어구. 산타·눈의 요정 옷을 입으면 (2D와 같이) 옷이 위에 보임 */
-export const wear=(o,e)=>{const z=o.cos||!e;wear0(o,o.rn,z?-1:e.a,z?-1:e.h,z?-1:e.f)};export {metal};
+export const wear=(o,e)=>{const z=o.cos||!e;wear0(o,o.rn,z?-1:e.a,z?-1:e.h,z?-1:e.f,z?0:e.ae,z?0:e.he,z?0:e.fe)};export {metal,glowOf};
 export const WPNS=WPN;
 /* 1인칭에서 보이는 손: 가죽 장갑과 소매 */
-export function fist(h,c1){const g=pm(c1||'#8a5a34'),c=pm('#d8b24a');mk(h,sph(1),g,0,0,0,.062,.066,.07);for(let i=0;i<4;i++)mk(h,sph(0),g,-.012,-.043+i*.028,.045,.045,.017,.03);mk(h,sph(0),g,-.05,.02,.02,.022,.045,.03);h.traverse(q=>{q.castShadow=false})}
+/* gl=[색, 세기]: 등급 높은 장갑은 빛남 */const gm=(c,gl)=>pm(c,gl&&gl[1]>.3?{em:gl[0],ei:gl[1]*.32}:undefined);
+export function fist(h,c1,gl){const g=gm(c1||'#8a5a34',gl),c=pm('#d8b24a');mk(h,sph(1),g,0,0,0,.062,.066,.07);for(let i=0;i<4;i++)mk(h,sph(0),g,-.012,-.043+i*.028,.045,.045,.017,.03);mk(h,sph(0),g,-.05,.02,.02,.022,.045,.03);h.traverse(q=>{q.castShadow=false})}
 /* 1인칭 팔뚝: 팔꿈치에서 손목까지 이어지는 소매와 손목 보호대 */
-export function fore(col,tr){const o=new T.Group(),s=pm(col||'#4a5a86'),t=pm(tr||'#d8b24a');mk(o,cyl(.72,1),s,0,-.66,0,.078,1.22,.078);mk(o,tor(.22),t,0,-.075,0,.058,.058,.09,1.571);mk(o,tor(.22),t,0,-.2,0,.062,.062,.07,1.571);mk(o,cone(5),t,0,-.13,.08,.03,.1,.02,.35);o.traverse(q=>{q.castShadow=false});return o}
+export function fore(col,tr,gl){const o=new T.Group(),s=gm(col||'#4a5a86',gl),t=gm(tr||'#d8b24a',gl);mk(o,cyl(.72,1),s,0,-.66,0,.078,1.22,.078);mk(o,tor(.22),t,0,-.075,0,.058,.058,.09,1.571);mk(o,tor(.22),t,0,-.2,0,.062,.062,.07,1.571);mk(o,cone(5),t,0,-.13,.08,.03,.1,.02,.35);o.traverse(q=>{q.castShadow=false});return o}
 export function mob(m){const D=m.dum?{p:dummy,h:2.4,k:'dum'}:m.dg&&m.boss?DGM[m.n]||DGM[1]:MOB[m.d.n]||MOB['슬라임'],k=m.dum?'dum':m.dg&&m.boss?'dg'+m.n:m.d.n;
  return take('mob_'+k,()=>{let o;if(D.p){const p=D.p(),root=new T.Group(),inn=new T.Group();inn.add(p.g);root.add(inn);const H=D.h||2.3;p.g.scale.setScalar(H/p.h);o={root,inn,proc:p,h:H,t:Math.random()*9}}
   else if(D.croc){const root=new T.Group(),inn=new T.Group(),me=new T.Mesh(geo('croc',all('#4f8a3a',.75),'cr'),chMat({flat:1}));me.scale.setScalar(.36);me.castShadow=true;inn.add(me);root.add(inn);const b=pack.h.croc.b;me.position.set(-(b[0]+b[3]/2)*.36,0,-(b[2]+b[5]/2)*.36);o={root,inn,croc:me,h:1.1,t:Math.random()*9}}

@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=195');r('var MY=194','var MY=195')
+r('JGV=194','JGV=196');r('var MY=194','var MY=196')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -59,15 +59,29 @@ r("petUpd(dt);const S=PET,X=S.x-cam.x,Y=S.y-cam.y;if(X<-80||X>VW*ZOOM+80||Y<-120
 r("cx.ellipse(X,Y+2,13-Math.min(4,air/10),4.6,0,0,6.3);cx.fill();cx.restore();","cx.ellipse(X,Y+2,13-Math.min(4,air/10),4.6,0,0,6.3);cx.fill();cx.restore()}")
 r(" const k=1;cx.save();\n if(S.st==='bury'"," if(D3S>0){const lk=S.st==='dig'?(t<.5?0:Math.min(1,(t-.5)/.35)):S.st==='bury'?1:S.st==='out'?(t<.5?1:Math.max(0,1-(t-.5)/.28)):0,gr=S.st==='dig'?Math.max(t<.5?.62*(1-t*2):0,Math.min(.1,Math.max(0,t-1)*.7)):S.st==='bury'?Math.max(.1,spr):S.st==='out'?(t<.5?spr:.62*Math.min(1,(t-.5)/.28)):S.st==='roll'?.3:.62;S.lk3=lk;D3P.push({id:PWO?'p'+PWO.id:'pme',k:'g',sh:petSh()?1:0,x:S.x,y:S.y,g:{sx,sy,rot,hop,depth,mode,limbs,arm,spr:gr,sw,roll:S.st==='roll'?1:0},st:S.st==='happy'?'happy':'idle',tt:t,f:S.face,home:1,nm:S.st==='bury'||S.st==='dig'?'':PTD.g[0]});return}\n const k=1;cx.save();\n if(S.st==='bury'")
 # 1인칭: 펫 자리 · 이동 방향
-r("const tx=P.x+(P.fx<0?52:-52),ty=P.y+13,","const [tx,ty]=d3Pt(P.x+(P.fx<0?52:-52),P.y+13),")
-r("const tx=P.x+sg*46,ty=P.y+13,","const [tx,ty]=d3Pt(P.x+sg*46,P.y+13),")
+r("const tx=P.x+(P.fx<0?52:-52),ty=P.y+13,","const [tx,ty,wv]=ptWn(S,P.x,P.y,dt,S.st==='happy'||ptBat(),{me:1}),")
+r("const mv=d>(S.st==='walk'?8:44);if(S.st==='happy')","const mv=d>(S.st==='walk'?8:20);if(S.st==='happy')")
+r("if(mv){const v=Math.min(420,d*5.4),k=Math.min(1,dt*9);","if(mv){const v=Math.min(wv,d*5.4),k=Math.min(1,dt*9);")
+r("S.x+=S.vx*dt;S.y+=S.vy*dt;S.w+=dt*13;if(Math.abs(S.vx)>12)","S.x+=S.vx*dt;S.y+=S.vy*dt;S.w+=dt*Math.min(13,5+Math.hypot(S.vx,S.vy)*.05);if(Math.abs(S.vx)>12)")
+r("const dx=x+52*S.s-S.x,dy=y+13-S.y,d=Math.hypot(dx,dy);","const [wx,wy,wv]=k==='g'&&S.g&&S.g.on&&n-S.g.last<250?[S.x,S.y,0]:ptWn(S,x,y,dt,0),dx=wx-S.x,dy=wy-S.y,d=Math.hypot(dx,dy);")
+r("S.mv=d>(S.mv?8:44);if(S.mv){const v=Math.min(420,d*5.4)*dt;S.x+=dx/d*v;S.y+=dy/d*v;S.w+=dt*13;","S.mv=d>(S.mv?8:20);if(S.mv){const v=Math.min(wv,d*5.4)*dt;S.x+=dx/d*v;S.y+=dy/d*v;S.w+=dt*Math.min(13,5+wv*.05);")
+r("function petPeer(S,q,x,y,id){","function petPeer(S,q,x,y,id){/* 화면 밖에 있던 동안은 S가 따라갔으므로 그 자리에서 이어감 */if(S.g&&S.g.on){if(performance.now()-S.g.last<250){S.x=S.g.x;S.y=S.g.y}else{S.g.x=S.x;S.g.y=S.y}}")
+r("const tx=S.ev?PRZ.b.w/2+42:S.x+(S.fx<0?42:-42),ty=S.ev?176:S.y+10,ex=tx-S.px,ey=ty-S.py,d=Math.hypot(ex,ey);S.pm=d>(S.pm?6:34);if(S.pm){const v=Math.min(330,d*5);","const pw=PRW.on===S.on&&PRW.T<=S.T?PRW:PRW={on:S.on};PRW.T=S.T;pw.x=S.px;pw.y=S.py;const [tx,ty,wv]=S.ev?[PRZ.b.w/2+42,176,330]:ptWn(pw,S.x,S.y,dt,0,{r:[50,112],fix:q=>prFix(q,R)});S.px=pw.x;S.py=pw.y;const ex=tx-S.px,ey=ty-S.py,d=Math.hypot(ex,ey);S.pm=d>(S.pm?6:16);if(S.pm){const v=Math.min(330,wv,d*5);")
+r("function prOut(){","let PRW={};const prFix=(q,R)=>{if(PR.on==='h'){q.x=Math.max(56,Math.min(R.w-56,q.x));q.y=Math.max(222,Math.min(R.h-34,q.y));for(const [x,y,a,b] of [[320,300,104,58],[486,250,40,32],[122,240,86,48]]){const u=(q.x-x)/a,v=(q.y-y)/b,k=Math.hypot(u,v);if(k<1){const e=k<.01?[0,1]:[u/k,v/k];q.x=x+e[0]*a;q.y=y+e[1]*b}}}else{q.y=Math.max(166,Math.min(R.h-40,q.y));const c=prPath(q.y),w=46+(q.y<230?66:0);q.x=Math.max(c-w,Math.min(c+w,q.x))}return q};function prOut(){")
+r("const tx=P.x+sg*46,ty=P.y+13,","const own=Math.hypot(P.x-S.x,P.y-S.y),bur=S.st==='bury'||S.st==='dig',[tx,ty,wv]=bur&&own<(S.noWake?9e9:190)?[S.x,S.y,0]:ptWn(S,P.x,P.y,dt,S.st==='happy'||S.st==='out',{me:!PWO}),")
+r("const want=dist>(S.st==='roll'?14:46);","const want=dist>(S.st==='roll'?14:20)||!!(S.wn&&S.wn.w)&&own>40;")
+r("if(dist<14){S.st='stand'","if(dist<14&&!want){S.st='stand'")
+r("else if(S.idle>2.3){","else if(S.idle>2.3&&(S.wn&&(S.wn.n||0)>=(S.wq||2))){S.wn.n=0;S.wq=2+Math.floor(Math.random()*4);")
+r("const sp=Math.min(dist*5,340),a=","const sp=Math.min(dist*5,wv>400?340:wv*1.25),a=")
 r("dx+=joy.x;dy+=joy.y;if(P.dead){dx=0;dy=0}","dx+=joy.x;dy+=joy.y;const fv=D3FP();if(fv){if(keys.arrowleft)dx++;if(keys.arrowright)dx--}if(P.dead){dx=0;dy=0}")
 r("if(l>.1){P.fx=dx/(Math.min(l,1)||1);P.fy=dy/(Math.min(l,1)||1)}","if(fv)[dx,dy]=d3Mv(dx,dy,dt);else if(l>.1){P.fx=dx/(Math.min(l,1)||1);P.fy=dy/(Math.min(l,1)||1)}")
 r("const end=e=>{hold=0;","const end=e=>{if(e.pointerId!==D3V.id||e.pointerType==='mouse')hold=0;")
 # 10연뽑 결과창이 안 닫히던 것 + 상자 열리는 시간 1초 늘림
 r("gcok=0;$('gc').style.display='none';pulling=0;ren()","gcok=0;$('gc').classList.remove('g10');$('gc').style.display='none';pulling=0;ren()")
 r("top==9?1400:1500)}else setTimeout(()=>rev(),1500)","top==9?2400:2500)}else setTimeout(()=>rev(),2500)")
-r("for(let i=0;i<12;i++)setTimeout(()=>snd(180+i*50,.08,'square',.06),i*110);","for(let i=0;i<12;i++)setTimeout(()=>snd(180+i*50,.08,'square',.06),i*(205-i*2));")
+r("for(let i=0;i<12;i++)setTimeout(()=>snd(180+i*50,.08,'square',.06),i*110);","sfxPull(top);")
+r("gcok=1;if(top==6)mythSnd();","gcok=1;sfxRev(top,n,cwc);")
+r("for(let i=0;i<=top;i++)setTimeout(()=>snd(330+i*110,.25,'triangle',.09),i*110);\nif(top>=5)setTimeout(()=>{for(let i=0;i<8;i++)setTimeout(()=>snd(660+i*120,.3,'sine',.1),i*80)},700);","")
 r("setTimeout(tck,1700)","setTimeout(tck,2700)")
 # ---- 이펙트·소리 연결 ----
 r("function hitFx(m){const g=P.w?P.w.g:0;","function hitFx(m){const g=P.w?P.w.g:0;if(D3S===2){if(g>=6)D3.skill('hit',{x:m.x,y:m.y,g});return}")
@@ -108,7 +122,14 @@ r("#cnsk{position:absolute;","body.fp3 #lg{font-size:12px;right:auto;max-width:m
 r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
-{day:'2026-12-28',until:'2026-12-28',v:'v195',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+{day:'2026-12-28',until:'2026-12-28',v:'v196',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'🐾 펫이 자유롭게 다녀요',items:[
+ ['🐾','옆자리 고정이 없어졌어요','펫이 내 둘레를 돌아다니다 쉬고, 내가 걸으면 뒤나 옆으로 따라와요. 멀어지면 뛰어와요'],
+ ['🏡','펫 방과 다른 유저의 펫','부화소에서도 돌아다니고, 다른 유저의 펫도 똑같이 움직여요']]},
+ {h:'✨ 장비가 빛나요',items:[
+ ['✨','투구·갑옷·신발의 빛','등급이 높을수록 밝게 빛나고 빛줄기가 훑고 지나가요. 신화부터는 등 뒤에 빛무리도 생겨요. +5, +10 강화는 더 밝아요'],
+ ['🎁','뽑기 소리','상자가 덜컹거리는 소리, 열리는 소리, 장비가 나오는 소리를 넣었어요. 높은 등급은 팡파르가 울려요'],
+ ['🔒','1인칭 화면 고정','고정을 켜면 공격하거나 움직일 때 화면이 저절로 돌지 않고, 내가 돌릴 때만 돌아요']]},
  {h:'⚔️ 무기와 장비가 3D로 보여요',items:[
  ['🛡️','입은 장비가 겉으로 보여요','투구, 갑옷, 신발이 등급마다 다른 모양과 색으로 보여요. 다른 유저 것도 보여요. 산타 옷과 눈의 요정 옷을 입으면 옷이 위에 보여요'],
  ['⚔️','무기 동작','검은 베기와 찌르기, 도끼는 찍기와 돌려베기, 망치는 두 손 내려찍기로 바뀌었어요. 등급별 타격 연출도 모두 3D예요. 피해와 범위, 속도는 그대로예요'],
@@ -117,7 +138,7 @@ r("const NOTES=[\n","""const NOTES=[
  ['🎚️','1인칭 감도','설정에서 느림, 보통, 빠름을 고를 수 있어요']]},
  {h:'⚡ 스킬이 모두 3D가 됐어요',items:[
  ['⚡','스킬 31개','기본 스킬, 직업 스킬, 보스 스킬의 연출을 하나하나 입체로 새로 만들었어요. 피해와 범위, 쿨타임은 그대로예요'],
- ['🔒','1인칭 화면 고정','1인칭에서 고정 단추(PC는 L키)를 누르면 화면이 돌거나 흔들리지 않아요'],
+ ['🔒','1인칭 화면 고정','1인칭에서 고정 단추(PC는 L키)를 누르면 화면이 저절로 돌거나 흔들리지 않아요'],
  ['🐣','부화 건너뛰기','펫이 태어나는 장면 오른쪽 위에 건너뛰기 버튼이 생겼어요'],
  ['📏','크기','캐릭터는 더 크게, 사냥터 몬스터는 더 작게 보여요. 맞는 범위는 그대로예요']]},
  {h:'👁 1인칭 시점이 생겼어요',items:[
