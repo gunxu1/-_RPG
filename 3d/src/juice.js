@@ -14,7 +14,8 @@ const Q=[];export function hit(e){if(Q.length<60)Q.push(e)}
 const ST=new WeakMap();const st=m=>{let s=ST.get(m);if(!s)ST.set(m,s={fl:0,kx:0,kz:0,kt:9,hs:0});return s};
 export const mob=m=>ST.get(m);
 export function flash(m,k=1){if(J.fl)st(m).fl=Math.max(st(m).fl,.08*k)}
-function land(e,S,fp){const m=e.m,s=st(m),k=e.c?1.35:1,dx=m.x-S.px,dy=m.y-S.py,L=Math.hypot(dx,dy)||1,ax=dx/L,ay=dy/L;
+let oL=null;export const onLand=f=>{oL=f};
+function land(e,S,fp){if(oL&&e.mel)oL(e,S);const m=e.m,s=st(m),k=e.c?1.35:1,dx=m.x-S.px,dy=m.y-S.py,L=Math.hypot(dx,dy)||1,ax=dx/L,ay=dy/L;
  if(e.mel&&J.hs){const h=.09*J.hs*Math.min(1.7,1+Math.min(.45,(e.d/(m.mhp||1e9))*1.5)+(e.c?.25:0));stop=Math.max(stop,h);s.hs=Math.max(s.hs,h)}
  if(J.tr)traumaTo(Math.min(1,(e.c?.42:e.hv?.38:.24)));
  if(J.fl)s.fl=.08;

@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=211');r('var MY=194','var MY=211')
+r('JGV=194','JGV=212');r('var MY=194','var MY=212')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -213,8 +213,15 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[1].t,pages:NOTES[0].pages.concat(NOTES[1].pages)},")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[2].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages)},")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v212',lab:'',t:'⚔️ 무기 이펙트',pages:[
+ {h:'⚔️ 3D 무기 이펙트가 세졌어요',items:[
+  ['🌀','칼 궤적','하얗기만 하던 궤적이 무기 등급 색으로 빛나요'],
+  ['🌙','검기','더 크고 진해졌어요. 중간 등급부터는 앞으로 날아가는 검기도 나가요'],
+  ['💥','타격','모든 등급에서 때린 자리에 별 모양 빛이 터져요. 치명타는 금색이에요'],
+  ['👑','신화 이상','신화·전설·종결·레전드종결은 전용 이펙트가 더 화려해졌어요'],
+  ['❄️','눈밭에서도 잘 보이게','하얀 눈 위에서 이펙트가 흐리게 보이던 것을 고쳤어요. 공격력과 사거리는 그대로예요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v211',lab:'',t:'❤️ 던전 체력바',pages:[
  {h:'❤️ 던전 체력바',items:[
   ['❤️','머리 위 체력바','던전에 들어가면 내 캐릭터 머리 위에 체력바가 보여요. 많이 닳으면 빨간색으로 바뀌어요'],
