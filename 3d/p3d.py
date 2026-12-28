@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=197');r('var MY=194','var MY=197')
+r('JGV=194','JGV=198');r('var MY=194','var MY=198')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -105,6 +105,28 @@ r("cx=c;M.f(c,t,k.width/u,k.height/u,it,S)}","cx=c;d3Cin(g,c,k,t,k.width/u,k.hei
 r("const S={lo:LFX,eq,cls:P.cls},J=[()=>cnSp(it.t,it.g),","const S={lo:LFX,eq,cls:P.cls};if(D3S===2){setTimeout(()=>{D3CN=1;D3.cineWarm(g,d3CiS(it,S,0))},260);return S}const J=[()=>cnSp(it.t,it.g),")
 r("g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';","g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';d3Pl(it,top);")
 r("탭하여 닫기</p>';gcok=1;","탭하여 닫기</p>';d3PlO();gcok=1;")
+import re as _re
+_m=_re.search(r"function dex\(\)\{return '<p>📖 몬스터 도감</p>'.*\n",s);assert _m;s=s.replace(_m.group(0),"/* 도감은 아래 3D 연결 코드에 있음 */\n")
+r("/* v165: 초보자 안내 */\n","""/* 몬스터 도감 */
+.dxh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#2c3f6e,#1b2747);margin-bottom:12px}.dxh>div>b{font-size:18px;display:block}.dxh small{font-size:12px;color:#b9c8e6}.dxn{text-align:center}.dxn>b{color:#ffd34d;font-size:20px!important}.dxn i{font-style:normal;font-size:13px;color:#b9c8e6}.dxb{grid-column:1/-1;height:8px;border-radius:4px;background:#0c1326;overflow:hidden;margin-top:4px}.dxb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ffb52e,#ffe27a)}
+.dxz{margin:0 0 12px;border-radius:12px;overflow:hidden;background:#121a2c;border:1px solid #34435f}.dxz.all{border-color:#ffd34d}.dxz header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#0a0f1c77,#0a0f1c55),linear-gradient(90deg,var(--zc),#1c2740);text-shadow:0 1px 3px #000c}.dxz header b{font-size:15px}.dxz header small{font-size:12px;color:#e8eefc}.dxz header span{margin-left:auto;font-size:13px;font-weight:bold;color:#fff}.dxz.all header span{color:#ffe27a}
+.dxg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:7px;padding:8px}.dxc{position:relative;text-align:center;padding:6px 4px 8px;border-radius:10px;background:linear-gradient(#26344f,#18223a);min-width:0}.dxc>b{display:block;font-size:13px;line-height:1.25;word-break:keep-all}.dxc>small{font-size:12px;color:#a9bbdc}.dxc.bs{background:linear-gradient(#4d3a1c,#241a12);box-shadow:inset 0 0 0 1.5px #ffc94a}.dxc.bs>b{color:#ffe08a}.dxc em{position:absolute;z-index:1;top:5px;left:5px;font-style:normal;font-size:11px;font-weight:bold;padding:1px 6px;border-radius:6px;background:#ffc94a;color:#3a2400}
+.dxp{height:86px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:4px;background:radial-gradient(ellipse 42% 9% at 50% 95%,#0007,#0000)}.dxp img{height:84px;width:100%;max-width:92px;object-fit:contain}.dxp span{font-size:44px;line-height:80px}.dxc.no .dxp img,.dxc.no .dxp span{filter:brightness(0) opacity(.55)}.dxc.no{background:#161f33;box-shadow:none;outline:1px dashed #3c4c6c;outline-offset:-1px}.dxc.no>b{color:#7f90b2}.dxc.no>small{color:#7f90b2}.dxc.no em{background:#4a5672;color:#c9d4ea}
+/* v165: 초보자 안내 */
+""")
+r('<button onclick="op(7)">⚙️<small>설정</small></button></div>','<button onclick="op(7)">⚙️<small>설정</small></button><button id="mnb" onclick="mnTog()">☰<small>메뉴</small></button></div>')
+r("' · 🧪'+P.pot+'</span></p>';","' · 🧪'+P.pot+'</span></p>';h=mnHead(h);")
+r("SKS=null;ui=ui==n?0:n;","SKS=null;MNW=0;ui=ui==n?0:n;mnUI();")
+r("const gdSel=s=>()=>document.querySelector(s);","const gdSel=s=>()=>mnSee(document.querySelector(s));")
+r("/* v165: 초보자 안내 */\n","""/* 휴대폰 메뉴 접기 */
+#mnb{display:none!important}body.mnm #mnb{display:flex!important;order:-1;border-color:#ffd34d;color:#ffd34d}
+body.mnf #tp>button:not(#mnb):not(#tpB){display:none!important}body.mnw #tp{visibility:hidden}@media(orientation:landscape) and (max-height:570px){body.mnw #et{visibility:hidden}}
+.wh{position:sticky;top:-12px;z-index:5;display:flex;align-items:center;gap:7px;margin:-12px -12px 8px;padding:9px 10px;background:#1a2233;border-bottom:1px solid #45587c}.wh b{font-size:17px;white-space:nowrap}.wh span{flex:1;min-width:0;font-size:12px;line-height:1.35;color:#ffe9a8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wh button{flex:none;min-height:40px;padding:4px 10px;font-size:14px;font-weight:bold}.wh .whm{border-color:#ffd34d;color:#ffd34d}
+.whn{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:0 0 10px;border-bottom:1px solid #45587c}.whn.on{display:grid}.whn button{min-height:44px;padding:4px;font-size:14px;margin:0}.whn .now{border-color:#ffd34d;color:#ffd34d}
+body.mnm #o{scroll-padding-top:64px}@media(max-width:639px){body.mnm #o{right:8px}}
+@media(orientation:landscape) and (max-height:570px){body.mnm #mnb{order:99}body.mnm #tp button{width:min(46px,calc((100vw - 250px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px))/9))}body.mnm #o{top:calc(8px + env(safe-area-inset-top,0px));width:94vw;max-width:640px;max-height:calc(100vh - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}}
+/* v165: 초보자 안내 */
+""")
 r("#gc button{pointer-events:auto}","#d3v,#d3l{position:fixed;display:none;z-index:3;transform:translateX(-50%);padding:4px 9px;border-radius:9px;border:1.5px solid #8fb4e8;background:#141d33d9;color:#dff0ff;font-size:12px;font-weight:bold;white-space:nowrap;touch-action:manipulation}body.ptin #d3v,body.ptin #d3l{display:none!important}#d3l.on{border-color:#ffd34d;color:#ffd34d}#gc button{pointer-events:auto}#gc .g3c{position:absolute;inset:0;width:100%;height:100%}#gc.g3>:not(.g3c){position:relative}#gc.g3{justify-content:flex-end;padding:0 10px calc(5vh + env(safe-area-inset-bottom,0px));box-sizing:border-box}#gc.g3.g10[style*=\"flex\"]{display:grid!important;grid-template-columns:1fr 1fr;align-content:end;justify-items:center;gap:4px 6px}#gc.g3.g10>:not(.rv):not(.g3c){grid-column:1/3}#gc.g3.g10 .rv[style*=\"34px\"]{grid-column:1/3;width:auto;font-size:24px!important;padding:2px 16px}#gc.g3.g10 .rv:not([style*=\"34px\"]){margin:0;width:100%;box-sizing:border-box;padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden}#gc.g3 .rv{padding:3px 14px;border-radius:12px;background:#120c30b8;font-size:16px}#gc.g3 p{margin:4px 0;text-shadow:0 1px 4px #000}@media (min-aspect-ratio:1/1){#gc.g3{justify-content:center;padding:6px 3vw 6px 51vw}#gc.g3.g10{align-content:center}}")
 # 설정
 k=s.index("let h='<h3 style=\"margin:6px 0\">⚙️ 설정</h3>");e=s.index("<div class=sbox><b>🔊 소리</b>",k)
@@ -122,7 +144,12 @@ r("#cnsk{position:absolute;","body.fp3 #lg{font-size:12px;right:auto;max-width:m
 r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
-{day:'2026-12-28',until:'2026-12-28',v:'v197',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+{day:'2026-12-28',until:'2026-12-28',v:'v198',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'📱 휴대폰 메뉴가 간단해졌어요',items:[
+ ['☰','오른쪽 메뉴 접기','평소에는 메뉴와 가방만 보여요. ☰를 누르면 모두 펼쳐지고, 하나를 고르면 저절로 접혀요'],
+ ['🪟','넓어진 창','가방, 상점, 설정 같은 창의 위쪽 메뉴를 한 줄로 줄였어요. 닫기 단추는 내려도 항상 보여요'],
+ ['📖','새 몬스터 도감','사냥터별로 나눠서 3D 몬스터 그림이 나와요. 못 만난 몬스터는 그림자로 보여요'],
+ ['🐊','대형 악어 수정','다리와 꼬리만 보이던 대형 악어를 새로 만들었어요']]},
  {h:'⚔️ 공격 동작이 커졌어요',items:[
  ['🗡️','온몸으로 휘둘러요','검, 도끼, 망치를 휘두를 때 몸을 비틀고 파고들어요. 세 번째 검은 한 바퀴 돌며 베고, 망치는 뛰어올라 내려찍어요. 달리면서도 때려요'],
  ['👾','몬스터도 덤벼들어요','몸을 움츠렸다가 뛰어들어 때리고, 맞으면 뒤로 젖혀져요'],
@@ -174,7 +201,7 @@ r("const NOTES=[\n","""const NOTES=[
 # ---- 3D 코드 넣기 ----
 g=open('d3glue.js',encoding='utf-8').read().replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
-s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{d3Sens,d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
+s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{mnTog,mnWin,d3Sens,d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
 s=s[:k]+g+s[k:]
 eng=open(B+'d3.min.js',encoding='utf-8').read().replace('</script','<\\/script')
