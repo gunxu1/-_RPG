@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=198');r('var MY=194','var MY=198')
+r('JGV=194','JGV=199');r('var MY=194','var MY=199')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -105,9 +105,12 @@ r("cx=c;M.f(c,t,k.width/u,k.height/u,it,S)}","cx=c;d3Cin(g,c,k,t,k.width/u,k.hei
 r("const S={lo:LFX,eq,cls:P.cls},J=[()=>cnSp(it.t,it.g),","const S={lo:LFX,eq,cls:P.cls};if(D3S===2){setTimeout(()=>{D3CN=1;D3.cineWarm(g,d3CiS(it,S,0))},260);return S}const J=[()=>cnSp(it.t,it.g),")
 r("g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';","g.innerHTML='<div class=ray></div><div class=cap>🎁</div>';d3Pl(it,top);")
 r("탭하여 닫기</p>';gcok=1;","탭하여 닫기</p>';d3PlO();gcok=1;")
+r("렉이 심하면 이펙트를 줄이고 화질을 낮음으로 바꿔 보세요. 보스 공격 예고와 데미지 숫자는 그대로 보여요.</small></div>';","렉이 심하면 이펙트를 줄이고 화질을 낮음으로 바꿔 보세요. 보스 공격 예고와 데미지 숫자는 그대로 보여요.</small></div>'+jUI();")
 import re as _re
 _m=_re.search(r"function dex\(\)\{return '<p>📖 몬스터 도감</p>'.*\n",s);assert _m;s=s.replace(_m.group(0),"/* 도감은 아래 3D 연결 코드에 있음 */\n")
-r("/* v165: 초보자 안내 */\n","""/* 몬스터 도감 */
+r("/* v165: 초보자 안내 */\n","""/* 연출 설정 */
+.jfx h4{margin:12px 0 4px;color:#ffd34d;font-size:14px}.jop{width:100%;margin-top:8px;min-height:40px}.jr{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid #33425f}.jr>button{min-height:38px;padding:4px;border-color:#ffd34d;color:#ffd34d}.jr.off>button{border-color:#56688c;color:#aebbd6}.jr b{font-size:14px;display:block}.jr small{color:#aebbd6;font-size:12px;line-height:1.35;display:block;word-break:keep-all}.jr label{white-space:nowrap;font-size:13px;color:#cdd8ee}.jr input{width:58px;font-size:16px;padding:6px 4px;text-align:right;border-radius:8px;border:1px solid #56688c;background:#0c1326;color:#fff;margin-right:3px;touch-action:auto}.jr.off>div,.jr.off label{opacity:.55}
+/* 몬스터 도감 */
 .dxh{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 16px;align-items:center;padding:12px 14px;border-radius:12px;background:linear-gradient(135deg,#2c3f6e,#1b2747);margin-bottom:12px}.dxh>div>b{font-size:18px;display:block}.dxh small{font-size:12px;color:#b9c8e6}.dxn{text-align:center}.dxn>b{color:#ffd34d;font-size:20px!important}.dxn i{font-style:normal;font-size:13px;color:#b9c8e6}.dxb{grid-column:1/-1;height:8px;border-radius:4px;background:#0c1326;overflow:hidden;margin-top:4px}.dxb i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ffb52e,#ffe27a)}
 .dxz{margin:0 0 12px;border-radius:12px;overflow:hidden;background:#121a2c;border:1px solid #34435f}.dxz.all{border-color:#ffd34d}.dxz header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#0a0f1c77,#0a0f1c55),linear-gradient(90deg,var(--zc),#1c2740);text-shadow:0 1px 3px #000c}.dxz header b{font-size:15px}.dxz header small{font-size:12px;color:#e8eefc}.dxz header span{margin-left:auto;font-size:13px;font-weight:bold;color:#fff}.dxz.all header span{color:#ffe27a}
 .dxg{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:7px;padding:8px}.dxc{position:relative;text-align:center;padding:6px 4px 8px;border-radius:10px;background:linear-gradient(#26344f,#18223a);min-width:0}.dxc>b{display:block;font-size:13px;line-height:1.25;word-break:keep-all}.dxc>small{font-size:12px;color:#a9bbdc}.dxc.bs{background:linear-gradient(#4d3a1c,#241a12);box-shadow:inset 0 0 0 1.5px #ffc94a}.dxc.bs>b{color:#ffe08a}.dxc em{position:absolute;z-index:1;top:5px;left:5px;font-style:normal;font-size:11px;font-weight:bold;padding:1px 6px;border-radius:6px;background:#ffc94a;color:#3a2400}
@@ -144,7 +147,14 @@ r("#cnsk{position:absolute;","body.fp3 #lg{font-size:12px;right:auto;max-width:m
 r("if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5);","if(fl){cx.globalAlpha=Math.min(.7,fl.t*1.5)*(D3S>0?.18:1);")
 # ---- 업데이트 내역 ----
 r("const NOTES=[\n","""const NOTES=[
-{day:'2026-12-28',until:'2026-12-28',v:'v198',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+{day:'2026-12-28',until:'2026-12-28',v:'v199',lab:'',t:'🧊 3D종결RPG 시험판',pages:[
+ {h:'🎬 때리는 맛을 새로 만들었어요',items:[
+ ['💥','타격감','닿는 순간 잠깐 멈추고, 몬스터가 하얗게 번쩍이며 밀려나요. 불꽃 조각과 피해 숫자도 새로 만들었어요'],
+ ['🧣','캐릭터 동작','휘두르기 전에 움츠리고 끝나면 몸이 더 넘어가요. 흔들리는 목도리도 생겼어요'],
+ ['🏹','쏘는 스킬','손에 빛이 모이고, 쏘는 순간 불꽃이 터지고, 주황색 꼬리가 남아요'],
+ ['🌙','낮과 밤, 비와 눈','하늘빛이 바뀌고 밤에는 등불이 켜져요. 비, 눈, 바람도 있어요'],
+ ['🔊','소리와 진동','타격음에 묵직한 저음이 깔리고, 휴대폰이 울려요'],
+ ['⚙️','하나씩 바꾸기','설정의 연출에서 25가지를 끄고 켜고 세기를 바꿀 수 있어요. 어지러우면 흔들림 줄이기를 켜 주세요']]},
  {h:'📱 휴대폰 메뉴가 간단해졌어요',items:[
  ['☰','오른쪽 메뉴 접기','평소에는 메뉴와 가방만 보여요. ☰를 누르면 모두 펼쳐지고, 하나를 고르면 저절로 접혀요'],
  ['🪟','넓어진 창','가방, 상점, 설정 같은 창의 위쪽 메뉴를 한 줄로 줄였어요. 닫기 단추는 내려도 항상 보여요'],
@@ -201,7 +211,7 @@ r("const NOTES=[\n","""const NOTES=[
 # ---- 3D 코드 넣기 ----
 g=open('d3glue.js',encoding='utf-8').read().replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
-s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{mnTog,mnWin,d3Sens,d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
+s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,d3Sens,d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
 s=s[:k]+g+s[k:]
 eng=open(B+'d3.min.js',encoding='utf-8').read().replace('</script','<\\/script')

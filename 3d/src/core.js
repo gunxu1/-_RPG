@@ -26,13 +26,13 @@ export function geo(name,recolor,rk){const key=name+'|'+(rk||'');if(GEO.has(key)
  g.setAttribute('color',new T.BufferAttribute(C,3,true));GEO.set(key,g);return g}
 /* 재질: 부드러운 명암 + 가장자리 빛 */
 const RIM={value:new C3(.35,.42,.55)};export const rim=RIM;
-export function rimFn(k){return sh=>{sh.uniforms.uRim=RIM;sh.uniforms.uSnow=k&&k.snow||{value:0};sh.uniforms.uWind=k&&k.wind||{value:0};
+export function rimFn(k){return sh=>{sh.uniforms.uRim=RIM;sh.uniforms.uSnow=k&&k.snow||{value:0};sh.uniforms.uWind=k&&k.wind||{value:0};sh.uniforms.uWA=wAmp;sh.uniforms.uWP=wPos;
  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 uRim;uniform float uSnow;').replace('#include <opaque_fragment>',`${k&&k.snow?'{vec3 wn=inverseTransformDirection(normal,viewMatrix);float sn=smoothstep(.35,.7,wn.y)*uSnow;outgoingLight=mix(outgoingLight,(reflectedLight.directDiffuse+reflectedLight.indirectDiffuse)/max(diffuseColor.rgb,vec3(.04))*vec3(.86,.92,1.),sn);}':''}${k&&k.rim?'{float rf=1.-abs(dot(normalize(vViewPosition),normal));outgoingLight+=uRim*pow(rf,2.5)*'+(k.rim).toFixed(2)+';}':''}\n#include <opaque_fragment>`);
- if(k&&k.wind){sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uWind;').replace('#include <begin_vertex>',`#include <begin_vertex>
+ if(k&&k.wind){sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uWind,uWA;uniform vec3 uWP;').replace('#include <begin_vertex>',`#include <begin_vertex>
  #ifdef USE_INSTANCING
- {vec3 ip=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float ww=max(0.,position.y)*${(k.amp||.03).toFixed(3)};transformed.x+=sin(uWind*1.7+ip.x*.7+ip.z*.4)*ww;transformed.z+=cos(uWind*1.3+ip.x*.3)*ww*.6;}
+ {vec3 ip=(modelMatrix*instanceMatrix*vec4(0.,0.,0.,1.)).xyz;float ww=max(0.,position.y)*${(k.amp||.03).toFixed(3)};float s1=sin(uWind*1.7+ip.x*.7+ip.z*.4)*.62+sin(uWind*3.1+ip.x*1.3-ip.z*.8)*.28+sin(uWind*5.3+ip.z*2.1)*.14;transformed.x+=s1*ww*uWA;transformed.z+=(cos(uWind*1.3+ip.x*.3)*.6+sin(uWind*4.1+ip.z)*.2)*ww*uWA;${k.amp>.05?'vec2 pd=ip.xz-uWP.xz;float pl=length(pd);float pk=smoothstep(1.5,.2,pl)*min(1.,uWA);transformed.xz+=normalize(pd+vec2(.001))*pk*max(0.,position.y)*.75;transformed.y*=1.-pk*.45;':''}}
  #endif`)}}}
-export const mats={};export const wind={value:0},snow={value:0};
+export const mats={};export const wAmp={value:1},wPos={value:new V3(0,0,0)};export const wind={value:0},snow={value:0};
 export function mat(k){if(mats[k])return mats[k];let m;
  if(k==='stat'){m=new T.MeshLambertMaterial({vertexColors:true,flatShading:true});m.onBeforeCompile=rimFn({snow})}
  else if(k==='tree'){m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});const f=rimFn({snow,wind,amp:.022});m.onBeforeCompile=sh=>{f(sh);sh.fragmentShader=sh.fragmentShader.replace('#include <normal_fragment_begin>','vec3 normal=normalize(vNormal);vec3 nonPerturbedNormal=normal;')}}
