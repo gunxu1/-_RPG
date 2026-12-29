@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=217');r('var MY=194','var MY=217')
+r('JGV=194','JGV=218');r('var MY=194','var MY=218')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -214,8 +214,16 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[7].t,pages:NOTES[0].pages.concat(NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages)}/* v216(보스 35%)은 v217에서 없애서 내역에만 */,")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[8].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages,NOTES[8].pages)}/* v216(보스 35%)은 v217에서 없애서 내역에만 */,")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v218',lab:'',t:'🗼 시련의 탑',pages:[
+ {h:'🗼 시련의 탑이 열렸어요',items:[
+  ['🗼','하루 3번, 끝없이 올라가요','던전 창에서 [시련의 탑]을 누르면 들어가요. Lv 10부터예요. 3분 동안 오를 수 있는 데까지 올라가고, 5층마다 보스가 나와요'],
+  ['📜','날마다 바뀌는 규칙','보스가 빨라지는 날, 기본 공격이 2배인 날처럼 15가지 규칙이 매일 하나씩 돌아가요'],
+  ['🎫','며칠 쉬어도 괜찮아요','입장권은 매일 오전 9시에 3장씩, 9장까지 모여요']]},
+ {h:'💪 수련',items:[
+  ['🔹','실패 없는 성장','탑에서 받은 수련의 조각으로 공격 · 방어 · 체력을 0.5%씩 올려요. 실패하거나 내려가지 않고, 각각 +25%까지 올라요'],
+  ['🎁','못 올라가도 받아요','새 층을 깨면 조각을 받고, 막혀도 한 층을 깨거나 60초 버티면 조각 30개를 받아요. 하루에 100개까지예요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v217',lab:'',t:'🧭 보내 주신 의견 반영',pages:[
  {h:'🍀 운이 나빠도 강해져요',items:[
   ['👑','고급 뽑기 천장','고급 뽑기 300번 안에 전설급 이상이 안 나오면 300번째는 꼭 전설급이에요. 남은 횟수는 상점에서 보여요. 눈송이로 뽑아도 같이 세요'],
@@ -361,7 +369,7 @@ r("if(!v&&nw&&!gdOn()&&!DG){n=gdNext();if(n&&!t.gx){cls='gl';v={m:'🎯 '+GDG[n]
 r("const busy=pulling||","const busy=PR.on||PTU.on||TF.on||pulling||")
 r("function gdGoal(v){if(!P.tut)return;","function gdGoal(v){if(!P.tut)P.tut={nw:0};")
 r("(nw&&!gdOn()&&gdNext()?","(!gdOn()&&gdNext()?");r("gdGoal('+(P.tut.gx?1:0)+')","gdGoal('+((P.tut||{}).gx?1:0)+')");r("'+(P.tut.gx?'꺼짐","'+((P.tut||{}).gx?'꺼짐")
-r("'fpu','gf','xs','pe','inf'","'fpu','gf','xs','pe','pg','ffb','dgb','inf'");r("DEEP={bsk:1,","DEEP={ffb:1,dgb:1,bsk:1,")
+r("'fpu','gf','xs','pe','inf'","'fpu','gf','xs','pe','pg','ffb','dgb','tw','inf'");r("DEEP={bsk:1,","DEEP={tw:1,ffb:1,dgb:1,bsk:1,")
 k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+".pgb{margin:0 0 8px;padding:7px 9px;border-radius:8px;background:#0006;border:1px solid #ffd34d55;font-size:13px}.pgb div{display:flex;justify-content:space-between}.pgb b{color:#ffd34d}.pgb i{display:block;height:7px;margin:5px 0;border-radius:4px;background:#0009;overflow:hidden}.pgb u{display:block;height:100%;background:linear-gradient(90deg,#bd8a3a,#ffe08a)}.pgb small{display:block;font-size:11px;line-height:1.45;color:#cbb;word-break:keep-all}#dgm .dgp{position:relative;z-index:1;margin-top:6px;font-size:13px;color:#e8dcff;word-break:keep-all}#dgm .dgp b{color:#ffcf6a}#dgm .dgr{color:#9fe0ff}#gdw .rtn{margin-top:10px;padding:9px 11px;border:1px solid #ffd34d88;border-radius:10px;background:#ffd34d18}.lgf small{display:block;font-size:12px;opacity:.8}"+s[k:]
 # ---- v217 고급 뽑기: 신화 2 → 2.5%, 안준서 4 → 4.3%, 김지욱 8 → 8.2%, 늘린 만큼 일반급 이하에서 뺌. 전설급부터 위는 v212 값으로 되돌림 ----
 r("고급 뽑기: 김지욱 8%·안준서 4%·신화 2%·","고급 뽑기: 김지욱 8.2%·안준서 4.3%·신화 2.5%·")
@@ -371,7 +379,7 @@ r("const hiT={4:80000,5:40000,6:20000,7:3400,8:600,9:7}","const hiT={4:82000,5:4
 r("*(P.buf>0?1.5:1)*petAtkM()*(FTB>0?1.3:1));","*(P.buf>0?1.5:1)*petAtkM()*(FTB>0?1.3:1)*ttAtk());")
 r("const DEF=()=>1+(P.lv-1)*1.2+P.pd+(P.a?iv(P.a)*.5:0)+(P.h?iv(P.h)*.35:0)+(P.buf>0?3:0);","const DEF=()=>(1+(P.lv-1)*1.2+P.pd+(P.a?iv(P.a)*.5:0)+(P.h?iv(P.h)*.35:0)+(P.buf>0?3:0))*ttDef();")
 r("const MHP=()=>Math.round(100+(P.lv-1)*20+P.ph*10+(P.a?iv(P.a)*3:0));","const MHP=()=>Math.round((100+(P.lv-1)*20+P.ph*10+(P.a?iv(P.a)*3:0))*ttHp());")
-r("const CP=()=>Math.round(8+(P.lv-1)*3+P.pa*2+(P.w?iv(P.w):0));","const CP=()=>Math.round((8+(P.lv-1)*3+P.pa*2+(P.w?iv(P.w):0))*(1+ttV('atk')/100));")
+r("const CP=()=>Math.round(8+(P.lv-1)*3+P.pa*2+(P.w?iv(P.w):0));","const CP=()=>Math.round((8+(P.lv-1)*3+P.pa*2+(P.w?iv(P.w):0))*(1+ttV('atk')/100)*twM(0));")
 r("const d=Math.max(1,Math.round(a-DEF()*.5));P.hp-=d;","const d=Math.max(1,Math.round((a-DEF()*.5)*(DG?1-ttV('dr')/100:1)));P.hp-=d;")
 r("P.xp+=rw*Math.round(d.xp*1.5*(xb>0?2:1));","P.xp+=rw*Math.round(d.xp*1.5*(xb>0?2:1)*(m.dg?1:ttXp(d)));")
 r("GOLDM*ptGold()));P.kc","GOLDM*ptGold()*(1+ttV('gold')/100)));P.kc")
@@ -393,10 +401,24 @@ r("""획득 조건: <b>'+esc(t.d)+'</b></p>""","""획득 조건: <b>'+esc(t.d)+'
 r("""' <button onclick="teq(-1)">해제</button>':'')+'</p>';""","""' <button onclick="teq(-1)">해제</button>':'')+'</p><p style="font-size:13px;color:#b8c0d4;line-height:1.5;word-break:keep-all">장착한 칭호 1개의 효과만 받아요.'+(P.tt.eq>=0?' 지금 효과: <b style="color:#8fe39a">'+(ttTxt(P.tt.eq)||'없음')+'</b>':'')+'</p>';""")
 r("""'<small style="color:#aaa">'+TR[t.r]+'</small>')+'</div>'""","""'<small style="color:#aaa">'+TR[t.r]+'</small>')+(ttTxt(k)?'<small style="color:#8fe39a;word-break:keep-all">'+ttTxt(k)+'</small>':'')+'</div>'""")
 r("얻은 칭호를 장착하면 내 이름 위에 보여요. 능력치는 오르지 않아요.","얻은 칭호를 장착하면 내 이름 위에 보이고 그 칭호의 효과를 받아요. 효과는 장착한 1개만 받아요.")
+# ---- v218 시련의 탑 ----
+r("function dgUpd(dt){if(!DG)return;","function dgUpd(dt){if(!DG)return;if(DG.tw)return twUpd(dt);")
+r("dgEnd=function(ok,why){if(!DG)return _end(ok,why);","dgEnd=function(ok,why){if(!DG)return _end(ok,why);if(DG.tw)return twEnd(ok,why);")
+r("P.hp<=0){if(DG){P.tt.nb=0;P.tt.nk=0;dgEnd(0,'사망');P.hp=MHP();big={s:'던전 실패 · 골드 손실 없음'","P.hp<=0){if(DG){const tw=DG.tw;P.tt.nb=0;P.tt.nk=0;dgEnd(0,'사망');P.hp=MHP();big={s:tw?'🗼 여기까지! 골드 손실 없음':'던전 실패 · 골드 손실 없음'")
+r("const c=Math.random()<CRT(),gt=GATE(m),d=Math.max(1,Math.round(ATK()","const c=Math.random()<CRT(),gt=GATE(m);let d=Math.max(1,Math.round(ATK()")
+r("if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();","if(m.dg&&DG&&DG.tw)d=twDm(m,d);if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();")
+r("cx.fillText((DG.ph=='b'?'🏰 '","cx.fillText(DG.tw?'🗼 시련의 탑 '+DG.tw.f+'층 · 남은 시간 '+Math.max(0,Math.ceil(DG.t))+'초 · 🔹+'+DG.tw.g:(DG.ph=='b'?'🏰 '")
+r("(DG?'종결의 던전':pz()<0?'안전 지대':ZN[pz()]),14,98);","(DG?DG.tw?'시련의 탑':'종결의 던전':pz()<0?'안전 지대':ZN[pz()]),14,98);")
+r("if(!m.boss&&DG&&Math.random()<PTFD)","if(!m.boss&&DG&&!DG.tw&&Math.random()<PTFD)")
+r("m.rt=m.dg?1e9:m.boss?60:8;","m.rt=m.dg?1e9:m.boss?60:8;if(m.dg&&DG&&DG.tw)twKill(m);")
+r("""onclick="dgClose()">닫기 ✕</button></div><div class=pls><div class=dgh>""","""onclick="dgClose()">닫기 ✕</button></div>'+twTabs()+'<div class=pls>'+(PTY.tab?twHtml()+'</div>':'')+'<div class=dgh>""")
+r("const box=$('dgmb'),o=box.querySelector('.pls')","if(PTY.tab)h=h.slice(0,h.indexOf('</div><div class=dgh>')+6);const box=$('dgmb'),o=box.querySelector('.pls')")
+r("나온 뒤에는 잠시 기다려야 다시 들어갈 수 있어요.'","나온 뒤에는 잠시 기다려야 다시 들어갈 수 있어요.','시련의 탑은 하루 3번이에요. 층을 올라 수련의 조각을 받고, 그걸로 공격 · 방어 · 체력을 실패 없이 올려요.'")
+k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('v218.css',encoding='utf-8').read().strip()+s[k:]
 # ---- 3D 코드 넣기 ----
-g=(open('v217.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
+g=(open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
-s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset});\n/*JGEND*/",1)
+s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset,twIn,twUp,twTab});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
 s=s[:k]+g+s[k:]
 eng=open(B+'d3.min.js',encoding='utf-8').read().replace('</script','<\\/script')

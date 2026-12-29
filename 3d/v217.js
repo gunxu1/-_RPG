@@ -18,15 +18,16 @@ function dgRec(n){if(typeof DG==='undefined'||!DG)return;const s=Math.round((DGT
 /* 왼쪽 위 전투력: 바뀌면 4초 동안 얼마나 올랐는지 같이 보임 */
 const CPH={v:null,d:0,t:0};
 function cpHud(){const n=performance.now(),c=CP();if(!F.busy&&!pulling){if(CPH.v!==null&&c!==CPH.v){CPH.d=(n<CPH.t?CPH.d:0)+c-CPH.v;CPH.t=n+4000}CPH.v=c}if(CPH.v===null)return;const on=n<CPH.t&&CPH.d;cx.textAlign='right';cx.font='bold 12px JGF,sans-serif';cx.fillStyle=on?(CPH.d>0?'#8fe39a':'#ff9b9b'):'#ffcf6a';cx.fillText('⚔️'+CPH.v.toLocaleString()+(on?(CPH.d>0?' ▲':' ▼')+Math.abs(CPH.d).toLocaleString():''),186,98);cx.textAlign='left'}
-/* Lv 10 뒤에도 끝까지 이어지는 다음 할 일 (7 포인트 · 8 장비 · 9 던전 · 10 전투력 · 11 만렙 · 12 강화 · 13 Lv 5 · 14 체력) */
+/* Lv 10 뒤에도 끝까지 이어지는 다음 할 일 (7 포인트 · 8 장비 · 9 던전 · 10 전투력 · 11 만렙 · 12 강화 · 13 Lv 5 · 14 체력 · 15 시련의 탑 · 16 수련) */
 const GDP={t:0,v:null};
 function gdPlan(){const n=performance.now();if(GDP.v&&n-GDP.t<900)return GDP.v;GDP.t=n;return GDP.v=gdPlan0()}
 function gdPlan0(){const N=(P.tt.dmax||0)+1,R=(n,s)=>({n,s});if(P.lv<5)return R(13,'Lv 5 만들기');if(P.pts>=9)return R(7,'스탯 포인트 '+P.pts+'개 찍기');
  for(const i of P.inv||[])if(i&&P.lv>=(i.l||0)){const c=P[SL(i.t)];if(!c||iv(i)>iv(c))return R(8,'가방에 있는 더 좋은 '+i.t+' 끼기')}
+ if(P.lv>=TWMN&&SRVD){twDay();const w=twS();if(w.l.some(x=>x<TWL&&(w.m|0)>=twCost(x)))return R(16,'시련의 탑에서 수련 올리기');if((w.t|0)>0&&(w.c|0)>0)return R(15,'시련의 탑 오르기 (입장권 '+w.t+'장)')}
  if(N<=DS.length)return dgRdy(N)?R(9,'던전 '+N+'단계 깨기'):dgR(N)>=DGOK?R(14,'최대 체력 '+dgHpN(N).toLocaleString()+' 만들기 (지금 '+MHP().toLocaleString()+')'):R(10,'전투력 '+dgCp(N).toLocaleString()+' 만들기 (지금 '+CP().toLocaleString()+')');
  if(P.lv<MAXLV)return R(11,'Lv '+MAXLV+' 만들기');if(P.w&&P.w.e<EMAX)return R(12,'무기 +'+(P.w.e+1)+' 강화하기');return R(0,'')}
 const gdLbl=n=>n<7?GDG[n]:gdPlan().s;
-function gdWay2(n){const fg=()=>({a:gdSel(ui===6?'#fgo':'#tpF')}),hunt=()=>pz()<0&&P.lv>=20?{w:{x:TPS[0][0],y:TPS[0][1]}}:gdHunt();if(n===7||n===8)return{a:gdSel('#tpB')};if(n===9)return gdWay(5);if(n===12||n===10&&!gdPoor()&&P.w.e<EMAX)return fg();return hunt()}
+function gdWay2(n){const fg=()=>({a:gdSel(ui===6?'#fgo':'#tpF')}),hunt=()=>pz()<0&&P.lv>=20?{w:{x:TPS[0][0],y:TPS[0][1]}}:gdHunt();if(n===7||n===8)return{a:gdSel('#tpB')};if(n===9||n===15||n===16)return gdWay(5);if(n===12||n===10&&!gdPoor()&&P.w.e<EMAX)return fg();return hunt()}
 /* 3일 넘게 쉬다 온 사람: 긴 공지 대신 바뀐 것 3줄과 지금 할 일 1개 */
 function rtAway(){const l=+P.lpd||+((__ld0||{}).svt)||0;return l>0?Date.now()-l:0}
 function rtShow(next){const d=Math.floor(rtAway()/864e5);P.lpd=Date.now();if(d<3||P.lv<2)return false;const n=gdNext(),s=n?gdLbl(n):'';
@@ -44,7 +45,7 @@ const ttLow=()=>{const v=ttV('low');return v&&P.hp<=MHP()*.2?v:0};
 /* 파티 칭호는 같은 파티에서 가장 높은 것 하나만 (여러 명이 껴도 안 겹침) */
 const TTPC={t:-1e9,v:0};
 function ttPt(){if(!DG||!DG.pt||DG.pt.mem.length<2)return 0;const n=performance.now();if(n-TTPC.t<500)return TTPC.v;TTPC.t=n;let v=0;for(const m of DG.pt.mem){const me=m.p===(RM&&RM.me),o=me?null:pm_(m.p),k=me?P.tt.eq:o&&o.presence?+o.presence.tt:-1,e=Number.isInteger(k)?ttOf(k):null;if(e)v=Math.max(v,e.pt||0,DG.pt.mem.length>=4&&e.p4||0)}return TTPC.v=v}
-const ttAtk=()=>1+(ttV('atk')+ttLow()+ttPt())/100,ttDef=()=>1+(ttV('def')+ttLow())/100,ttHp=()=>1+ttV('hp')/100,ttXp=d=>d.n==='슬라임'?ttV('slx')||1:d.z===6?1+ttV('abx')/100:1;
+const ttAtk=()=>(1+(ttV('atk')+ttLow()+ttPt())/100)*twM(0),ttDef=()=>(1+(ttV('def')+ttLow())/100)*twM(1),ttHp=()=>(1+ttV('hp')/100)*twM(2),ttXp=d=>d.n==='슬라임'?ttV('slx')||1:d.z===6?1+ttV('abx')/100:1;
 function ttTxt(k){const e=ttOf(k);if(!e)return'';const o=[],a=e.atk,p='%';if(a&&e.hp)o.push('공격 · 방어 · 체력 +'+a+p);else if(a&&e.def)o.push('공격 · 방어 +'+a+p);else if(a)o.push('공격 +'+a+p);else if(e.def)o.push('방어 +'+e.def+p);
  const m={low:v=>'체력 20% 이하일 때 공격 · 방어 +'+v+p,dr:v=>'던전에서 받는 피해 -'+v+p,fb:v=>'사냥터 보스에게 주는 피해 +'+v+p,bcd:v=>'보스 스킬 쿨타임 -'+v+p,gold:v=>'사냥 골드 +'+v+p,slx:v=>'슬라임 경험치 '+v+'배',abx:v=>'심연 지역 경험치 +'+v+p,fg:v=>'강화 골드 -'+v+p,big:v=>'강화 크리티컬 확률 '+v+'배',hi:v=>'+15부터 강화 성공 확률 +'+v+'%p',keep:v=>'강화에 실패해도 '+v+'% 확률로 단계 유지',vip:()=>'+5까지 강화할 때 보호권 무료',tk:v=>'고급 뽑기 가격 -'+v+p,pit:v=>'고급 뽑기 천장 '+v+'번 앞당김',buf:v=>'강화 물약 '+v+'초 더 지속',dl:()=>'사냥터에서 쓰러질 때 골드 손실 50% → 25%',pt:v=>'파티 던전에서 파티원 모두 공격 +'+v+p,p4:v=>'4인 파티 던전에서 파티원 모두 공격 +'+v+p};
  for(const q in m)if(e[q])o.push(m[q](e[q]));return o.join(' · ')}
