@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=213');r('var MY=194','var MY=213')
+r('JGV=194','JGV=214');r('var MY=194','var MY=214')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -102,6 +102,7 @@ r("for(let i=0;i<=top;i++)setTimeout(()=>snd(330+i*110,.25,'triangle',.09),i*110
 r("setTimeout(tck,1700)","setTimeout(tck,2700)")
 # ---- 이펙트·소리 연결 ----
 r("function hitFx(m){const g=P.w?P.w.g:0;","function hitFx(m){const g=P.w?P.w.g:0;if(D3S===2){if(g>=6)D3.skill('hit',{x:m.x,y:m.y,g});return}")
+r("if(e.pointerType=='mouse'){hold=1;return}","if(e.pointerType=='mouse'){if(!(e.button===2&&D3FP()))hold=1;return}")
 # 1인칭: 보고 있는 쪽의 적을 먼저 때림 (범위·피해는 그대로)
 r("for(const m of Ms)if(canHit(m)){const d=Math.hypot(m.x-P.x,m.y-P.y);if(d<nd){nd=d;n=m}}\nif(n){const d=Math.hypot(n.x-P.x,n.y-P.y)||1;P.fx=","for(const m of Ms)if(canHit(m)){let d=Math.hypot(m.x-P.x,m.y-P.y);if(D3FP()&&d<s.rg+m.r&&(m.x-P.x)*Math.cos(D3V.yaw)+(m.y-P.y)*Math.sin(D3V.yaw)>d*.6)d=d*.3-80;if(d<nd){nd=d;n=m}}\nif(n){const d=Math.hypot(n.x-P.x,n.y-P.y)||1;P.fx=")
 r("function atkFx(g,t){","function atkFx(g,t){d3Swing(g,t);if(D3S===2)return;")
@@ -192,7 +193,7 @@ body.mnm #o{scroll-padding-top:64px}@media(max-width:639px){body.mnm #o{right:8p
 r("#gc button{pointer-events:auto}","#d3v,#d3l{position:fixed;display:none;z-index:3;transform:translateX(-50%);padding:4px 9px;border-radius:9px;border:1.5px solid #8fb4e8;background:#141d33d9;color:#dff0ff;font-size:12px;font-weight:bold;white-space:nowrap;touch-action:manipulation}body.ptin #d3v,body.ptin #d3l{display:none!important}#d3l.on{border-color:#ffd34d;color:#ffd34d}#gc button{pointer-events:auto}#gc .g3c{position:absolute;inset:0;width:100%;height:100%}#gc.g3>:not(.g3c){position:relative}#gc.g3{justify-content:flex-end;padding:0 10px calc(5vh + env(safe-area-inset-bottom,0px));box-sizing:border-box}#gc.g3.g10[style*=\"flex\"]{display:grid!important;grid-template-columns:1fr 1fr;align-content:end;justify-items:center;gap:4px 6px}#gc.g3.g10>:not(.rv):not(.g3c){grid-column:1/3}#gc.g3.g10 .rv[style*=\"34px\"]{grid-column:1/3;width:auto;font-size:24px!important;padding:2px 16px}#gc.g3.g10 .rv:not([style*=\"34px\"]){margin:0;width:100%;box-sizing:border-box;padding:2px 6px;font-size:13px;white-space:nowrap;overflow:hidden}#gc.g3 .rv{padding:3px 14px;border-radius:12px;background:#120c30b8;font-size:16px}#gc.g3 p{margin:4px 0;text-shadow:0 1px 4px #000}@media (min-aspect-ratio:1/1){#gc.g3{justify-content:center;padding:6px 3vw 6px 51vw}#gc.g3.g10{align-content:center}}")
 # 설정
 k=s.index("let h='<h3 style=\"margin:6px 0\">⚙️ 설정</h3>");e=s.index("<div class=sbox><b>🔊 소리</b>",k)
-s=s[:e]+"<div class=sbox><b>🧊 3D 화면</b><div class=srow><span>3D로 보기</span><button onclick=\"d3Set('+(D3EN&&D3S>0?0:1)+')\">'+(D3S>0?'켜짐':'꺼짐')+'</button></div><div class=srow><span>3D 화질</span>'+[['낮음',0],['보통',1],['높음',2]].map(q=>'<button onclick=\"d3Qset('+q[1]+')\"'+(D3QF.q===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>시점</span>'+[['기본',0],['1인칭',1]].map(q=>'<button onclick=\"d3View('+q[1]+')\"'+(D3V.on===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 화면 고정</span>'+[['끄기',0],['켜기',1]].map(q=>'<button onclick=\"d3Lock('+q[1]+')\"'+(D3V.lk===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 감도</span>'+[['느림',0],['보통',1],['빠름',2]].map(q=>'<button onclick=\"d3Sens('+q[1]+')\"'+(D3V.sn===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div></div>"+s[e:]
+s=s[:e]+"<div class=sbox><b>🧊 3D 화면</b><div class=srow><span>3D로 보기</span><button onclick=\"d3Set('+(D3EN&&D3S>0?0:1)+')\">'+(D3S>0?'켜짐':'꺼짐')+'</button></div><div class=srow><span>3D 화질</span>'+[['낮음',0],['보통',1],['높음',2]].map(q=>'<button onclick=\"d3Qset('+q[1]+')\"'+(D3QF.q===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>시점</span>'+[['기본',0],['1인칭',1]].map(q=>'<button onclick=\"d3View('+q[1]+')\"'+(D3V.on===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 카메라</span>'+[['눈높이',0],['뒤에서',1]].map(q=>'<button onclick=\"d3Far('+q[1]+')\"'+((D3V.zd?1:0)===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div><div class=srow><span>1인칭 감도</span>'+[['느림',0],['보통',1],['빠름',2]].map(q=>'<button onclick=\"d3Sens('+q[1]+')\"'+(D3V.sn===q[1]?' style=\"border-color:#ffd34d;color:#ffd34d\"':'')+'>'+q[0]+'</button>').join('')+'</div></div>"+s[e:]
 # ---- 스킬 3D 연결 · 부화 건너뛰기 ----
 r("SCH.push=function(...a){if(typeof CURSK!=='undefined'&&CURSK)a.forEach(c=>{if(c&&!c.sk)c.sk=CURSK});","SCH.push=function(...a){if(typeof CURSK!=='undefined'&&CURSK)a.forEach(c=>{if(c&&!c.sk){c.sk=CURSK;c.fn=d3Tag(c.fn)}});")
 r("if(wd>0){skWind(id);","if(wd>0){d3Tag(skWind)(id);")
@@ -213,8 +214,14 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[3].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages)},")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[4].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages)},")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v214',lab:'',t:'👁️ 새 1인칭',pages:[
+ {h:'👁️ 1인칭 조작이 바뀌었어요',items:[
+  ['🔭','가까이 · 멀리','PC는 마우스 휠, 휴대폰은 화면 오른쪽에서 두 손가락으로 눈높이와 캐릭터 뒤를 오가요. 작은 지도 아래 단추로도 돼요'],
+  ['🎯','내가 돌릴 때만','화면이 저절로 돌지 않아요. 옆으로 밀면 몸이 도는 대신 옆으로 걸어요'],
+  ['🖱️','PC 조작','눈높이에서는 클릭하면 마우스로 바로 둘러보고, 뒤에서 볼 때는 오른쪽 버튼을 누른 채 돌려요'],
+  ['↕️','위아래 넓게','하늘과 발밑까지 볼 수 있고, 가로 화면에서는 더 넓게 보여요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v213',lab:'',t:'🐾 패왕의 전장 · 🎟️ 고급 뽑기',pages:[
  {h:'🐾 펫이 날아다니던 문제를 고쳤어요',items:[
   ['🗡️','자객 펫','전투가 시작되면 하늘로 날아가던 자객이 이제 연기와 함께 사라졌다가 적 뒤에서 나타나요'],
@@ -239,7 +246,7 @@ r("const NOTES=[\n","""const NOTES=[
   ['🖥️','2D와 3D 고르기','처음 들어오면 3D와 2D 중에 골라요. 설정에서 언제든 바꿀 수 있고, 어느 쪽이든 기록은 그대로 이어져요'],
   ['🏘️','모든 곳이 3D','마을, 사냥터 10곳, 던전 15곳, 대장간, 부화소, 이별의 언덕까지 모두 입체로 바뀌었어요'],
   ['🧑','캐릭터와 장비','주인공이 3D가 됐고, 입은 투구, 갑옷, 신발이 겉으로 보여요. 등급이 높을수록 밝게 빛나요'],
-  ['👁️','1인칭 시점','작은 지도 아래 단추나 PC의 V키로 바꿔요. 화면 고정(PC는 L키)을 켜면 내가 돌릴 때만 돌아요'],
+  ['👁️','1인칭 시점','작은 지도 아래 단추나 PC의 V키로 바꿔요'],
   ['⚙️','느리면 이렇게','설정의 3D 화질을 낮추거나 2D로 바꿔 주세요']]},
  {h:'🗺️ 맵이 커졌어요',items:[
   ['📐','사냥터 약 2.5배','사냥터가 넓어지고 몬스터도 2배로 늘었어요'],
@@ -302,7 +309,7 @@ k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('md3.css',encod
 # ---- 3D 코드 넣기 ----
 g=(open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
-s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Lock,d3Set,d3Qset});\n/*JGEND*/",1)
+s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
 s=s[:k]+g+s[k:]
 eng=open(B+'d3.min.js',encoding='utf-8').read().replace('</script','<\\/script')
