@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=215');r('var MY=194','var MY=215')
+r('JGV=194','JGV=216');r('var MY=194','var MY=216')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -214,8 +214,12 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[5].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages)},")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[6].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages)},")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v216',lab:'',t:'⚔️ 보스 한 방 막기',pages:[
+ {h:'⚔️ 보스를 스킬 한 방에 못 죽여요',items:[
+  ['🛡️','한 번에 최대 35%','스킬을 한 번 쓰면 보스 체력을 최대 35%까지만 깎아요. 사냥터 보스와 던전 보스 모두예요. 여러 번 때리는 스킬도 한 번 쓴 것으로 합쳐서 세요'],
+  ['👍','그대로인 것','스킬 피해량, 기본 공격, 일반 몬스터에게 주는 피해는 바뀌지 않아요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v215',lab:'',t:'⚡ 1인칭 마을 렉 줄이기',pages:[
  {h:'⚡ 1인칭 마을이 가벼워졌어요',items:[
   ['🏘️','마을 렉 줄이기','1인칭으로 볼 때 마을이 버벅이던 것을 줄였어요'],
@@ -310,6 +314,11 @@ exec(open('map2d.py',encoding='utf-8').read())
 # ---- 처음 2D·3D 고르기 ----
 PV=lambda n:'data:image/webp;base64,'+base64.b64encode(open('pv%d.webp'%n,'rb').read()).decode()
 k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('md3.css',encoding='utf-8').read().strip()+s[k:]
+# ---- v216 스킬 한 번으로 보스 체력 35%까지만 ----
+r("function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m),d=","""var SKCN={};const SKBC=.35,skCap=(m,d)=>{const id=CURSK||HSK;if(!id||!m.boss||m.dum||!(m.mhp>0))return d;const q=m.skc||(m.skc={}),n=SKCN[id]|0;let e=q[id];if(!e||e[0]!==n)e=q[id]=[n,0];const B=m.tst>0&&m.tsa!=null?TMC.bonus:1,v=Math.max(0,Math.min(d,Math.floor((m.mhp*SKBC-e[1])/B)));e[1]+=v*B;return v};
+function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m);let d=""")
+r("if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)","d=skCap(m,d);if(d<=0){m.hit=.12;hitFx(m);return tck()}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)")
+r("SKCD[id]=k.cd;d3Cast(id);" if "SKCD[id]=k.cd;d3Cast(id);" in s else "P.mp-=k.mp;SKCD[id]=k.cd;",("P.mp-=k.mp;" if "SKCD[id]=k.cd;d3Cast(id);" not in s else "")+"SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cd;"+("d3Cast(id);" if "SKCD[id]=k.cd;d3Cast(id);" in s else ""))
 # ---- 3D 코드 넣기 ----
 g=(open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None

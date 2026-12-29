@@ -4322,8 +4322,8 @@ window.D3=D3;</script>
 <div id="o"></div><div id="gc" onclick="gcx()"></div>
 <div id="ld"><label class="lvo" aria-label="소리 크기"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5zM15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg><input class=vr type=range min=0 max=1 step=0.05 oninput=setVol(this.value)></label><div id="kkb" style="display:none;position:absolute;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top,0px));z-index:3;background:#fee500;color:#191919;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.4;box-shadow:0 4px 16px #0008;text-align:left">💬 <b>카카오톡 안에서 열렸어요.</b> 여기서 하면 기록이 크롬과 따로 저장돼요.<div style="margin-top:8px;display:flex;gap:6px"><button onclick="window.kakaoOut&&kakaoOut()" style="background:#191919;color:#fee500;border:0;flex:1;padding:8px;font-weight:bold">크롬(기본 브라우저)으로 열기</button><button onclick="this.parentNode.parentNode.style.display='none'" style="background:#0002;color:#191919;border:0;padding:8px">그냥 하기</button></div></div><div class="lz"><h1>종결RPG</h1><div class="lpn"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><div class="lin"><div id="lb"><i id="lf"></i></div><div id="lp">0%</div><p id="lt">불러오는 중...</p><div id="ln" style="display:none"><input id="ni" maxlength="12" placeholder="닉네임 (최대 12자)" oninput="nickLive()"><p id="nerr" style="display:none;margin:6px auto 0;max-width:300px;font-size:13px;color:#ff8a8a;line-height:1.4"></p><div id=fbx><p style="font-size:13px;color:#ccd">🔐 계정 서버 연결 중...</p></div><button onclick="go();window.tfQ=0" class="lgo">모험 시작</button><button onclick="tfTit()" class="lgo lgf">⚔️ 패왕의 전장</button></div></div></div></div><div style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:9px;line-height:1.4;color:#9a9fb0;opacity:.75;text-align:center;pointer-events:none">매크로 및 부정행위 금지<br>제작자 gunxu1</div></div><div id="fade"></div><div id="tt"></div>
 <script>
-/* JGV=215 */
-(function(){var MY=215;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
+/* JGV=216 */
+(function(){var MY=216;window.GAMEV=MY;if(!/^https?:$/.test(location.protocol))return;
 var dir=location.pathname.replace(/[^\/]*$/,'');var names=['index.html'];for(var n=1;n<=40;n++)names.push('index-'+n+'.html');
 var me=location.pathname.slice(dir.length)||'index.html';
 /* 자기 자신 파일도 캐시 없이 다시 확인 → 브라우저가 옛 화면을 기억하고 있어도 최신 버전으로 자동 이동 */
@@ -4532,7 +4532,8 @@ if(m.boss&&!m.dg&&!P.bk.includes(d.n)){P.bk.push(d.n);log('보스 처치: '+d.n,
 while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3;P.hp=MHP();burst(P.x,P.y,'#ff0',60,400);fx.push({k:'r',x:P.x,y:P.y,r:120,c:'#ff0',t:.8,T:.8,w:8},{k:'r',x:P.x,y:P.y,r:200,c:'#fff',t:1,T:1,w:4});fl={c:'#ff0',t:.3};[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.15,'triangle',.08),i*90));log('레벨 업! Lv '+P.lv+' (포인트 +3)','#ff0')}}
 function GATE(m){return 1}/* v86: 종결의 결계(8·9구역 피해 감소) 삭제 */
 const ARMG=()=>{const a=[P.a,P.h,P.f].filter(i=>i&&i.g>=9).length;return [2.2,1.8,1.4,1][a]};/* 13·14단계: 레전드종결급 방어구 개수에 따라 받는 피해 증가 */
-function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m),d=Math.max(1,Math.round(ATK()*mu*rnd(.85,1.15)*(c?2:1)*gt*(P.cls==='archer'?1.2:1)));if(gt<1&&!(GATE.t>Date.now())){GATE.t=Date.now()+20000;log('🛡️ 종결의 결계: 종결급 이상 무기가 아니면 피해가 '+Math.round(gt*100)+'%로 줄어듭니다','#f88')}if(m.dum){m.hit=.12;if(m.tst>0&&m.tsa!=null)m.tsa+=d;dumRec(m,d,c);hitFx(m);d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});return}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)ptAdd(RM&&RM.me,d,m);m.hp-=d;m.hit=.12;skReact(m,mu);if(!m.ft)m.ft=Date.now();hitFx(m);if(m.rep){PTY.dq.push([m.id,d]);m.lh=Date.now()+350}if(m.dg&&m.boss&&m.n>=10)bossHitFx(m);if(d>P.tt.md)P.tt.md=d;d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);
+var SKCN={};const SKBC=.35,skCap=(m,d)=>{const id=CURSK||HSK;if(!id||!m.boss||m.dum||!(m.mhp>0))return d;const q=m.skc||(m.skc={}),n=SKCN[id]|0;let e=q[id];if(!e||e[0]!==n)e=q[id]=[n,0];const B=m.tst>0&&m.tsa!=null?TMC.bonus:1,v=Math.max(0,Math.min(d,Math.floor((m.mhp*SKBC-e[1])/B)));e[1]+=v*B;return v};
+function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m);let d=Math.max(1,Math.round(ATK()*mu*rnd(.85,1.15)*(c?2:1)*gt*(P.cls==='archer'?1.2:1)));if(gt<1&&!(GATE.t>Date.now())){GATE.t=Date.now()+20000;log('🛡️ 종결의 결계: 종결급 이상 무기가 아니면 피해가 '+Math.round(gt*100)+'%로 줄어듭니다','#f88')}if(m.dum){m.hit=.12;if(m.tst>0&&m.tsa!=null)m.tsa+=d;dumRec(m,d,c);hitFx(m);d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});return}d=skCap(m,d);if(d<=0){m.hit=.12;hitFx(m);return tck()}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)ptAdd(RM&&RM.me,d,m);m.hp-=d;m.hit=.12;skReact(m,mu);if(!m.ft)m.ft=Date.now();hitFx(m);if(m.rep){PTY.dq.push([m.id,d]);m.lh=Date.now()+350}if(m.dg&&m.boss&&m.n>=10)bossHitFx(m);if(d>P.tt.md)P.tt.md=d;d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);
 fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});if(m.hp<=0){if(m.rep)m.hp=1;else kill(m)}tck()}
 function doAtk(){if(P.dead)return;if(P.acd>0)return;const s=WS[P.w.t];P.acd=s.cd;let n=null,nd=170;
 for(const m of Ms)if(canHit(m)){let d=Math.hypot(m.x-P.x,m.y-P.y);if(D3FP()&&d<s.rg+m.r&&(m.x-P.x)*Math.cos(D3V.yaw)+(m.y-P.y)*Math.sin(D3V.yaw)>d*.6)d=d*.3-80;if(d<nd){nd=d;n=m}}
@@ -4614,7 +4615,7 @@ function hitsIn(x,y,r,mu){if(CURSK){mu*=skMul(CURSK);const k=CURSK;CURSK=null;HS
 function healTarget(t,amt){const sk=CURSK;if(sk)amt*=skMul(sk);if(t!==P)return 0;const h=Math.max(0,Math.min(MHP()-P.hp,Math.round(amt)));P.hp+=h;if(sk&&!healTarget.rx&&P.cls==='priest'&&RM)ptHealRep(RM.me,h);/* v62: 스킬 회복은 내 체력이 가득 차 있어도 파티원에게 전부 전달 */if(DG&&DG.pt&&!healTarget.rx){const r=sk?amt/MHP():h/MHP();if(r>0)ptSend({k:'heal',id:DG.pt.id,r:+Math.min(1,r).toFixed(3),n:String(P.nick||'').slice(0,12),s:sk?1:0})}fx.push({k:'t',x:P.x,y:P.y-30,s:'+'+Math.round(h).toLocaleString(),c:'#ffe066',t:1});return h}
 function castSlot(i){if(!started||ui)return;const id=P.sk.slots[i];if(!id){op(1);BT='skill';ren();return}castSkill(id)}
 function castSkill(id){if(P.dead||PR.on)return false;const k=SKM[id];if(!k||!skOwned().includes(id)||!P.sk.slots.includes(id))return false;if((SKCD[id]||0)>0)return false;if(P.mp<k.mp){fx.push({k:'t',x:P.x,y:P.y-50,s:'마나 부족',c:'#7aa2ff',t:.8});snd(200,.1,'square',.04);return false}
-P.mp-=k.mp;SKCD[id]=k.cd;d3Cast(id);P.anim={k:k.an,t:0,T:k.T,tool:k.tool?CLS[P.cls||'mage'].tool:null,id};const wd=(SKPOSE[id]||[])[2]||0;if(wd>0){d3Tag(skWind)(id);CURSK=id;try{SCH.push({t:wd,fn:()=>{if(!P.dead)SKF[id]()}})}finally{CURSK=null}}else{CURSK=id;try{SKF[id]()}finally{CURSK=null}}skUI();return true}
+P.mp-=k.mp;SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cd;d3Cast(id);P.anim={k:k.an,t:0,T:k.T,tool:k.tool?CLS[P.cls||'mage'].tool:null,id};const wd=(SKPOSE[id]||[])[2]||0;if(wd>0){d3Tag(skWind)(id);CURSK=id;try{SCH.push({t:wd,fn:()=>{if(!P.dead)SKF[id]()}})}finally{CURSK=null}}else{CURSK=id;try{SKF[id]()}finally{CURSK=null}}skUI();return true}
 /* v60: 스킬 강화 — 레벨당 피해·회복 +6%, 최대 +10 */var CURSK=null;const SKLMAX=10,skLv=id=>0,skLvOld=id=>Math.max(0,Math.min(SKLMAX,(P.skl||{})[id]|0)),/* v77: 스킬 강화 삭제 — 효과 없음 */skMul=id=>1+.06*skLv(id),skCost=L=>Math.round(100*Math.pow(1.6,L)),SKR=[1,.95,.9,.8,.7,.6,.5,.4,.3,.2],skPN=L=>L>=8?3:1;/* v72: 스킬 강화도 실패 있음 · +5부터 실패하면 1단계 하락(보호권으로 막기) */
 const SKF={
 u_burst(){P.scd=0;doSkill()},
@@ -5844,7 +5845,7 @@ function tfRunF(dt){for(const x of TF.fs){const f=x.F;if(f.end)continue;TFC.tick
 /* ===================== 패왕의 전장: 친구와 하기 =====================
    모두가 "지금 내 상태"를 계속 알리고, 방장 화면이 짝·승패를 정함. 전투는 같은 씨앗으로 각자 화면에서 재생.
    보상이 없는 놀이라 게임 저장(P)은 읽기만 함(닉네임). */
-let MPS=null;const MPV=+"215";const MPT=12000,MPX=35000,MPD=.025;
+let MPS=null;const MPV=+"216";const MPT=12000,MPX=35000,MPD=.025;
 const mpEnc=L=>L.map(o=>[o.u,o.s,o.r,o.c,o.id]),mpI=(v,a,b)=>Number.isInteger(v)&&v>=a&&v<=b;
 /* 남이 보낸 판은 규칙에 맞는 것만 받음 */
 const mpDec=(L,cap)=>{const o=[],S={};if(Array.isArray(L))for(const q of L){if(o.length>=cap)break;if(!Array.isArray(q)||typeof q[0]!=='string'||!TFC.IDS.includes(q[0])||!mpI(q[1],1,3)||!mpI(q[2],0,TFC.NR-1)||!mpI(q[3],0,TFC.NC-1)||!mpI(q[4],0,1e9))continue;const k=q[2]+','+q[3];if(S[k])continue;S[k]=1;o.push({u:q[0],s:q[1],r:q[2],c:q[3],id:q[4],it:[]})}return o};
@@ -7318,6 +7319,10 @@ P.codes=P.codes||{used:[],log:[]};
 h+='<div class=sbox><b>🎁 코드 입력</b><div style="display:flex;gap:6px;margin-top:6px"><input id=cdi maxlength=32 placeholder="코드를 입력하세요" style="flex:1;min-width:0;font-size:15px;padding:8px;border-radius:8px;border:1px solid #567;background:#0008;color:#fff;touch-action:auto;user-select:text;-webkit-user-select:text"><button onclick="redeem()">입력</button></div><p id=cdm style="font-size:13px;min-height:18px"></p><small style="color:#aab">코드는 서버에서 확인한 뒤에만 보상이 지급돼요. 같은 코드는 계정당 한 번만 쓸 수 있어요.</small>'+(P.codes.log.length?'<p style="font-size:12px;margin-top:6px">지급 내역:<br>'+P.codes.log.map(x=>esc(x.c)+' · '+new Date(x.at).toLocaleDateString()).join('<br>')+'</p>':'')+'</div>'+ctlUI()+upHist()+admUI();return h}
 
 const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v216',lab:'',t:'⚔️ 보스 한 방 막기',pages:[
+ {h:'⚔️ 보스를 스킬 한 방에 못 죽여요',items:[
+  ['🛡️','한 번에 최대 35%','스킬을 한 번 쓰면 보스 체력을 최대 35%까지만 깎아요. 사냥터 보스와 던전 보스 모두예요. 여러 번 때리는 스킬도 한 번 쓴 것으로 합쳐서 세요'],
+  ['👍','그대로인 것','스킬 피해량, 기본 공격, 일반 몬스터에게 주는 피해는 바뀌지 않아요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v215',lab:'',t:'⚡ 1인칭 마을 렉 줄이기',pages:[
  {h:'⚡ 1인칭 마을이 가벼워졌어요',items:[
   ['🏘️','마을 렉 줄이기','1인칭으로 볼 때 마을이 버벅이던 것을 줄였어요'],
@@ -7652,7 +7657,7 @@ const NOTES=[
 ['📈','성장','레벨 100 · 강화석 드롭 ↑'],
 ['⚙️','설정','소리 · 저장 · 코드 · 시야'],
 ['🛠','버그 수정','뽑기 아이템 유실 · 구역 경계']]}]}];
-const NOTICE={...NOTES[0],t:NOTES[5].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages)},GVER='v'+(window.GAMEV||0);
+const NOTICE={...NOTES[0],t:NOTES[6].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages)},GVER='v'+(window.GAMEV||0);
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const ntItems=it=>'<div class=ntl>'+it.map(i=>'<div class=nti><span>'+i[0]+'</span><b>'+i[1]+'</b><small>'+i[2]+'</small></div>').join('')+'</div>';
 const ntKey=()=>NOTICE.day+NOTICE.v+(NOTICE.rev||'')+(NOTICE.until?todayStr():'');
