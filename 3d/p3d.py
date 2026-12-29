@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=212');r('var MY=194','var MY=212')
+r('JGV=194','JGV=213');r('var MY=194','var MY=213')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -213,8 +213,12 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[2].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages)},")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[3].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages)},")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v213',lab:'',t:'🐾 패왕의 전장 고침',pages:[
+ {h:'🐾 펫이 날아다니던 문제를 고쳤어요',items:[
+  ['🗡️','자객 펫','전투가 시작되면 하늘로 날아가던 자객이 이제 연기와 함께 사라졌다가 적 뒤에서 나타나요'],
+  ['📍','위치 튐','뛰는 순간 엉뚱한 칸으로 순간이동하고 미끄러지던 것도 고쳤어요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v212',lab:'',t:'⚔️ 무기 이펙트',pages:[
  {h:'⚔️ 3D 무기 이펙트가 세졌어요',items:[
   ['🌀','칼 궤적','하얗기만 하던 궤적이 무기 등급 색으로 빛나요'],
