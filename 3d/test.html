@@ -4532,8 +4532,7 @@ if(m.boss&&!m.dg&&!P.bk.includes(d.n)){P.bk.push(d.n);log('보스 처치: '+d.n,
 while(P.xp>=need(P.lv)&&P.lv<MAXLV){P.xp-=need(P.lv);P.lv++;P.pts+=3;P.hp=MHP();burst(P.x,P.y,'#ff0',60,400);fx.push({k:'r',x:P.x,y:P.y,r:120,c:'#ff0',t:.8,T:.8,w:8},{k:'r',x:P.x,y:P.y,r:200,c:'#fff',t:1,T:1,w:4});fl={c:'#ff0',t:.3};[523,659,784,1047].forEach((f,i)=>setTimeout(()=>snd(f,.15,'triangle',.08),i*90));log('레벨 업! Lv '+P.lv+' (포인트 +3)','#ff0')}}
 function GATE(m){return 1}/* v86: 종결의 결계(8·9구역 피해 감소) 삭제 */
 const ARMG=()=>{const a=[P.a,P.h,P.f].filter(i=>i&&i.g>=9).length;return [2.2,1.8,1.4,1][a]};/* 13·14단계: 레전드종결급 방어구 개수에 따라 받는 피해 증가 */
-var SKCN={};const SKBC=.35,skCap=(m,d)=>{const id=CURSK||HSK;if(!id||!m.boss||m.dum||!(m.mhp>0)||!m.dg||m.n<=(P.tt.dmax||0))return d;/* v217: 아직 못 깬 던전 단계에서만 */const q=m.skc||(m.skc={}),n=SKCN[id]|0;let e=q[id];if(!e||e[0]!==n)e=q[id]=[n,0];const B=m.tst>0&&m.tsa!=null?TMC.bonus:1,v=Math.max(0,Math.min(d,Math.floor((m.mhp*SKBC-e[1])/B)));e[1]+=v*B;return v};
-function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m);let d=Math.max(1,Math.round(ATK()*mu*rnd(.85,1.15)*(c?2:1)*gt*(P.cls==='archer'?1.2:1)*(m.boss&&!m.dg&&!m.dum?1+ttV('fb')/100:1)));if(gt<1&&!(GATE.t>Date.now())){GATE.t=Date.now()+20000;log('🛡️ 종결의 결계: 종결급 이상 무기가 아니면 피해가 '+Math.round(gt*100)+'%로 줄어듭니다','#f88')}if(m.dum){m.hit=.12;if(m.tst>0&&m.tsa!=null)m.tsa+=d;dumRec(m,d,c);hitFx(m);d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});return}d=skCap(m,d);if(d<=0){m.hit=.12;hitFx(m);return tck()}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)ptAdd(RM&&RM.me,d,m);m.hp-=d;m.hit=.12;skReact(m,mu);if(!m.ft)m.ft=Date.now();hitFx(m);if(m.rep){PTY.dq.push([m.id,d]);m.lh=Date.now()+350}if(m.dg&&m.boss&&m.n>=10)bossHitFx(m);if(d>P.tt.md)P.tt.md=d;d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);
+function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m),d=Math.max(1,Math.round(ATK()*mu*rnd(.85,1.15)*(c?2:1)*gt*(P.cls==='archer'?1.2:1)*(m.boss&&!m.dg&&!m.dum?1+ttV('fb')/100:1)));if(gt<1&&!(GATE.t>Date.now())){GATE.t=Date.now()+20000;log('🛡️ 종결의 결계: 종결급 이상 무기가 아니면 피해가 '+Math.round(gt*100)+'%로 줄어듭니다','#f88')}if(m.dum){m.hit=.12;if(m.tst>0&&m.tsa!=null)m.tsa+=d;dumRec(m,d,c);hitFx(m);d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});return}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)ptAdd(RM&&RM.me,d,m);m.hp-=d;m.hit=.12;skReact(m,mu);if(!m.ft)m.ft=Date.now();hitFx(m);if(m.rep){PTY.dq.push([m.id,d]);m.lh=Date.now()+350}if(m.dg&&m.boss&&m.n>=10)bossHitFx(m);if(d>P.tt.md)P.tt.md=d;d3Hit(m,d,c);burst(m.x,m.y,c?'#ff0':'#fa8',c?14:6,200);
 fx.push({k:'t',x:m.x,y:m.y-m.r,s:d+(c?'!':''),c:c?'#ff0':'#fff',t:.7});if(m.hp<=0){if(m.rep)m.hp=1;else kill(m)}tck()}
 function doAtk(){if(P.dead)return;if(P.acd>0)return;const s=WS[P.w.t];P.acd=s.cd;let n=null,nd=170;
 for(const m of Ms)if(canHit(m)){let d=Math.hypot(m.x-P.x,m.y-P.y);if(D3FP()&&d<s.rg+m.r&&(m.x-P.x)*Math.cos(D3V.yaw)+(m.y-P.y)*Math.sin(D3V.yaw)>d*.6)d=d*.3-80;if(d<nd){nd=d;n=m}}
@@ -4615,7 +4614,7 @@ function hitsIn(x,y,r,mu){if(CURSK){mu*=skMul(CURSK);const k=CURSK;CURSK=null;HS
 function healTarget(t,amt){const sk=CURSK;if(sk)amt*=skMul(sk);if(t!==P)return 0;const h=Math.max(0,Math.min(MHP()-P.hp,Math.round(amt)));P.hp+=h;if(sk&&!healTarget.rx&&P.cls==='priest'&&RM)ptHealRep(RM.me,h);/* v62: 스킬 회복은 내 체력이 가득 차 있어도 파티원에게 전부 전달 */if(DG&&DG.pt&&!healTarget.rx){const r=sk?amt/MHP():h/MHP();if(r>0)ptSend({k:'heal',id:DG.pt.id,r:+Math.min(1,r).toFixed(3),n:String(P.nick||'').slice(0,12),s:sk?1:0})}fx.push({k:'t',x:P.x,y:P.y-30,s:'+'+Math.round(h).toLocaleString(),c:'#ffe066',t:1});return h}
 function castSlot(i){if(!started||ui)return;const id=P.sk.slots[i];if(!id){op(1);BT='skill';ren();return}castSkill(id)}
 function castSkill(id){if(P.dead||PR.on)return false;const k=SKM[id];if(!k||!skOwned().includes(id)||!P.sk.slots.includes(id))return false;if((SKCD[id]||0)>0)return false;if(P.mp<k.mp){fx.push({k:'t',x:P.x,y:P.y-50,s:'마나 부족',c:'#7aa2ff',t:.8});snd(200,.1,'square',.04);return false}
-P.mp-=k.mp;SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cls==='boss'?k.cd*(1-ttV('bcd')/100):k.cd;d3Cast(id);P.anim={k:k.an,t:0,T:k.T,tool:k.tool?CLS[P.cls||'mage'].tool:null,id};const wd=(SKPOSE[id]||[])[2]||0;if(wd>0){d3Tag(skWind)(id);CURSK=id;try{SCH.push({t:wd,fn:()=>{if(!P.dead)SKF[id]()}})}finally{CURSK=null}}else{CURSK=id;try{SKF[id]()}finally{CURSK=null}}skUI();return true}
+P.mp-=k.mp;SKCD[id]=k.cls==='boss'?k.cd*(1-ttV('bcd')/100):k.cd;d3Cast(id);P.anim={k:k.an,t:0,T:k.T,tool:k.tool?CLS[P.cls||'mage'].tool:null,id};const wd=(SKPOSE[id]||[])[2]||0;if(wd>0){d3Tag(skWind)(id);CURSK=id;try{SCH.push({t:wd,fn:()=>{if(!P.dead)SKF[id]()}})}finally{CURSK=null}}else{CURSK=id;try{SKF[id]()}finally{CURSK=null}}skUI();return true}
 /* v60: 스킬 강화 — 레벨당 피해·회복 +6%, 최대 +10 */var CURSK=null;const SKLMAX=10,skLv=id=>0,skLvOld=id=>Math.max(0,Math.min(SKLMAX,(P.skl||{})[id]|0)),/* v77: 스킬 강화 삭제 — 효과 없음 */skMul=id=>1+.06*skLv(id),skCost=L=>Math.round(100*Math.pow(1.6,L)),SKR=[1,.95,.9,.8,.7,.6,.5,.4,.3,.2],skPN=L=>L>=8?3:1;/* v72: 스킬 강화도 실패 있음 · +5부터 실패하면 1단계 하락(보호권으로 막기) */
 const SKF={
 u_burst(){P.scd=0;doSkill()},
@@ -7379,7 +7378,7 @@ const NOTES=[
   ['👑','전설급 이상 되돌리기','전설급 0.34% → 0.5% · 종결급 0.06% → 0.069% · 레전드종결급 0.0007% → 0.001%. 낮추기 전 확률로 돌아왔어요'],
   ['🎟️','신화급 · 안준서급 · 김지욱급','신화급 2% → 2.5% · 안준서급 4% → 4.3% · 김지욱급 8% → 8.2%. 늘어난 만큼 일반급 이하가 줄었어요']]},
  {h:'🏰 던전 노가다 줄이기',items:[
-  ['⚔️','깬 보스는 제한 없음','한 번이라도 깬 던전 단계와 사냥터 보스는 스킬 피해 제한이 없어졌어요. 최대 35% 제한은 아직 못 깬 단계에서만 걸려요'],
+  ['⚔️','보스 35% 제한 폐지','스킬 한 번에 보스 체력을 35%까지만 깎던 제한을 없앴어요. 던전과 사냥터의 모든 보스예요'],
   ['🪜','들쭉날쭉하던 난이도','보스 체력을 6단계 25%, 9단계 23%, 13단계 64%, 14단계 44% 줄였어요. 더 어려워진 단계는 없어요'],
   ['⏱️','예상과 최고 기록','던전 창에서 단계마다 지금 힘으로 깰 만한지와 내 최고 기록이 보여요']]},
  {h:'🏅 칭호 효과',items:[
@@ -7729,7 +7728,7 @@ const NOTES=[
 ['📈','성장','레벨 100 · 강화석 드롭 ↑'],
 ['⚙️','설정','소리 · 저장 · 코드 · 시야'],
 ['🛠','버그 수정','뽑기 아이템 유실 · 구역 경계']]}]}];
-const NOTICE={...NOTES[0],t:NOTES[7].t,pages:NOTES[0].pages.concat(NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages)}/* v216(보스 35%)은 v217에서 바뀌어서 내역에만 */,GVER='v'+(window.GAMEV||0);
+const NOTICE={...NOTES[0],t:NOTES[7].t,pages:NOTES[0].pages.concat(NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages)}/* v216(보스 35%)은 v217에서 없애서 내역에만 */,GVER='v'+(window.GAMEV||0);
 function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const ntItems=it=>'<div class=ntl>'+it.map(i=>'<div class=nti><span>'+i[0]+'</span><b>'+i[1]+'</b><small>'+i[2]+'</small></div>').join('')+'</div>';
 const ntKey=()=>NOTICE.day+NOTICE.v+(NOTICE.rev||'')+(NOTICE.until?todayStr():'');

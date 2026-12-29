@@ -214,7 +214,7 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[7].t,pages:NOTES[0].pages.concat(NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages)}/* v216(보스 35%)은 v217에서 바뀌어서 내역에만 */,")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[7].t,pages:NOTES[0].pages.concat(NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages)}/* v216(보스 35%)은 v217에서 없애서 내역에만 */,")
 r("const NOTES=[\n","""const NOTES=[
 {day:'2026-12-29',until:'2026-12-31',v:'v217',lab:'',t:'🧭 보내 주신 의견 반영',pages:[
  {h:'🍀 운이 나빠도 강해져요',items:[
@@ -224,7 +224,7 @@ r("const NOTES=[\n","""const NOTES=[
   ['👑','전설급 이상 되돌리기','전설급 0.34% → 0.5% · 종결급 0.06% → 0.069% · 레전드종결급 0.0007% → 0.001%. 낮추기 전 확률로 돌아왔어요'],
   ['🎟️','신화급 · 안준서급 · 김지욱급','신화급 2% → 2.5% · 안준서급 4% → 4.3% · 김지욱급 8% → 8.2%. 늘어난 만큼 일반급 이하가 줄었어요']]},
  {h:'🏰 던전 노가다 줄이기',items:[
-  ['⚔️','깬 보스는 제한 없음','한 번이라도 깬 던전 단계와 사냥터 보스는 스킬 피해 제한이 없어졌어요. 최대 35% 제한은 아직 못 깬 단계에서만 걸려요'],
+  ['⚔️','보스 35% 제한 폐지','스킬 한 번에 보스 체력을 35%까지만 깎던 제한을 없앴어요. 던전과 사냥터의 모든 보스예요'],
   ['🪜','들쭉날쭉하던 난이도','보스 체력을 6단계 25%, 9단계 23%, 13단계 64%, 14단계 44% 줄였어요. 더 어려워진 단계는 없어요'],
   ['⏱️','예상과 최고 기록','던전 창에서 단계마다 지금 힘으로 깰 만한지와 내 최고 기록이 보여요']]},
  {h:'🏅 칭호 효과',items:[
@@ -334,13 +334,8 @@ exec(open('map2d.py',encoding='utf-8').read())
 # ---- 처음 2D·3D 고르기 ----
 PV=lambda n:'data:image/webp;base64,'+base64.b64encode(open('pv%d.webp'%n,'rb').read()).decode()
 k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('md3.css',encoding='utf-8').read().strip()+s[k:]
-# ---- v216 스킬 한 번으로 보스 체력 35%까지만 ----
-r("function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m),d=","""var SKCN={};const SKBC=.35,skCap=(m,d)=>{const id=CURSK||HSK;if(!id||!m.boss||m.dum||!(m.mhp>0))return d;const q=m.skc||(m.skc={}),n=SKCN[id]|0;let e=q[id];if(!e||e[0]!==n)e=q[id]=[n,0];const B=m.tst>0&&m.tsa!=null?TMC.bonus:1,v=Math.max(0,Math.min(d,Math.floor((m.mhp*SKBC-e[1])/B)));e[1]+=v*B;return v};
-function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m);let d=""")
-r("if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)","d=skCap(m,d);if(d<=0){m.hit=.12;hitFx(m);return tck()}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)")
-r("SKCD[id]=k.cd;d3Cast(id);" if "SKCD[id]=k.cd;d3Cast(id);" in s else "P.mp-=k.mp;SKCD[id]=k.cd;",("P.mp-=k.mp;" if "SKCD[id]=k.cd;d3Cast(id);" not in s else "")+"SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cd;"+("d3Cast(id);" if "SKCD[id]=k.cd;d3Cast(id);" in s else ""))
+# ---- v216 보스 35% 상한은 v217에서 없앰 ----
 # ---- v217 피드백 반영 ----
-r("if(!id||!m.boss||m.dum||!(m.mhp>0))return d;","if(!id||!m.boss||m.dum||!(m.mhp>0)||!m.dg||m.n<=(P.tt.dmax||0))return d;/* v217: 아직 못 깬 던전 단계에서만 */")
 r("/* v93: ⅩⅢ~ⅩⅤ 극악 난이도 재설계 (ⅩⅤ 신규) */","/* v93: ⅩⅢ~ⅩⅤ 극악 난이도 재설계 (ⅩⅤ 신규) *//* v217: 앞뒤 단계와 이어지게 6·9·13·14단계 체력만 낮춤 */DS[5].hp=167000;DS[8].hp=592000;DS[12].hp=8e6;DS[13].hp=18e6;")
 r("const it=[];for(let i=0;i<n;i++)it.push(roll(pr));const top=","const pg0=P.pg|0,PGR=pr?pgRoll(n):null,it=PGR?PGR.it:[];if(!PGR)for(let i=0;i<n;i++)it.push(roll(pr));const top=")
 r("if(pr)P.ppc=(P.ppc||0)+n;","if(pr){P.ppc=(P.ppc||0)+n;P.pg=PGR.c}")
@@ -388,7 +383,7 @@ r("PRN=e=>e<10?1:","PRN=e=>e<5&&ttV('vip')?0:e<10?1:")
 r("크리티컬 0.1% (+2)</span> · <span style=\"color:#ffd700\">슈퍼 0.001% (+3)</span>","크리티컬 '+.1*(ttV('big')||1)+'% (+2)</span> · <span style=\"color:#ffd700\">슈퍼 '+.001*(ttV('big')||1)+'% (+3)</span>")
 r("tkP=(n,pr)=>offP(pr?(n==1?PC1P:PC10P):(n==1?PC1:PC10),TKD[n])","tkP=(n,pr)=>{const v=offP(pr?(n==1?PC1P:PC10P):(n==1?PC1:PC10),TKD[n]);return pr?Math.round(v*(1-ttV('tk')/100)):v}")
 r("sl=(o,c,n)=>c<o?xTag(TKD[n])+'<s>'","sl=(o,c,n)=>c<o?(xsOn()?xTag(TKD[n]):'')+'<s>'")
-r("SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cd;","SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cls==='boss'?k.cd*(1-ttV('bcd')/100):k.cd;")
+r("SKCD[id]=k.cd;","SKCD[id]=k.cls==='boss'?k.cd*(1-ttV('bcd')/100):k.cd;")
 r("P.bfp--;P.buf=BUFT;toast('💪 강화 물약! 60초 동안","P.bfp--;P.buf=BUFT+ttV('buf');toast('💪 강화 물약! '+P.buf+'초 동안")
 r("const ls=Math.floor(Math.max(0,P.gold)*.5);","const lp=ttV('dl')?.25:.5,ls=Math.floor(Math.max(0,P.gold)*lp);")
 r("(골드 50% 손실: -'","(골드 '+lp*100+'% 손실: -'")
