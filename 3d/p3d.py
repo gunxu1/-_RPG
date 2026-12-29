@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=218');r('var MY=194','var MY=218')
+r('JGV=194','JGV=219');r('var MY=194','var MY=219')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -214,8 +214,20 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[8].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages,NOTES[8].pages)}/* v216(보스 35%)은 v217에서 없애서 내역에만 */,")
+r("const NOTICE=NOTES[0],","const ")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v219',lab:'',t:'🏰 친구와 함께하는 던전',pages:[
+ {h:'🏰 던전이 넓어졌어요',items:[
+  ['🗺️','4배 넓은 던전','단계마다 방이 4칸이에요. 시작방에서 봉인의 방을 거쳐 보스방으로 가요'],
+  ['🔮','봉인 풀기','봉인의 방에 있는 몬스터를 모두 잡으면 봉인이 풀려요. 혼자는 1곳, 둘 이상은 2곳을 풀면 보스방이 열려요'],
+  ['🚪','보스전은 다 같이','한 명이 보스방에 들어가면 모두 함께 시작해요. 제한 시간은 보스전에서만 줄어요']]},
+ {h:'👥 친구와 함께',items:[
+  ['💚','쓰러진 친구 구하기','쓰러진 친구 옆에 3초 있으면 체력 40%로 일어나요'],
+  ['🧭','나눠서 가기','화살표가 파티원마다 다른 방을 알려줘요. 작은 지도에서 친구 자리도 보여요'],
+  ['👍','그대로인 것','보스의 체력과 공격, 던전 보상, 스킬 확률은 바뀌지 않아요']]},
+ {h:'📜 업데이트 소식',items:[
+  ['📜','시작화면에서 보기','접속할 때 공지가 뜨지 않아요. 시작화면 아래 작은 글씨를 누르면 지난 내역까지 볼 수 있어요'],
+  ['🔈','닫기 소리','창을 닫을 때 나는 소리가 작고 부드러워졌어요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v218',lab:'',t:'🗼 시련의 탑',pages:[
  {h:'🗼 시련의 탑이 열렸어요',items:[
   ['🗼','하루 3번, 끝없이 올라가요','던전 창에서 [시련의 탑]을 누르면 들어가요. Lv 10부터예요. 3분 동안 오를 수 있는 데까지 올라가고, 5층마다 보스가 나와요'],
@@ -415,8 +427,50 @@ r("""onclick="dgClose()">닫기 ✕</button></div><div class=pls><div class=dgh>
 r("const box=$('dgmb'),o=box.querySelector('.pls')","if(PTY.tab)h=h.slice(0,h.indexOf('</div><div class=dgh>')+6);const box=$('dgmb'),o=box.querySelector('.pls')")
 r("나온 뒤에는 잠시 기다려야 다시 들어갈 수 있어요.'","나온 뒤에는 잠시 기다려야 다시 들어갈 수 있어요.','시련의 탑은 하루 3번이에요. 층을 올라 수련의 조각을 받고, 그걸로 공격 · 방어 · 체력을 실패 없이 올려요.'")
 k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('v218.css',encoding='utf-8').read().strip()+s[k:]
+# ---- v219 던전 개편 ----
+r("zwd=z=>z==DZ?1000:","zwd=z=>z==DZ?(dgBig()?2000:1000):");r("const zH=z=>z==DZ||z<0?LH:FH;","const zH=z=>z==DZ?(dgBig()?2000:LH):z<0?LH:FH;")
+r("Math.min(DG?985:FH-15,P.y))","Math.min(DG?(DG.big?1985:985):FH-15,P.y))")
+r("if(DG)P.x=Math.max(DX+20,Math.min(DX+980,P.x));","if(DG){if(DG.big)dgbP();else P.x=Math.max(DX+20,Math.min(DX+980,P.x))}")
+r("m.kb.t-=dt;if(m.dg){","m.kb.t-=dt;if(m.dg&&!m.rm){")
+r("ag=m.dg?2000:","ag=m.dg?(m.rm&&m.hp>=m.mhp?460:2000):")
+r("if(z>=0&&z<NZ)obsPush(m,z,m.r*.6)}","if(z>=0&&z<NZ)obsPush(m,z,m.r*.6);if(m.dg&&DG&&DG.big)dgbM(m)}")
+r("cam.x=DG?(w>=1000?DX+500-w/2:Math.max(DX,Math.min(DX+1000-w,P.x-w/2)))","cam.x=DG?(w>=dgW()?DX+dgW()/2-w/2:Math.max(DX,Math.min(DX+dgW()-w,P.x-w/2)))")
+r("cam.y=DG&&h>=1000?500-h/2:Math.max(DG?0:-TOPB,Math.min((DG?1000:FH)-h,P.y-h/2))","cam.y=DG&&h>=dgW()?dgW()/2-h/2:Math.max(DG?0:-TOPB,Math.min((DG?dgW():FH)-h,P.y-h/2))")
+r("if(DG){dgBg(DX-cam.x,-cam.y)}","if(DG){DG.big?dgbBg(DX-cam.x,-cam.y):dgBg(DX-cam.x,-cam.y)}")
+r("hzDraw(1);skDraw();aura();const PX=","if(DG&&DG.big)dgbLab(0);hzDraw(1);skDraw();aura();const PX=")
+r("if(String(q.dg||'')!==myDg||(myDg&&!q.dg))continue;if(!myDg&&+q.x>=DX)continue;const X=","if(String(q.dg||'')!==myDg||(myDg&&!q.dg))continue;if(!myDg&&+q.x>=DX||q.dd&&dgBig())continue;const X=")
+s,_n=re.subn(r"hi=DG\?DX\+980:",lambda m:"hi=DG?DX+dgW()-20:",s);assert _n==2,_n
+s,_n=re.subn(r"DG\|\|pz\(\)<0\?980:",lambda m:"DG?dgW()-20:pz()<0?980:",s);assert _n==2,_n
+r("(DG.ph=='b'?'🏰 '+ROM[DG.st-1]+'단계 '+DS","DG.big?dgbHud()+(DG.pt?' · 👥'+DG.pt.mem.length+'명':''):(DG.ph=='b'?'🏰 '+ROM[DG.st-1]+'단계 '+DS")
+r("yy+=16}}}\ncx.restore();","yy+=16}}if(DG.big&&!(D3S>0))dgbMap2()}\ncx.restore();")
+r("DG={st:1,t:0,ph:'b',bt:3,rx:P.x,ry:P.y,pt:pt||null};","DG={st:1,t:0,ph:'b',bt:2,rx:P.x,ry:P.y,pt:pt||null,big:1,fl:0,sl:[0,0],nd:1};")
+r("PTY.dq=[];P.x=DX+200;P.y=500;P.hp=MHP();","PTY.dq=[];dgbHome();P.hp=MHP();")
+r("m.d.sp=U13[n].sp[1];Ms.push(m);","m.d.sp=U13[n].sp[1];if(DG.big){m.x=DX+500;m.y=400}Ms.push(m);")
+r("cnt=10;for(let i=0;i<cnt;i++)","cnt=DG.big?0:10;for(let i=0;i<cnt;i++)")
+r("log('던전 몬스터 '+cnt+'마리와 '+S.n+' 등장! 보스를 쓰러뜨리면 클리어','#c9f')","log(S.n+' 등장! 쓰러뜨리면 클리어','#c9f')")
+r("if(DG.tw)return twUpd(dt);","if(DG.tw)return twUpd(dt);if(DG.big)dgbTick(dt);")
+r("if(DG.bt<=0)dgSpawn(DG.st);return}","if(DG.bt<=0)(DG.big?dgFloor:dgSpawn)(DG.st);return}if(DG.ph=='x')return dgExp();")
+r("function ptSpec(dt){","function ptSpec(dt){if(dgBig())return;")
+r("ph:DG.ph,t:Math.round(DG.t),","ph:DG.ph,b:DG.big?[DG.fl,DG.nd,DG.sl[0],DG.sl[1]]:0,t:Math.round(DG.t),")
+r("DG.st=d.st;DG.ph=d.ph;DG.t=d.t;DG.bt=d.bt;","const was=DG.ph;DG.st=d.st;DG.ph=d.ph;DG.t=d.t;DG.bt=d.bt;dgbSync(d,was);")
+r("['dmg','heal','hl','shd','dd','tm'].includes(d.k)","['dmg','heal','hl','shd','dd','tm','rv','al'].includes(d.k)")
+r("if(d.k=='tm')return tmNet(d,e.peer);","if(d.k=='tm')return tmNet(d,e.peer);if(dgbNet(d,e.peer))return;")
+r("big={s:'👻 쓰러졌습니다 · 파티원을 관전합니다'","big={s:'👻 쓰러졌어요 · 친구가 구해 줄 수 있어요'");r("쓰러졌습니다. 남은 파티원이 모두 쓰러지기 전까지 관전합니다","쓰러졌어요. 친구가 옆에 3초 있으면 다시 일어나요")
+r("(P.dead?' · 👻 관전 중':'')","(P.dead?' · 👻 쓰러짐':'')")
+r("공격과 회복이 파티 전체에 공유돼요. 쓰러지면 남은 파티원을 관전해요.","둘 이상이면 봉인의 방 두 곳을 풀어야 보스방이 열려요. 쓰러진 친구 옆에 3초 있으면 일으켜요.")
+r("'한 단계를 깰 때마다 골드와 강화석을 받아요.'","'봉인의 방 몬스터를 모두 잡으면 보스방이 열려요. 혼자는 1곳, 둘 이상은 2곳이에요. 쓰러진 친구 옆에 3초 있으면 일으켜요.','한 단계를 깰 때마다 골드와 강화석을 받아요.'")
+# ---- 업데이트 내역은 시작화면에서만 ----
+i=s.index("const ntKey=()=>");j=s.index("/* ===== v157: 전체화면 안내창",i);s=s[:i]+"function noticeShow(next){next&&next()}/* v219: 접속할 때 공지를 띄우지 않음 */\n"+s[j:]
+i=s.index("function upHist(){");j=s.index("let bsel=null;",i);s=s[:i]+s[j:]
+r("+ctlUI()+upHist()+admUI()","+ctlUI()+admUI()")
+r("""<small>펫 미니게임</small></button></div></div></div></div>""","""<small>펫 미니게임</small></button></div></div></div></div><button id="upb" type="button" style="display:none"></button>""")
+k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+"""
+#upb{position:relative;z-index:1;align-items:center;justify-content:center;gap:8px;max-width:min(92vw,420px);min-height:44px;margin:0;padding:6px 12px;border:0;background:none;color:#e6e9f2;font-size:14px;line-height:1.3;text-shadow:0 1px 3px #000,0 0 8px #000;cursor:pointer}#upb b{color:#f0cd84;white-space:nowrap}#upb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#upb i{font-style:normal;font-size:18px;opacity:.8}#upb svg{flex:none;color:#f0cd84}#upb:focus-visible{outline:2px solid #f0cd84}
+.upw h2{margin-bottom:10px}.upw .uph{width:100%;min-height:44px;border:0;color:#fff;font-size:14px;text-align:left}.upw .upl{padding:4px 4px 10px}.upw .upt{margin:10px 0 4px;font-size:15px}.upi{display:flex;gap:8px;padding:5px 0;text-align:left}.upi>span{flex:none;width:22px;text-align:center;font-size:17px;line-height:1.3}.upi p{margin:0;word-break:keep-all}.upi b{display:block;font-size:14px;line-height:1.4}.upi small{display:block;font-size:13px;line-height:1.5}.upc{position:sticky;bottom:-14px;margin:10px -14px -14px;padding:10px 14px 14px;background:#141022}.upc button{width:100%;min-height:46px}
+@media(orientation:landscape) and (max-height:570px){#upb{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}}
+"""+s[k:]
 # ---- 3D 코드 넣기 ----
-g=(open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
+g=(open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
 s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset,twIn,twUp,twTab});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
