@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=214');r('var MY=194','var MY=214')
+r('JGV=194','JGV=215');r('var MY=194','var MY=215')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -214,8 +214,12 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[4].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages)},")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[5].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages)},")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v215',lab:'',t:'⚡ 1인칭 마을 렉 줄이기',pages:[
+ {h:'⚡ 1인칭 마을이 가벼워졌어요',items:[
+  ['🏘️','마을 렉 줄이기','1인칭으로 볼 때 마을이 버벅이던 것을 줄였어요'],
+  ['🌲','먼 곳은 가볍게','멀어서 잘 안 보이는 나무·풀·몬스터를 가볍게 그려요. 사냥터 1인칭도 같이 가벼워졌어요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v214',lab:'',t:'👁️ 새 1인칭',pages:[
  {h:'👁️ 1인칭 조작이 바뀌었어요',items:[
   ['🔭','가까이 · 멀리','PC는 마우스 휠, 휴대폰은 화면 오른쪽에서 두 손가락으로 눈높이와 캐릭터 뒤를 오가요. 작은 지도 아래 단추로도 돼요'],

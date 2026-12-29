@@ -1,6 +1,7 @@
-import {T,U,V3,geo,mat,mats,rimFn,snow,wind,fromHsl,toHsl} from './core.js';
+import {T,U,V3,geo,mat,mats,rimFn,snow,wind,fromHsl,toHsl,gFar,lowGeo} from './core.js';
 import {bakeG,pm,mk,sph,box,ico,ico1,cyl,cone,tor,golem,chunk,rock} from './proc.js';
 import {blobT} from './finish.js';
+export {gFar};
 export const cut={p:{value:new V3()},c:{value:new V3()},k:{value:1}};
 /* 내 캐릭터를 가리는 나무·집은 점점이 비치게 */
 const addCut=m=>{const f=m.onBeforeCompile;m.onBeforeCompile=sh=>{f&&f(sh);sh.uniforms.uCP=cut.p;sh.uniforms.uCC=cut.c;sh.uniforms.uCK=cut.k;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <project_vertex>','#include <project_vertex>\n{vec4 wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\nwq=instanceMatrix*wq;\n#endif\nvWP=(modelMatrix*wq).xyz;}');
@@ -33,7 +34,9 @@ const LIQ={};export function liqMat(k){if(LIQ[k])return LIQ[k];const K={w:['#1c6
 function blob(rx,ry,v){const N=48,p=[0,0,0],uv=[0,0],ix=[];for(let i=0;i<N;i++){const a=i/N*6.283,f=i/N*9,j=f|0,u=f-j,s=u*u*(3-2*u),q=v?(v[j%9]+(v[(j+1)%9]-v[j%9])*s):1;p.push(Math.cos(a)*rx*q,0,Math.sin(a)*ry*q);uv.push(1,0)}for(let i=0;i<N;i++)ix.push(0,1+(i+1)%N,1+i);const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();return g}
 /* 여러 개를 한 번에 그리기 */
 export class Inst{constructor(par){this.par=par;this.m=new Map()}add(g,m,x,y,z,s,ry=0,sy,rx=0,rz=0,sh=1,col){const cs=36,k=g.uuid+m.uuid+'|'+Math.floor(x/cs)+','+Math.floor(z/cs);let o=this.m.get(k);if(!o)this.m.set(k,o={g,m,sh,L:[],c:[]});const q=new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz));const sx=Array.isArray(s)?s:[s,sy==null?s:sy,s];o.L.push(new T.Matrix4().compose(new V3(x,y,z),q,new V3(...sx)));o.c.push(col||null)}
- done(){for(const o of this.m.values()){const im=new T.InstancedMesh(o.g,o.m,o.L.length);o.L.forEach((q,i)=>im.setMatrixAt(i,q));if(o.c.some(Boolean))o.c.forEach((c,i)=>im.setColorAt(i,new T.Color(c||'#ffffff')));im.castShadow=!!o.sh;im.receiveShadow=false;im.computeBoundingSphere();im.matrixAutoUpdate=false;this.par.add(im)}}}
+ done(){for(const o of this.m.values()){const im=new T.InstancedMesh(o.g,o.m,o.L.length);o.L.forEach((q,i)=>im.setMatrixAt(i,q));if(o.c.some(Boolean))o.c.forEach((c,i)=>im.setColorAt(i,new T.Color(c||'#ffffff')));im.castShadow=!!o.sh;im.receiveShadow=false;im.computeBoundingSphere();im.matrixAutoUpdate=false;im.userData.hi=o.g;im.userData.gr=o.m===mats.grass;im.userData.tr=o.m===mats.tree;this.par.add(im);(this.par.userData.im||(this.par.userData.im=[])).push(im)}}}
+/* 1인칭: 먼 것은 간단한 모양으로, 아주 먼 것은 안 그림. cam 이 없으면 원래대로 */
+export function lod(g,cam,far){const L=g&&g.userData.im;if(!L||!cam&&!g.userData.lod)return;g.userData.lod=!!cam;for(const im of L){if(!cam){im.visible=true;im.geometry=im.userData.hi;if(im.userData.cs)im.castShadow=true;continue}const s=im.boundingSphere,d=Math.hypot(s.center.x-cam.x,s.center.z-cam.z)-s.radius;im.visible=d<(im.userData.gr?gFar.value:far);const lo=im.userData.tr&&d>(im.geometry===im.userData.hi?16:13)?lowGeo(im.userData.hi):null;im.geometry=lo||im.userData.hi;if(im.castShadow)im.userData.cs=1;if(im.userData.cs)im.castShadow=d<20}}
 const MB=k=>{const h=geo(k).boundingBox;return{h:h.max.y-h.min.y,y:h.min.y}};
 const pink=(r,g,b)=>{const[h,s,l]=toHsl(r,g,b);return h>.18&&h<.45?fromHsl(.955-l*.03,.82,Math.min(.93,.5+l*.58)):[r,g,b]},tintLeaf=(H,S,L)=>(r,g,b)=>{const[h,s,l]=toHsl(r,g,b);return h>.15&&h<.5?fromHsl(H,S,L+l*.55):[r,g,b]};
 const LEAF={0:null,1:tintLeaf(.36,.5,.02),3:tintLeaf(.4,.5,.08),4:tintLeaf(.03,.8,.02),6:tintLeaf(.78,.6,.02),7:tintLeaf(.12,.65,.16),8:tintLeaf(.98,.75,.04),9:tintLeaf(.13,.35,.45)};
