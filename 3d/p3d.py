@@ -220,6 +220,8 @@ r("const NOTES=[\n","""const NOTES=[
  {h:'🍀 운이 나빠도 강해져요',items:[
   ['👑','고급 뽑기 천장','고급 뽑기 300번 안에 전설급 이상이 안 나오면 300번째는 꼭 전설급이에요. 남은 횟수는 상점에서 보여요. 눈송이로 뽑아도 같이 세요'],
   ['🔨','강화 실패 보정','강화에 실패할 때마다 그 단계의 성공 확률이 조금씩 올라요. 성공하면 그 단계만 처음으로 돌아가요. 대장간에서 지금 확률이 보여요']]},
+ {h:'🎟️ 고급 뽑기 확률이 바뀌었어요',items:[
+  ['🎟️','고급 뽑기 신화급','신화급이 2%에서 1.5%로 내려가고, 안준서급은 4%에서 4.3%, 김지욱급은 8%에서 8.2%로 올라가요. 전설급·종결급·레전드종결급은 그대로예요']]},
  {h:'🏰 던전 노가다 줄이기',items:[
   ['⚔️','깬 보스는 제한 없음','한 번이라도 깬 던전 단계와 사냥터 보스는 스킬 피해 제한이 없어졌어요. 최대 35% 제한은 아직 못 깬 단계에서만 걸려요'],
   ['🪜','들쭉날쭉하던 난이도','보스 체력을 6단계 25%, 9단계 23%, 13단계 64%, 14단계 44% 줄였어요. 더 어려워진 단계는 없어요'],
@@ -365,6 +367,9 @@ r("function gdGoal(v){if(!P.tut)return;","function gdGoal(v){if(!P.tut)P.tut={nw
 r("(nw&&!gdOn()&&gdNext()?","(!gdOn()&&gdNext()?");r("gdGoal('+(P.tut.gx?1:0)+')","gdGoal('+((P.tut||{}).gx?1:0)+')");r("'+(P.tut.gx?'꺼짐","'+((P.tut||{}).gx?'꺼짐")
 r("'fpu','gf','xs','pe','inf'","'fpu','gf','xs','pe','pg','ffb','dgb','inf'");r("DEEP={bsk:1,","DEEP={ffb:1,dgb:1,bsk:1,")
 k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+".pgb{margin:0 0 8px;padding:7px 9px;border-radius:8px;background:#0006;border:1px solid #ffd34d55;font-size:13px}.pgb div{display:flex;justify-content:space-between}.pgb b{color:#ffd34d}.pgb i{display:block;height:7px;margin:5px 0;border-radius:4px;background:#0009;overflow:hidden}.pgb u{display:block;height:100%;background:linear-gradient(90deg,#bd8a3a,#ffe08a)}.pgb small{display:block;font-size:11px;line-height:1.45;color:#cbb;word-break:keep-all}#dgm .dgp{position:relative;z-index:1;margin-top:6px;font-size:13px;color:#e8dcff;word-break:keep-all}#dgm .dgp b{color:#ffcf6a}#dgm .dgr{color:#9fe0ff}#gdw .rtn{margin-top:10px;padding:9px 11px;border:1px solid #ffd34d88;border-radius:10px;background:#ffd34d18}.lgf small{display:block;font-size:12px;opacity:.8}"+s[k:]
+# ---- v217 고급 뽑기: 신화 2% → 1.5%, 줄인 만큼 안준서 4 → 4.3%, 김지욱 8 → 8.2%. 전설급부터 위는 그대로 ----
+r("고급 뽑기: 김지욱 8%·안준서 4%·신화 2%·","고급 뽑기: 김지욱 8.2%·안준서 4.3%·신화 1.5%·")
+r("const hiT={4:80000,5:40000,6:20000,7:3400,8:600,9:7}","const hiT={4:82000,5:43000,6:15000,7:3400,8:600,9:7}")
 # ---- v217 칭호 효과 ----
 r("*(P.buf>0?1.5:1)*petAtkM()*(FTB>0?1.3:1));","*(P.buf>0?1.5:1)*petAtkM()*(FTB>0?1.3:1)*ttAtk());")
 r("const DEF=()=>1+(P.lv-1)*1.2+P.pd+(P.a?iv(P.a)*.5:0)+(P.h?iv(P.h)*.35:0)+(P.buf>0?3:0);","const DEF=()=>(1+(P.lv-1)*1.2+P.pd+(P.a?iv(P.a)*.5:0)+(P.h?iv(P.h)*.35:0)+(P.buf>0?3:0))*ttDef();")
