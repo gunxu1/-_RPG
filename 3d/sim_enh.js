@@ -1,0 +1,5 @@
+// 강화 실패 보정 비교: node sim_enh.js  (보호권 없이 / +8부터 보호권)
+const fr=e=>e<15?Math.max(.15,1-e*.12):([.10,.08,.06,.05,.04,.03][e-15]||.03),FD=e=>[0,0,0,0,0,.02,.02,.03,.03,.04,.04,.05,.05,.06,.06,.07,.08,.09,.10,.11,.13][e],PR=e=>e<10?1:e<15?4:e<18?20:40,FST=e=>5+3*e+Math.floor(e*e*.8);
+function run(T,k,cap,prot,lim=4e5){let e=0,n=0,st=0,z=0;const b=Array(21).fill(0);while(e<T&&n<lim){const r=Math.min(cap,fr(e)*(1+k*b[e]));st+=FST(e);n++;const up=prot&&e>=prot;if(Math.random()<r){b[e]=0;e++}else{b[e]++;if(up)st+=20*PR(e);else if(e>0){if(Math.random()<FD(e)){e=0;z++}else e--}}}return[n,st,z]}
+const q=(a,p)=>a.sort((x,y)=>x-y)[Math.floor(a.length*p)];
+for(const [T,prot,N] of [[7,0,6000],[8,0,4000],[10,8,3000],[12,8,3000],[15,8,2000],[18,8,1000],[21,8,600]])for(const [k,cap] of [[0,1],[.03,.95],[.05,.95],[.07,.95]]){const R=[];for(let i=0;i<N;i++)R.push(run(T,k,cap,prot));const s=R.map(r=>r[1]);console.log(`+${T} 보호 ${prot||'없음'} 보정 ${k*100}%: 시도 평균 ${(R.reduce((a,r)=>a+r[0],0)/N).toFixed(0)} 중간 ${q(R.map(r=>r[0]),.5)} 운 나쁜 10% ${q(R.map(r=>r[0]),.9)} | 강화석 평균 ${(s.reduce((a,b)=>a+b,0)/N/1000).toFixed(1)}k 나쁜10% ${(q(s,.9)/1000).toFixed(1)}k`)}

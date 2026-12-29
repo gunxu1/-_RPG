@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=216');r('var MY=194','var MY=216')
+r('JGV=194','JGV=217');r('var MY=194','var MY=217')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -51,7 +51,7 @@ r('const on=ptWR()<=0;cx.save();cx.translate(p.x-cam.x,p.y-cam.y)','const on=ptW
 r("cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)","if(!D3DM){cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)")
 r("cx.stroke();cx.restore();\n const L=dumTxt(m)","cx.stroke();cx.restore()}\n const L=dumTxt(m)")
 # 펫 대격돌: 첫 화면 단추, 마을 입구, 온라인 연결
-r('<button onclick="go()" class="lgo">모험 시작</button>','<button onclick="go();window.tfQ=0" class="lgo">모험 시작</button><button onclick="tfTit()" class="lgo lgf">⚔️ 패왕의 전장</button>')
+r('<button onclick="go()" class="lgo">모험 시작</button>','<button onclick="go();window.tfQ=0" class="lgo">모험 시작</button><button onclick="tfTit()" class="lgo lgf">⚔️ 패왕의 전장<small>펫 미니게임</small></button>')
 r("let a=null;if(started&&P&&ptOK()","let a=null;if(started&&P&&!ui&&!DG&&!P.dead&&!PTU.on&&!CIN&&!PR.on&&Math.hypot(P.x-TFX,P.y-TFY-20)<95)a=['⚔️ 패왕의 전장 들어가기',()=>tfOpen()];else if(started&&P&&ptOK()")
 r("cnDraw(T);cx.restore()}","cnDraw(T);tfMk();cx.restore()}")
 r("const R={me,up(){","const R={me,/* 펫 대격돌 방 */tfJoin(code,cb){if(!(cl&&cl.connected)||!/^(\\d{4}|list)$/.test(code))return null;const tb=NS+'_tft/'+code+'/',o={tb,cb};R._tf.add(o);cl.subscribe(tb+'+');return{set(v){try{if(cl.connected)cl.publish(tb+me,JSON.stringify(v),{qos:1,retain:false})}catch(e){}},off(){R._tf.delete(o);for(const q of R._tf)if(q.tb===tb)return;try{cl.unsubscribe(tb+'+')}catch(e){}}}},_tf:new Set(),up(){")
@@ -214,8 +214,25 @@ r("cancelAnimationFrame(raf);clearTimeout(tm);CIN=null;sb2.remove();","cancelAni
 r("[7,8,9].forEach(cnAGet)","(D3S===2?['37','38','39','39b']:[7,8,9]).forEach(cnAGet)")
 r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):cnALoad(top);setTimeout")
 # ---- 업데이트 내역 ----
-r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[6].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages)},")
+r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[7].t,pages:NOTES[0].pages.concat(NOTES[2].pages,NOTES[3].pages,NOTES[4].pages,NOTES[5].pages,NOTES[6].pages,NOTES[7].pages)}/* v216(보스 35%)은 v217에서 바뀌어서 내역에만 */,")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-29',until:'2026-12-31',v:'v217',lab:'',t:'🧭 보내 주신 의견 반영',pages:[
+ {h:'🍀 운이 나빠도 강해져요',items:[
+  ['👑','고급 뽑기 천장','고급 뽑기 300번 안에 전설급 이상이 안 나오면 300번째는 꼭 전설급이에요. 남은 횟수는 상점에서 보여요. 눈송이로 뽑아도 같이 세요'],
+  ['🔨','강화 실패 보정','강화에 실패할 때마다 그 단계의 성공 확률이 조금씩 올라요. 성공하면 그 단계만 처음으로 돌아가요. 대장간에서 지금 확률이 보여요']]},
+ {h:'🏰 던전 노가다 줄이기',items:[
+  ['⚔️','깬 보스는 제한 없음','한 번이라도 깬 던전 단계와 사냥터 보스는 스킬 피해 제한이 없어졌어요. 최대 35% 제한은 아직 못 깬 단계에서만 걸려요'],
+  ['🪜','들쭉날쭉하던 난이도','보스 체력을 6단계 25%, 9단계 23%, 13단계 64%, 14단계 44% 줄였어요. 더 어려워진 단계는 없어요'],
+  ['⏱️','예상과 최고 기록','던전 창에서 단계마다 지금 힘으로 깰 만한지와 내 최고 기록이 보여요']]},
+ {h:'🏅 칭호 효과',items:[
+  ['🏅','칭호에 효과가 생겼어요','장착한 칭호 1개의 효과를 받아요. 던전 정복, 강화, 뽑기, 사냥, 파티용이 따로 있으니 할 일에 맞춰 바꿔 끼세요'],
+  ['💪','가장 센 칭호','종언을 넘어선 자는 공격·방어·체력 +15%예요. 칭호 창에서 아직 못 얻은 칭호의 효과도 볼 수 있어요'],
+  ['👥','파티 칭호','함께라서 강하다는 파티원 모두 공격 +3%, 최강의 파티는 4인 파티 모두 공격 +6%예요. 서로 겹치지 않아요']]},
+ {h:'🧭 뭘 할지, 얼마나 강해졌는지',items:[
+  ['💪','전투력','왼쪽 위에 내 전투력이 보이고, 강해지면 얼마나 올랐는지 같이 떠요'],
+  ['🎯','다음 할 일','Lv 10이 넘어도 끝까지 다음 할 일을 하나씩 알려줘요. ✕를 누르면 꺼지고 설정에서 다시 켤 수 있어요'],
+  ['👋','오랜만에 온 분','3일 넘게 쉬다 오면 긴 공지 대신 바뀐 것 3줄과 지금 할 일 하나만 보여요'],
+  ['🖥️','2D 먼저','처음 들어올 때 가벼운 2D를 먼저 추천해요. 이미 고른 분은 그대로예요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v216',lab:'',t:'⚔️ 보스 한 방 막기',pages:[
  {h:'⚔️ 보스를 스킬 한 방에 못 죽여요',items:[
   ['🛡️','한 번에 최대 35%','스킬을 한 번 쓰면 보스 체력을 최대 35%까지만 깎아요. 사냥터 보스와 던전 보스 모두예요. 여러 번 때리는 스킬도 한 번 쓴 것으로 합쳐서 세요'],
@@ -319,8 +336,63 @@ r("function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=
 function hitM(m,mu){if(CURSK)mu*=skMul(CURSK);const c=Math.random()<CRT(),gt=GATE(m);let d=""")
 r("if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)","d=skCap(m,d);if(d<=0){m.hit=.12;hitFx(m);return tck()}if(m.tst>0&&m.tsa!=null&&tmSave(m,d,c))return tck();if(m.dg&&!m.rep)")
 r("SKCD[id]=k.cd;d3Cast(id);" if "SKCD[id]=k.cd;d3Cast(id);" in s else "P.mp-=k.mp;SKCD[id]=k.cd;",("P.mp-=k.mp;" if "SKCD[id]=k.cd;d3Cast(id);" not in s else "")+"SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cd;"+("d3Cast(id);" if "SKCD[id]=k.cd;d3Cast(id);" in s else ""))
+# ---- v217 피드백 반영 ----
+r("if(!id||!m.boss||m.dum||!(m.mhp>0))return d;","if(!id||!m.boss||m.dum||!(m.mhp>0)||!m.dg||m.n<=(P.tt.dmax||0))return d;/* v217: 아직 못 깬 던전 단계에서만 */")
+r("/* v93: ⅩⅢ~ⅩⅤ 극악 난이도 재설계 (ⅩⅤ 신규) */","/* v93: ⅩⅢ~ⅩⅤ 극악 난이도 재설계 (ⅩⅤ 신규) *//* v217: 앞뒤 단계와 이어지게 6·9·13·14단계 체력만 낮춤 */DS[5].hp=167000;DS[8].hp=592000;DS[12].hp=8e6;DS[13].hp=18e6;")
+r("const it=[];for(let i=0;i<n;i++)it.push(roll(pr));const top=","const pg0=P.pg|0,PGR=pr?pgRoll(n):null,it=PGR?PGR.it:[];if(!PGR)for(let i=0;i<n;i++)it.push(roll(pr));const top=")
+r("if(pr)P.ppc=(P.ppc||0)+n;","if(pr){P.ppc=(P.ppc||0)+n;P.pg=PGR.c}")
+r("LQ=null;big=big0;gq=0;if(fr)P.fpu=0;","LQ=null;big=big0;gq=0;P.pg=pg0;if(fr)P.fpu=0;")
+r("save();ren();return}setTimeout(tck,2700);","save();ren();return}if(PGR&&PGR.hit)pgSay();setTimeout(tck,2700);")
+r("'</div><div class=tkl>'+list+'</div>'+(!pr&&gdFree()","'</div><div class=tkl>'+list+'</div>'+(pr?pgBar():'')+(!pr&&gdFree()")
+r("const ok=Math.random()<fRate(i);let kind='ok',to=from;","const fb0=fFb(from),ok=Math.random()<fRb(i);let kind='ok',to=from;fFbSet(from,ok?0:fb0+1);")
+r("F.an={t:0,dur:1.5+Math.min(1.1,from*.08),ok,kind,from,","F.an={t:0,dur:1.5+Math.min(1.1,from*.08),ok,kind,fb:fb0,from,")
+r("""<span style="color:#ffcf6a">'+Math.round(fRate(i)*100)+'%</span></div>""","""<span style="color:#ffcf6a">'+fPc(fRb(i))+(fRb(i)>fRate(i)?' <small style="color:#9fe0a0">(기본 '+fPc(fRate(i))+(fFb(i.e)?' · 실패 '+fFb(i.e)+'번':'')+(i.e>=15&&ttV('hi')?' · 칭호':'')+')</small>':'')+'</span></div>'+(fRate(i)<.95?'<div class=row><span>실패 보정</span><span style="color:#9fe0a0">실패마다 +'+fPc(fRate(i)*FBK)+'p</span></div>':'')+'""")
+r("p=Math.round(fRate(i)*100),dz=","p=+(fRb(i)*100).toFixed(1),dz=")
+r("단계가 오를수록 비용은 늘고 확률은 낮아져요.","단계가 오를수록 비용은 늘고 확률은 낮아져요. 실패하면 그 단계의 성공 확률이 조금씩 올라요.")
+r("if(!lw){P.tt.dg++;if(n>(P.tt.dmax||0))P.tt.dmax=n;","if(!lw){dgRec(n);P.tt.dg++;if(n>(P.tt.dmax||0))P.tt.dmax=n;")
+r("""DGT[k]+'초</span></div>').join('')""","""DGT[k]+'초</span>'+dgTag(k+1)+'</div>').join('')""")
+r("""' · 총 클리어 '+(P.tt.dg||0)+'회</div></div><div class=dgst>'""","""' · 총 클리어 '+(P.tt.dg||0)+'회</div>'+dgHead()+'</div><div class=dgst>'""")
+r("""DS[DS.length-1].n""" if 0 else """+'</div><div style="font-size:11px;color:#ff8a9a;margin:-2px 0 6px""","""+'</div><div style="font-size:11px;color:#9ab;margin:-2px 0 8px;line-height:1.5">깰 만한지는 전투력, 낀 스킬, 체력으로 계산한 예상이에요. ⏱ 혼자 · 👥 파티 최고 기록</div><div style="font-size:11px;color:#ff8a9a;margin:-2px 0 6px""")
+r("(DG?'종결의 던전':pz()<0?'안전 지대':ZN[pz()]),14,98);","(DG?'종결의 던전':pz()<0?'안전 지대':ZN[pz()]),14,98);cpHud();")
+r("else noticeShow(()=>fsAuto(end))}","else{const nx=()=>fsAuto(end);if(!rtShow(nx))noticeShow(nx)}}")
+r("function gdNext(){const t=P.tut;if(P.lv>=10)return 0;","function gdNext(){const t=P.tut;if(!gdNw()||P.lv>=10)return gdPlan().n;")
+r("function gdWay(n){","function gdWay(n){if(n>6)return gdWay2(n);")
+r("function gdAsk(){if(gdOn()||!gdNw())return;","function gdAsk(){if(gdOn())return;")
+r("toast('강화 재료가 모자라요. 사냥하면 골드와 강화석이 나와요','#ffe9a8');","toast('강화 재료가 모자라요. 사냥하면 골드와 강화석이 나와요','#ffe9a8');else if(n===10)toast('무기 강화, 레벨, 더 좋은 무기로 전투력이 올라요','#ffe9a8');else if(n===14)toast('갑옷 강화, 레벨, 체력 포인트로 최대 체력이 올라요','#ffe9a8');")
+r("if(!v&&nw&&!gdOn()&&!DG){n=gdNext();if(n&&!t.gx){cls='gl';v={m:'🎯 '+GDG[n]};","if(!v&&!gdOn()&&!DG){n=gdNext();if(n&&!(t&&t.gx)){cls='gl';v={m:'🎯 '+gdLbl(n)};")
+r("const busy=pulling||","const busy=PR.on||PTU.on||TF.on||pulling||")
+r("function gdGoal(v){if(!P.tut)return;","function gdGoal(v){if(!P.tut)P.tut={nw:0};")
+r("(nw&&!gdOn()&&gdNext()?","(!gdOn()&&gdNext()?");r("gdGoal('+(P.tut.gx?1:0)+')","gdGoal('+((P.tut||{}).gx?1:0)+')");r("'+(P.tut.gx?'꺼짐","'+((P.tut||{}).gx?'꺼짐")
+r("'fpu','gf','xs','pe','inf'","'fpu','gf','xs','pe','pg','ffb','dgb','inf'");r("DEEP={bsk:1,","DEEP={ffb:1,dgb:1,bsk:1,")
+k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+".pgb{margin:0 0 8px;padding:7px 9px;border-radius:8px;background:#0006;border:1px solid #ffd34d55;font-size:13px}.pgb div{display:flex;justify-content:space-between}.pgb b{color:#ffd34d}.pgb i{display:block;height:7px;margin:5px 0;border-radius:4px;background:#0009;overflow:hidden}.pgb u{display:block;height:100%;background:linear-gradient(90deg,#bd8a3a,#ffe08a)}.pgb small{display:block;font-size:11px;line-height:1.45;color:#cbb;word-break:keep-all}#dgm .dgp{position:relative;z-index:1;margin-top:6px;font-size:13px;color:#e8dcff;word-break:keep-all}#dgm .dgp b{color:#ffcf6a}#dgm .dgr{color:#9fe0ff}#gdw .rtn{margin-top:10px;padding:9px 11px;border:1px solid #ffd34d88;border-radius:10px;background:#ffd34d18}.lgf small{display:block;font-size:12px;opacity:.8}"+s[k:]
+# ---- v217 칭호 효과 ----
+r("*(P.buf>0?1.5:1)*petAtkM()*(FTB>0?1.3:1));","*(P.buf>0?1.5:1)*petAtkM()*(FTB>0?1.3:1)*ttAtk());")
+r("const DEF=()=>1+(P.lv-1)*1.2+P.pd+(P.a?iv(P.a)*.5:0)+(P.h?iv(P.h)*.35:0)+(P.buf>0?3:0);","const DEF=()=>(1+(P.lv-1)*1.2+P.pd+(P.a?iv(P.a)*.5:0)+(P.h?iv(P.h)*.35:0)+(P.buf>0?3:0))*ttDef();")
+r("const MHP=()=>Math.round(100+(P.lv-1)*20+P.ph*10+(P.a?iv(P.a)*3:0));","const MHP=()=>Math.round((100+(P.lv-1)*20+P.ph*10+(P.a?iv(P.a)*3:0))*ttHp());")
+r("const CP=()=>Math.round(8+(P.lv-1)*3+P.pa*2+(P.w?iv(P.w):0));","const CP=()=>Math.round((8+(P.lv-1)*3+P.pa*2+(P.w?iv(P.w):0))*(1+ttV('atk')/100));")
+r("const d=Math.max(1,Math.round(a-DEF()*.5));P.hp-=d;","const d=Math.max(1,Math.round((a-DEF()*.5)*(DG?1-ttV('dr')/100:1)));P.hp-=d;")
+r("P.xp+=rw*Math.round(d.xp*1.5*(xb>0?2:1));","P.xp+=rw*Math.round(d.xp*1.5*(xb>0?2:1)*(m.dg?1:ttXp(d)));")
+r("GOLDM*ptGold()));P.kc","GOLDM*ptGold()*(1+ttV('gold')/100)));P.kc")
+r("*(c?2:1)*gt*(P.cls==='archer'?1.2:1)));","*(c?2:1)*gt*(P.cls==='archer'?1.2:1)*(m.boss&&!m.dg&&!m.dum?1+ttV('fb')/100:1)));")
+r("FGC=e=>Math.max(5,Math.round(EC(e)*.2));","FGC=e=>Math.max(5,Math.round(EC(e)*.2*(1-ttV('fg')/100)));")
+r("if(ok){const r2=Math.random();kind=","if(ok){const r2=Math.random()/(ttV('big')||1);kind=")
+r("else{kind=from>0?'drop':'fail';to=Math.max(0,from-1)}","else if(from>0&&Math.random()*100<ttV('keep')){kind='fail';to=from}else{kind=from>0?'drop':'fail';to=Math.max(0,from-1)}")
+r("PRN=e=>e<10?1:","PRN=e=>e<5&&ttV('vip')?0:e<10?1:")
+r("크리티컬 0.1% (+2)</span> · <span style=\"color:#ffd700\">슈퍼 0.001% (+3)</span>","크리티컬 '+.1*(ttV('big')||1)+'% (+2)</span> · <span style=\"color:#ffd700\">슈퍼 '+.001*(ttV('big')||1)+'% (+3)</span>")
+r("tkP=(n,pr)=>offP(pr?(n==1?PC1P:PC10P):(n==1?PC1:PC10),TKD[n])","tkP=(n,pr)=>{const v=offP(pr?(n==1?PC1P:PC10P):(n==1?PC1:PC10),TKD[n]);return pr?Math.round(v*(1-ttV('tk')/100)):v}")
+r("sl=(o,c,n)=>c<o?xTag(TKD[n])+'<s>'","sl=(o,c,n)=>c<o?(xsOn()?xTag(TKD[n]):'')+'<s>'")
+r("SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cd;","SKCN[id]=(SKCN[id]|0)+1;SKCD[id]=k.cls==='boss'?k.cd*(1-ttV('bcd')/100):k.cd;")
+r("P.bfp--;P.buf=BUFT;toast('💪 강화 물약! 60초 동안","P.bfp--;P.buf=BUFT+ttV('buf');toast('💪 강화 물약! '+P.buf+'초 동안")
+r("const ls=Math.floor(Math.max(0,P.gold)*.5);","const lp=ttV('dl')?.25:.5,ls=Math.floor(Math.max(0,P.gold)*lp);")
+r("(골드 50% 손실: -'","(골드 '+lp*100+'% 손실: -'")
+r("if(!P.tt.own.includes(k))return;P.tt.eq=k}save();ren()}","if(!P.tt.own.includes(k))return;P.tt.eq=k}TTPC.t=-1e9;P.hp=Math.min(P.hp,MHP());GDP.v=null;const s=k>=0?ttTxt(k):'';if(s)toast('🏅 '+TT[k].n+': '+s,'#8fe39a');save();ren()}")
+r("""· 획득 조건: '+esc(t.d)+'</p>'+(P.tt.eq==k""","""· 획득 조건: '+esc(t.d)+'</p>'+ttEff(k)+(P.tt.eq==k""")
+r("""획득 조건: <b>'+esc(t.d)+'</b></p>""","""획득 조건: <b>'+esc(t.d)+'</b></p>'+ttEff(k)+'""")
+r("""' <button onclick="teq(-1)">해제</button>':'')+'</p>';""","""' <button onclick="teq(-1)">해제</button>':'')+'</p><p style="font-size:13px;color:#b8c0d4;line-height:1.5;word-break:keep-all">장착한 칭호 1개의 효과만 받아요.'+(P.tt.eq>=0?' 지금 효과: <b style="color:#8fe39a">'+(ttTxt(P.tt.eq)||'없음')+'</b>':'')+'</p>';""")
+r("""'<small style="color:#aaa">'+TR[t.r]+'</small>')+'</div>'""","""'<small style="color:#aaa">'+TR[t.r]+'</small>')+(ttTxt(k)?'<small style="color:#8fe39a;word-break:keep-all">'+ttTxt(k)+'</small>':'')+'</div>'""")
+r("얻은 칭호를 장착하면 내 이름 위에 보여요. 능력치는 오르지 않아요.","얻은 칭호를 장착하면 내 이름 위에 보이고 그 칭호의 효과를 받아요. 효과는 장착한 1개만 받아요.")
 # ---- 3D 코드 넣기 ----
-g=(open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
+g=(open('v217.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
 s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
