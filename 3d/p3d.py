@@ -215,10 +215,14 @@ r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):c
 # ---- 업데이트 내역 ----
 r("const NOTICE=NOTES[0],","const NOTICE={...NOTES[0],t:NOTES[3].t,pages:NOTES[0].pages.concat(NOTES[1].pages,NOTES[2].pages,NOTES[3].pages)},")
 r("const NOTES=[\n","""const NOTES=[
-{day:'2026-12-29',until:'2026-12-31',v:'v213',lab:'',t:'🐾 패왕의 전장 고침',pages:[
+{day:'2026-12-29',until:'2026-12-31',v:'v213',lab:'',t:'🐾 패왕의 전장 · 🎟️ 고급 뽑기',pages:[
  {h:'🐾 펫이 날아다니던 문제를 고쳤어요',items:[
   ['🗡️','자객 펫','전투가 시작되면 하늘로 날아가던 자객이 이제 연기와 함께 사라졌다가 적 뒤에서 나타나요'],
-  ['📍','위치 튐','뛰는 순간 엉뚱한 칸으로 순간이동하고 미끄러지던 것도 고쳤어요']]}]},
+  ['📍','위치 튐','뛰는 순간 엉뚱한 칸으로 순간이동하고 미끄러지던 것도 고쳤어요']]},
+ {h:'🎟️ 고급 뽑기 확률이 바뀌었어요',items:[
+  ['👑','신화 이상','신화 3% → 2% · 전설 0.5% → 0.34% · 종결 0.069% → 0.06% · 레전드종결 0.001% → 0.0007%'],
+  ['📦','그 밖의 등급','줄어든 만큼 일반급 이하가 조금 늘었어요. 중간급·김지욱급·안준서급은 그대로예요'],
+  ['💰','가격','가격은 그대로예요. 눈송이로 뽑는 고급 뽑기에도 똑같이 적용돼요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v212',lab:'',t:'⚔️ 무기 이펙트',pages:[
  {h:'⚔️ 3D 무기 이펙트가 세졌어요',items:[
   ['🌀','칼 궤적','하얗기만 하던 궤적이 무기 등급 색으로 빛나요'],
@@ -287,6 +291,9 @@ r("if(h.k=='storm'){const a=","if(h.k=='storm'&&D3S!==2){const a=")
 r("if(h.big&&h.st=='ice'){cx.font","if(h.big&&h.st=='ice'&&D3S!==2){cx.font")
 r("cx.stroke();cx.setLineDash([])}else{const g=cx.createRadialGradient(X,Y,5,X,Y,h.r)","cx.stroke();cx.setLineDash([])}else if(D3S!==2){const g=cx.createRadialGradient(X,Y,5,X,Y,h.r)")
 r("else if(h.k=='ring'){const R=warn","else if(h.k=='ring'&&(warn||D3S!==2)){const R=warn")
+r('신화 3%·전설 0.5%·종결 0.069%·레전드종결 0.001% (신화 이상 합계 약 10배)','신화 2%·전설 0.34%·종결 0.06%·레전드종결 0.0007% (일반의 약 6.7배 = 값 차이 6.6배보다 조금 높게)')
+r('6:30000,7:5000,8:690,9:10}','6:20000,7:3400,8:600,9:7}')
+r('신화 이상 확률 <b>10배 UP</b>','신화 이상 확률 <b>6배 UP</b>')
 r("else if(h.k=='vortex'){cx.globalAlpha","else if(h.k=='vortex'&&D3S!==2){cx.globalAlpha")
 exec(open('map2d.py',encoding='utf-8').read())
 # ---- 처음 2D·3D 고르기 ----
