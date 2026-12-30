@@ -1,0 +1,4 @@
+const L=require('./lib');(async()=>{const b=await L.launch(),s=await L.serve('new3d.html'),u=await L.user(b,s,'pity',{live:false,ctx:{viewport:{width:390,height:844}}});await u.open();
+console.log(await u.t(`(()=>{const o=[];for(const pr of[0,1]){const c=[0,0,0,0,0,0,0,0,0,0];for(let i=0;i<200000;i++)c[pgG(pr)]++;o.push((pr?'고급':'일반')+' '+c.slice(6).map(x=>(x/2000).toFixed(2)).join(' '))}
+let bad=0,mn=9,k=0;const _r=roll;for(let i=0;i<3000;i++){P.pgn=1999;P.pg=299;const a=pgRoll(1,0).it[0].g,b2=pgRoll(1,1).it[0].g;if(a<6||b2<7)bad++}o.push('확정이 약하게 나온 횟수 '+bad);P.pgn=1990;const z=pgRoll(10,0);o.push('10회 끝에서 확정 '+z.hit+' 남은수 '+z.c);return o.join('\\n')})()`));
+await u.t("P.tut={on:0};P.lv=80;P.gold=1e6;P.pg=120;P.pgn=700;op(2);0");await L.sleep(900);await u.pg.evaluate(()=>document.querySelector('.pgb').scrollIntoView({block:'center'}));await L.sleep(4500);await u.pg.screenshot({path:'o9/pity.png'});console.log(u.errs);process.exit()})()

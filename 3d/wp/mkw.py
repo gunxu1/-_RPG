@@ -26,7 +26,7 @@ r("new T.MeshBasicMaterial({map:tx(k)})","tm")
 r("{map:t}","{map:t,fog:false}")
 s+="""
 /* ---- 직업 → 무기 ---- */
-export const WC={warrior:'대검',priest:'십자가',mage:'마술봉',archer:'활',time:'시계',fate:'카드'},CW={};for(const k in WC)CW[WC[k]]=k;
+export const WC={warrior:'대검',priest:'십자가',mage:'마술봉',archer:'활',time:'시계',fate:'카드'},CW={};for(const k in WC)CW[WC[k]]=k;WC.time='대검';/* 없어진 직업: 예전 버전 접속자는 전사로 보임 */
 export const MY={c:''},OT={검:1,도끼:1,망치:1};
 /* 저장된 종류(검·도끼·망치)를 든 사람의 직업 무기로 */export const wk=(t,c)=>OT[t]?WC[c==null?MY.c:c]||'대검':t;export const isW=t=>!!(OT[t]||CW[t]);
 /* 손에 쥐는 자리와 크기 */const HD={대검:[-1.5,.68],십자가:[-.95,.7],마술봉:[-1.0,.66],활:[0,.68],시계:[-.95,.7],카드:[-1.45,.66]};
@@ -66,4 +66,5 @@ t=open('src/actors.js',encoding='utf-8').read();i=t.index('\n',t.index('import '
 # import 줄 맨 끝에
 j=[m.end() for m in re.finditer(r"^import .*$",t,re.M)][-1]
 t=t[:j]+"\nimport {wk,isW,wobj} from './wpn.js';const BOWR=-1.57;"+t[j:]
+_a="time:['me',mine('#168a96','#e8c25a')]";assert t.count(_a)==1;t=t.replace(_a,"time:['me',mine('#c02f34','#aab4c4')]")
 open('src/actors.js','w',encoding='utf-8').write(t)

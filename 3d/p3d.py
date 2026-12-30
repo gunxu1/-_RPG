@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=222');r('var MY=194','var MY=222')
+r('JGV=194','JGV=223');r('var MY=194','var MY=223')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -216,20 +216,27 @@ r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):c
 # ---- 업데이트 내역 ----
 r("const NOTICE=NOTES[0],","const ")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-30',until:'2026-12-31',v:'v223',lab:'',t:'⏳ 시간술사 삭제 · 일반 확정 뽑기 변경',pages:[
+ {h:'⏳ 시간술사',items:[
+  ['🚫','이제 고를 수 없어요','직업은 전사, 성직자, 마법사, 궁수, 운명술사 5개예요'],
+  ['⚔️','시간술사였다면','전사로 바뀌어요. 레벨, 장비, 강화, 골드, 스탯은 그대로예요'],
+  ['✨','스킬','시간술사 스킬이 있던 칸에 전사 스킬이 들어가요. 보스 스킬은 그대로예요']]},
+ {h:'👑 일반 뽑기 확정',items:[
+  ['🎫','신화급 이상으로','2,000번째 확정이 전설급 이상에서 신화급 이상으로 바뀌었어요. 신화급 90%, 전설급 9%, 종결급 0.9%, 레전드종결급 0.1%예요'],
+  ['👍','그대로인 것','고급 뽑기 확정, 뽑기 가격, 평소 확률, 세던 횟수는 그대로예요']]}]},
 {day:'2026-12-30',until:'2026-12-31',v:'v222',lab:'',t:'🎯 직업마다 다른 공격 방식',pages:[
  {h:'🎯 기본 공격',items:[
   ['🏹','궁수: 원거리','거리 230까지 화살이 날아가며 지나는 적을 모두 뚫어요. 세 번째는 세 발을 부채꼴로 쏴요'],
   ['⭐','마법사: 투척','거리 200까지 별을 던지고, 떨어진 자리에서 터져 주변 적이 맞아요. 세 번째는 더 크게 터져요'],
   ['🃏','운명술사: 카드 던지기','거리 170까지 카드를 부채꼴로 던져요. 세 번째는 사방으로 뿌려요'],
   ['✝️','성직자: 빛의 십자가','거리 150까지, 적이 있는 자리에 십자가가 떨어져 주변 적이 맞아요'],
-  ['🗡️','전사: 큰 베기','앞쪽을 거리 130까지 넓게 베고, 두 번째는 한 바퀴를 베어요'],
-  ['🕰️','시간술사: 시계 파동','내 주변 거리 130 안의 적이 모두 맞아요']]},
+  ['🗡️','전사: 큰 베기','앞쪽을 거리 130까지 넓게 베고, 두 번째는 한 바퀴를 베어요']]},
  {h:'💥 피해',items:[
   ['⏱️','닿는 순간에','화살, 별, 카드, 십자가는 적에게 닿는 순간에 피해가 들어가요'],
   ['👍','그대로인 것','한 방 피해와 공격 속도는 그대로예요. 거리 95 안의 적은 어느 직업이든 전처럼 모두 맞아요']]}]},
 {day:'2026-12-30',until:'2026-12-31',v:'v221',lab:'',t:'⚔️ 직업마다 다른 무기',pages:[
  {h:'⚔️ 직업 무기',items:[
-  ['🗡️','무기가 직업에 맞게 바뀌어요','전사는 대검, 성직자는 십자가 지팡이, 마법사는 마술봉, 궁수는 활, 시간술사는 시계 지팡이, 운명술사는 카드 부채를 들어요. 등급마다 모양도 모두 달라요'],
+  ['🗡️','무기가 직업에 맞게 바뀌어요','전사는 대검, 성직자는 십자가 지팡이, 마법사는 마술봉, 궁수는 활, 운명술사는 카드 부채를 들어요. 등급마다 모양도 모두 달라요'],
   ['💥','공격 모션','직업마다 세 가지씩, 모두 다른 동작으로 때려요. 1인칭과 소리도 직업마다 달라요. 모션은 3D 화면에서 나와요'],
   ['🌌','레전드종결급','거대한 무기 환영도 직업 무기로 나와요']]},
  {h:'🎒 가지고 있던 무기',items:[
@@ -241,9 +248,9 @@ r("const NOTES=[\n","""const NOTES=[
   ['👍','약해진 무기는 없어요','초당 피해는 검과 도끼보다 0.2%, 망치보다 6% 높아요']]}]},
 {day:'2026-12-30',until:'2026-12-31',v:'v220',lab:'',t:'👑 확정 뽑기 확률 공개',pages:[
  {h:'👑 확정 뽑기',items:[
-  ['🎫','일반 뽑기에도 확정','일반 뽑기 2,000번 안에 전설급 이상이 안 나오면 2,000번째는 전설급 이상 확정이에요. 무료 뽑기도 같이 세요'],
+  ['🎫','일반 뽑기에도 확정','일반 뽑기 2,000번 안에 전설급 이상이 안 나오면 2,000번째는 신화급 이상 확정이에요. 무료 뽑기도 같이 세요'],
   ['🎟️','고급 뽑기는 전설급 이상으로','300번째에 전설급만 나오던 것을 전설급 이상으로 바꿨어요. 종결급과 레전드종결급도 나와요. 세던 횟수는 그대로 이어져요'],
-  ['📊','확정 확률 공개','확정 때 전설급 75%, 종결급 24%, 레전드종결급 1%로 나와요. 상점에서도 볼 수 있어요'],
+  ['📊','확정 확률 공개','고급 확정은 전설급 75%, 종결급 24%, 레전드종결급 1%예요. 일반 확정은 신화급 90%, 전설급 9%, 종결급 0.9%, 레전드종결급 0.1%예요. 상점에서도 볼 수 있어요'],
   ['👍','그대로인 것','뽑기 가격과 평소 확률은 바뀌지 않아요']]},
  {h:'🏰 던전',items:[
   ['👾','몬스터 떼','봉인과 방 나누기를 없앴어요. 넓은 한 곳에서 몬스터 42마리가 몰려오고, 다 잡으면 가운데에 보스가 나와요. 파티는 한 명마다 14마리씩 늘어요'],
@@ -517,7 +524,7 @@ k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+"""
 """+s[k:]
 r("</b></p>'+ttEff(k)+'<div style=\"background:#0008","</b></p><p style=\"margin:4px 0\">효과: <b style=\"color:#99a\">???</b> <small>(얻으면 공개돼요)</small></p><div style=\"background:#0008")
 # ---- 3D 코드 넣기 ----
-g=(open('v222.js',encoding='utf-8').read()+'\n'+open('v221.js',encoding='utf-8').read().replace('@@WPA@@','data:image/webp;base64,'+base64.b64encode(open('wpa.webp','rb').read()).decode())+'\n'+open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
+g=(open('v223.js',encoding='utf-8').read()+'\n'+open('v222.js',encoding='utf-8').read()+'\n'+open('v221.js',encoding='utf-8').read().replace('@@WPA@@','data:image/webp;base64,'+base64.b64encode(open('wpa.webp','rb').read()).decode())+'\n'+open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
 s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset,twIn,twUp,twTab});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
@@ -571,4 +578,12 @@ r("(!ts.length||ts.includes(it.t))","(!ts.length||ts.includes(it.t)||isWp(it.t)&
 s=s.replace("6부위 전부","4부위 전부").replace("'6부위':t)","'4부위':wT(t))").replace("'6부위':d.it.t)","'4부위':isWp(d.it.t)?'무기':d.it.t)").replace("'6부위':it.t)","'4부위':wT(it.t))").replace("'6부위':o.it.t)","'4부위':wT(o.it.t))")
 r("else{mig();mig3()}","else{mig();mig3()}")
 r("function mythBack(c){","setInterval(()=>{if(started&&P&&!P.wcv&&!CIN)wBest()},500);\nfunction mythBack(c){")
+# v223: 시간술사 없앰
+import re as _re
+_m=_re.search(r"\ntime:\{n:'시간술사'.*?\},(?=\nfate:)",s);assert _m;s=s[:_m.start()]+s[_m.end():]
+_n=len(_re.findall(r"\{id:'t[123]',cls:'time',.*?\},\n",s));assert _n==3,_n;s=_re.sub(r"\{id:'t[123]',cls:'time',.*?\},\n","",s)
+r("const SKM={};SKD.forEach(","/* 예전 버전으로 접속한 사람의 '시간술사'는 전사로 보임 (목록에는 안 나옴) */Object.defineProperty(CLS,'time',{value:CLS.warrior});const SKM={};SKD.forEach(")
+r("if(typeof P.mp!=='number')P.mp=MMP();skAuto(1)}","if(typeof P.mp!=='number')P.mp=MMP();tmWar();skAuto(1)}")
+r("archer:'활',time:'시계',fate:'카드'},WCN","archer:'활',fate:'카드',time:'대검'},WCN")
+r("if(k==='time'){c.fillStyle='#d9b45a'","if(k==='-'){c.fillStyle='#d9b45a'")
 open('new3d.html','w',encoding='utf-8').write(s);print(len(s.encode())>>10,'KB')
