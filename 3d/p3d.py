@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=219');r('var MY=194','var MY=219')
+r('JGV=194','JGV=220');r('var MY=194','var MY=220')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -51,7 +51,7 @@ r('const on=ptWR()<=0;cx.save();cx.translate(p.x-cam.x,p.y-cam.y)','const on=ptW
 r("cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)","if(!D3DM){cx.save();cx.fillStyle='rgba(0,0,0,.22)';cx.beginPath();cx.ellipse(X,Y+46,26,7,0,0,7);cx.fill();\n cx.fillStyle='#7a5230';cx.fillRect(X-4,Y-6,8,52)")
 r("cx.stroke();cx.restore();\n const L=dumTxt(m)","cx.stroke();cx.restore()}\n const L=dumTxt(m)")
 # 펫 대격돌: 첫 화면 단추, 마을 입구, 온라인 연결
-r('<button onclick="go()" class="lgo">모험 시작</button>','<button onclick="go();window.tfQ=0" class="lgo">모험 시작</button><button onclick="tfTit()" class="lgo lgf">⚔️ 패왕의 전장<small>펫 미니게임</small></button>')
+r('<button onclick="go()" class="lgo">모험 시작</button>','<button onclick="go();window.tfQ=0" class="lgo">모험 시작</button>')
 r("let a=null;if(started&&P&&ptOK()","let a=null;if(started&&P&&!ui&&!DG&&!P.dead&&!PTU.on&&!CIN&&!PR.on&&Math.hypot(P.x-TFX,P.y-TFY-20)<95)a=['⚔️ 패왕의 전장 들어가기',()=>tfOpen()];else if(started&&P&&ptOK()")
 r("cnDraw(T);cx.restore()}","cnDraw(T);tfMk();cx.restore()}")
 r("const R={me,up(){","const R={me,/* 펫 대격돌 방 */tfJoin(code,cb){if(!(cl&&cl.connected)||!/^(\\d{4}|list)$/.test(code))return null;const tb=NS+'_tft/'+code+'/',o={tb,cb};R._tf.add(o);cl.subscribe(tb+'+');return{set(v){try{if(cl.connected)cl.publish(tb+me,JSON.stringify(v),{qos:1,retain:false})}catch(e){}},off(){R._tf.delete(o);for(const q of R._tf)if(q.tb===tb)return;try{cl.unsubscribe(tb+'+')}catch(e){}}}},_tf:new Set(),up(){")
@@ -216,14 +216,32 @@ r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):c
 # ---- 업데이트 내역 ----
 r("const NOTICE=NOTES[0],","const ")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-30',until:'2026-12-31',v:'v220',lab:'',t:'👑 확정 뽑기 확률 공개',pages:[
+ {h:'👑 확정 뽑기',items:[
+  ['🎫','일반 뽑기에도 확정','일반 뽑기 2,000번 안에 전설급 이상이 안 나오면 2,000번째는 전설급 이상 확정이에요. 무료 뽑기도 같이 세요'],
+  ['🎟️','고급 뽑기는 전설급 이상으로','300번째에 전설급만 나오던 것을 전설급 이상으로 바꿨어요. 종결급과 레전드종결급도 나와요. 세던 횟수는 그대로 이어져요'],
+  ['📊','확정 확률 공개','확정 때 어떤 등급이 몇 %로 나오는지 상점에 적었어요'],
+  ['👍','그대로인 것','뽑기 가격과 평소 확률은 바뀌지 않아요']]},
+ {h:'🏰 던전',items:[
+  ['👾','몬스터 떼','봉인과 방 나누기를 없앴어요. 넓은 한 곳에서 몬스터 42마리가 몰려오고, 다 잡으면 가운데에 보스가 나와요. 파티는 한 명마다 14마리씩 늘어요'],
+  ['🏹','원거리 몬스터','활 표시가 있는 몬스터는 멀리서 쏴요. ❗가 뜨면 옆으로 피하거나 바위 뒤로 숨으세요'],
+  ['🪨','지형','바위, 기둥, 무너진 벽, 수정이 생겼어요. 단계마다 자리가 달라요'],
+  ['⏩','바로 다음 단계','보스를 잡으면 3초 뒤 그 자리에서 다음 단계가 시작돼요'],
+  ['🎁','보상','단계 보상은 그대로예요. 몬스터가 많아진 만큼 한 마리의 체력, 공격, 경험치, 강화석은 줄었어요']]},
+ {h:'⚔️ 레전드종결급 무기',items:[
+  ['🌌','때릴 때 모션','몸을 던지며 크게 휘두르고, 거대한 무기 환영이 함께 움직여요. 벤 자리는 공간이 검게 갈라져요. 3D 화면에서 나와요'],
+  ['🪽','세 번째 공격','높이 뛰어올라 내려찍고 등 뒤로 금빛 날개 여섯 장이 펼쳐져요. 망치는 매번 나와요'],
+  ['👍','그대로인 것','피해, 공격 속도, 범위는 바뀌지 않아요']]},
+ {h:'🐾 패왕의 전장',items:[
+  ['🚪','들어가는 곳','시작화면 버튼을 없앴어요. 마을에 있는 건물로 들어가면 돼요']]},
+ {h:'🏅 칭호',items:[
+  ['❓','칭호 효과','아직 못 얻은 칭호는 효과가 ???로 보여요. 얻으면 공개돼요']]}]},
 {day:'2026-12-29',until:'2026-12-31',v:'v219',lab:'',t:'🏰 친구와 함께하는 던전',pages:[
  {h:'🏰 던전이 넓어졌어요',items:[
-  ['🗺️','4배 넓은 던전','단계마다 방이 4칸이에요. 시작방에서 봉인의 방을 거쳐 보스방으로 가요'],
-  ['🔮','봉인 풀기','봉인의 방에 있는 몬스터를 모두 잡으면 봉인이 풀려요. 혼자는 1곳, 둘 이상은 2곳을 풀면 보스방이 열려요'],
-  ['🚪','보스전은 다 같이','한 명이 보스방에 들어가면 모두 함께 시작해요. 제한 시간은 보스전에서만 줄어요']]},
+  ['🗺️','4배 넓은 던전','던전이 예전보다 4배 넓어졌어요'],
+  ['⏱️','제한 시간','제한 시간은 보스전에서만 줄어요']]},
  {h:'👥 친구와 함께',items:[
   ['💚','쓰러진 친구 구하기','쓰러진 친구 옆에 3초 있으면 체력 40%로 일어나요'],
-  ['🧭','나눠서 가기','화살표가 파티원마다 다른 방을 알려줘요. 작은 지도에서 친구 자리도 보여요'],
   ['👍','그대로인 것','보스의 체력과 공격, 던전 보상, 스킬 확률은 바뀌지 않아요']]},
  {h:'📜 업데이트 소식',items:[
   ['📜','시작화면에서 보기','접속할 때 공지가 뜨지 않아요. 시작화면 아래 작은 글씨를 누르면 지난 내역까지 볼 수 있어요'],
@@ -357,11 +375,11 @@ k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('md3.css',encod
 # ---- v216 보스 35% 상한은 v217에서 없앰 ----
 # ---- v217 피드백 반영 ----
 r("/* v93: ⅩⅢ~ⅩⅤ 극악 난이도 재설계 (ⅩⅤ 신규) */","/* v93: ⅩⅢ~ⅩⅤ 극악 난이도 재설계 (ⅩⅤ 신규) *//* v217: 앞뒤 단계와 이어지게 6·9·13·14단계 체력만 낮춤 */DS[5].hp=167000;DS[8].hp=592000;DS[12].hp=8e6;DS[13].hp=18e6;")
-r("const it=[];for(let i=0;i<n;i++)it.push(roll(pr));const top=","const pg0=P.pg|0,PGR=pr?pgRoll(n):null,it=PGR?PGR.it:[];if(!PGR)for(let i=0;i<n;i++)it.push(roll(pr));const top=")
-r("if(pr)P.ppc=(P.ppc||0)+n;","if(pr){P.ppc=(P.ppc||0)+n;P.pg=PGR.c}")
-r("LQ=null;big=big0;gq=0;if(fr)P.fpu=0;","LQ=null;big=big0;gq=0;P.pg=pg0;if(fr)P.fpu=0;")
-r("save();ren();return}setTimeout(tck,2700);","save();ren();return}if(PGR&&PGR.hit)pgSay();setTimeout(tck,2700);")
-r("'</div><div class=tkl>'+list+'</div>'+(!pr&&gdFree()","'</div><div class=tkl>'+list+'</div>'+(pr?pgBar():'')+(!pr&&gdFree()")
+r("const it=[];for(let i=0;i<n;i++)it.push(roll(pr));const top=","const pg0=P.pg|0,pg1=P.pgn|0,PGR=pgRoll(n,pr),it=PGR.it;const top=")
+r("if(pr)P.ppc=(P.ppc||0)+n;","if(pr){P.ppc=(P.ppc||0)+n;P.pg=PGR.c}else P.pgn=PGR.c;")
+r("LQ=null;big=big0;gq=0;if(fr)P.fpu=0;","LQ=null;big=big0;gq=0;P.pg=pg0;P.pgn=pg1;if(fr)P.fpu=0;")
+r("save();ren();return}setTimeout(tck,2700);","save();ren();return}if(PGR.hit)pgSay(PGR.hit);setTimeout(tck,2700);")
+r("'</div><div class=tkl>'+list+'</div>'+(!pr&&gdFree()","'</div><div class=tkl>'+list+'</div>'+pgBar(pr)+(!pr&&gdFree()")
 r("const ok=Math.random()<fRate(i);let kind='ok',to=from;","const fb0=fFb(from),ok=Math.random()<fRb(i);let kind='ok',to=from;fFbSet(from,ok?0:fb0+1);")
 r("F.an={t:0,dur:1.5+Math.min(1.1,from*.08),ok,kind,from,","F.an={t:0,dur:1.5+Math.min(1.1,from*.08),ok,kind,fb:fb0,from,")
 r("""<span style="color:#ffcf6a">'+Math.round(fRate(i)*100)+'%</span></div>""","""<span style="color:#ffcf6a">'+fPc(fRb(i))+(fRb(i)>fRate(i)?' <small style="color:#9fe0a0">(기본 '+fPc(fRate(i))+(fFb(i.e)?' · 실패 '+fFb(i.e)+'번':'')+(i.e>=15&&ttV('hi')?' · 칭호':'')+')</small>':'')+'</span></div>'+(fRate(i)<.95?'<div class=row><span>실패 보정</span><span style="color:#9fe0a0">실패마다 +'+fPc(fRate(i)*FBK)+'p</span></div>':'')+'""")
@@ -381,8 +399,8 @@ r("if(!v&&nw&&!gdOn()&&!DG){n=gdNext();if(n&&!t.gx){cls='gl';v={m:'🎯 '+GDG[n]
 r("const busy=pulling||","const busy=PR.on||PTU.on||TF.on||pulling||")
 r("function gdGoal(v){if(!P.tut)return;","function gdGoal(v){if(!P.tut)P.tut={nw:0};")
 r("(nw&&!gdOn()&&gdNext()?","(!gdOn()&&gdNext()?");r("gdGoal('+(P.tut.gx?1:0)+')","gdGoal('+((P.tut||{}).gx?1:0)+')");r("'+(P.tut.gx?'꺼짐","'+((P.tut||{}).gx?'꺼짐")
-r("'fpu','gf','xs','pe','inf'","'fpu','gf','xs','pe','pg','ffb','dgb','tw','inf'");r("DEEP={bsk:1,","DEEP={tw:1,ffb:1,dgb:1,bsk:1,")
-k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+".pgb{margin:0 0 8px;padding:7px 9px;border-radius:8px;background:#0006;border:1px solid #ffd34d55;font-size:13px}.pgb div{display:flex;justify-content:space-between}.pgb b{color:#ffd34d}.pgb i{display:block;height:7px;margin:5px 0;border-radius:4px;background:#0009;overflow:hidden}.pgb u{display:block;height:100%;background:linear-gradient(90deg,#bd8a3a,#ffe08a)}.pgb small{display:block;font-size:11px;line-height:1.45;color:#cbb;word-break:keep-all}#dgm .dgp{position:relative;z-index:1;margin-top:6px;font-size:13px;color:#e8dcff;word-break:keep-all}#dgm .dgp b{color:#ffcf6a}#dgm .dgr{color:#9fe0ff}#gdw .rtn{margin-top:10px;padding:9px 11px;border:1px solid #ffd34d88;border-radius:10px;background:#ffd34d18}.lgf small{display:block;font-size:12px;opacity:.8}"+s[k:]
+r("'fpu','gf','xs','pe','inf'","'fpu','gf','xs','pe','pg','pgn','ffb','dgb','tw','inf'");r("DEEP={bsk:1,","DEEP={tw:1,ffb:1,dgb:1,bsk:1,")
+k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+".pgb .pgo{flex-wrap:wrap;gap:2px 10px;justify-content:flex-start;margin:0 0 3px;font-size:12px}.pgb .pgo b{color:inherit}.pgb .pgo small{flex-basis:100%}.pgb{margin:0 0 8px;padding:7px 9px;border-radius:8px;background:#0006;border:1px solid #ffd34d55;font-size:13px}.pgb div{display:flex;justify-content:space-between}.pgb b{color:#ffd34d}.pgb i{display:block;height:7px;margin:5px 0;border-radius:4px;background:#0009;overflow:hidden}.pgb u{display:block;height:100%;background:linear-gradient(90deg,#bd8a3a,#ffe08a)}.pgb small{display:block;font-size:11px;line-height:1.45;color:#cbb;word-break:keep-all}#dgm .dgp{position:relative;z-index:1;margin-top:6px;font-size:13px;color:#e8dcff;word-break:keep-all}#dgm .dgp b{color:#ffcf6a}#dgm .dgr{color:#9fe0ff}#gdw .rtn{margin-top:10px;padding:9px 11px;border:1px solid #ffd34d88;border-radius:10px;background:#ffd34d18}.lgf small{display:block;font-size:12px;opacity:.8}"+s[k:]
 # ---- v217 고급 뽑기: 신화 2 → 2.5%, 안준서 4 → 4.3%, 김지욱 8 → 8.2%, 늘린 만큼 일반급 이하에서 뺌. 전설급부터 위는 v212 값으로 되돌림 ----
 r("고급 뽑기: 김지욱 8%·안준서 4%·신화 2%·","고급 뽑기: 김지욱 8.2%·안준서 4.3%·신화 2.5%·")
 r("전설 0.34%·종결 0.06%·레전드종결 0.0007%","전설 0.5%·종결 0.069%·레전드종결 0.001%")
@@ -431,8 +449,8 @@ k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+open('v218.css',enco
 r("zwd=z=>z==DZ?1000:","zwd=z=>z==DZ?(dgBig()?2000:1000):");r("const zH=z=>z==DZ||z<0?LH:FH;","const zH=z=>z==DZ?(dgBig()?2000:LH):z<0?LH:FH;")
 r("Math.min(DG?985:FH-15,P.y))","Math.min(DG?(DG.big?1985:985):FH-15,P.y))")
 r("if(DG)P.x=Math.max(DX+20,Math.min(DX+980,P.x));","if(DG){if(DG.big)dgbP();else P.x=Math.max(DX+20,Math.min(DX+980,P.x))}")
-r("m.kb.t-=dt;if(m.dg){","m.kb.t-=dt;if(m.dg&&!m.rm){")
-r("ag=m.dg?2000:","ag=m.dg?(m.rm&&m.hp>=m.mhp?460:2000):")
+r("m.kb.t-=dt;if(m.dg){","m.kb.t-=dt;if(m.dg&&!m.hd){")
+r("ag=m.dg?2000:","ag=m.dg?(m.hd?4000:2000):")
 r("if(z>=0&&z<NZ)obsPush(m,z,m.r*.6)}","if(z>=0&&z<NZ)obsPush(m,z,m.r*.6);if(m.dg&&DG&&DG.big)dgbM(m)}")
 r("cam.x=DG?(w>=1000?DX+500-w/2:Math.max(DX,Math.min(DX+1000-w,P.x-w/2)))","cam.x=DG?(w>=dgW()?DX+dgW()/2-w/2:Math.max(DX,Math.min(DX+dgW()-w,P.x-w/2)))")
 r("cam.y=DG&&h>=1000?500-h/2:Math.max(DG?0:-TOPB,Math.min((DG?1000:FH)-h,P.y-h/2))","cam.y=DG&&h>=dgW()?dgW()/2-h/2:Math.max(DG?0:-TOPB,Math.min((DG?dgW():FH)-h,P.y-h/2))")
@@ -443,32 +461,38 @@ s,_n=re.subn(r"hi=DG\?DX\+980:",lambda m:"hi=DG?DX+dgW()-20:",s);assert _n==2,_n
 s,_n=re.subn(r"DG\|\|pz\(\)<0\?980:",lambda m:"DG?dgW()-20:pz()<0?980:",s);assert _n==2,_n
 r("(DG.ph=='b'?'🏰 '+ROM[DG.st-1]+'단계 '+DS","DG.big?dgbHud()+(DG.pt?' · 👥'+DG.pt.mem.length+'명':''):(DG.ph=='b'?'🏰 '+ROM[DG.st-1]+'단계 '+DS")
 r("yy+=16}}}\ncx.restore();","yy+=16}}if(DG.big&&!(D3S>0))dgbMap2()}\ncx.restore();")
-r("DG={st:1,t:0,ph:'b',bt:3,rx:P.x,ry:P.y,pt:pt||null};","DG={st:1,t:0,ph:'b',bt:2,rx:P.x,ry:P.y,pt:pt||null,big:1,fl:0,sl:[0,0],nd:1};")
+r("DG={st:1,t:0,ph:'b',bt:3,rx:P.x,ry:P.y,pt:pt||null};","DG={st:1,t:0,ph:'b',bt:2,rx:P.x,ry:P.y,pt:pt||null,big:1,fl:0,tot:0,q:0};")
 r("PTY.dq=[];P.x=DX+200;P.y=500;P.hp=MHP();","PTY.dq=[];dgbHome();P.hp=MHP();")
 r("m.d.sp=U13[n].sp[1];Ms.push(m);","m.d.sp=U13[n].sp[1];if(DG.big){m.x=DX+500;m.y=400}Ms.push(m);")
 r("cnt=10;for(let i=0;i<cnt;i++)","cnt=DG.big?0:10;for(let i=0;i<cnt;i++)")
 r("log('던전 몬스터 '+cnt+'마리와 '+S.n+' 등장! 보스를 쓰러뜨리면 클리어','#c9f')","log(S.n+' 등장! 쓰러뜨리면 클리어','#c9f')")
+r("}else if(ds>m.r+20){m.x+=ex/ds*sp*dt","}else if(m.rg)dgbRg(m,ex,ey,ds,sp,dt);else if(ds>m.r+20){m.x+=ex/ds*sp*dt")
+s=s.replace("if(DG.ph=='f')hzUpd(dt);","if(DG.ph=='f'||DG.ph=='x')hzUpd(dt);")
+r("(m.boss&&!m.dg?5:1)*2/* v85: 강화석 2배 */","(m.boss&&!m.dg?5:1)*2/* v85: 강화석 2배 */*(m.rk||1)")
+r("(m.enr?1:0)|(m.dsh?2:0)","(m.enr?1:0)|(m.dsh?2:0)|(m.rg?4:0)|(m.wu>0?8:0)")
+r("DG.ph='b';DG.bt=5;","DG.ph='b';DG.bt=DG.big?3:5;")
 r("if(DG.tw)return twUpd(dt);","if(DG.tw)return twUpd(dt);if(DG.big)dgbTick(dt);")
-r("if(DG.bt<=0)dgSpawn(DG.st);return}","if(DG.bt<=0)(DG.big?dgFloor:dgSpawn)(DG.st);return}if(DG.ph=='x')return dgExp();")
+r("if(DG.bt<=0)dgSpawn(DG.st);return}","if(DG.bt<=0)(DG.big?dgFloor:dgSpawn)(DG.st);return}if(DG.ph=='x')return dgExp(dt);")
 r("function ptSpec(dt){","function ptSpec(dt){if(dgBig())return;")
-r("ph:DG.ph,t:Math.round(DG.t),","ph:DG.ph,b:DG.big?[DG.fl,DG.nd,DG.sl[0],DG.sl[1]]:0,t:Math.round(DG.t),")
+r("ph:DG.ph,t:Math.round(DG.t),","ph:DG.ph,b:DG.big?[DG.fl,DG.tot,DG.q]:0,t:Math.round(DG.t),")
 r("DG.st=d.st;DG.ph=d.ph;DG.t=d.t;DG.bt=d.bt;","const was=DG.ph;DG.st=d.st;DG.ph=d.ph;DG.t=d.t;DG.bt=d.bt;dgbSync(d,was);")
 r("['dmg','heal','hl','shd','dd','tm'].includes(d.k)","['dmg','heal','hl','shd','dd','tm','rv','al'].includes(d.k)")
 r("if(d.k=='tm')return tmNet(d,e.peer);","if(d.k=='tm')return tmNet(d,e.peer);if(dgbNet(d,e.peer))return;")
 r("big={s:'👻 쓰러졌습니다 · 파티원을 관전합니다'","big={s:'👻 쓰러졌어요 · 친구가 구해 줄 수 있어요'");r("쓰러졌습니다. 남은 파티원이 모두 쓰러지기 전까지 관전합니다","쓰러졌어요. 친구가 옆에 3초 있으면 다시 일어나요")
 r("(P.dead?' · 👻 관전 중':'')","(P.dead?' · 👻 쓰러짐':'')")
-r("공격과 회복이 파티 전체에 공유돼요. 쓰러지면 남은 파티원을 관전해요.","둘 이상이면 봉인의 방 두 곳을 풀어야 보스방이 열려요. 쓰러진 친구 옆에 3초 있으면 일으켜요.")
-r("'한 단계를 깰 때마다 골드와 강화석을 받아요.'","'봉인의 방 몬스터를 모두 잡으면 보스방이 열려요. 혼자는 1곳, 둘 이상은 2곳이에요. 쓰러진 친구 옆에 3초 있으면 일으켜요.','한 단계를 깰 때마다 골드와 강화석을 받아요.'")
+r("공격과 회복이 파티 전체에 공유돼요. 쓰러지면 남은 파티원을 관전해요.","몬스터 떼를 모두 잡으면 보스가 나와요. 쓰러진 친구 옆에 3초 있으면 일으켜요.")
+r("'한 단계를 깰 때마다 골드와 강화석을 받아요.'","'몬스터 떼를 모두 잡으면 보스가 나오고, 보스를 잡으면 다음 단계로 넘어가요. 쓰러진 친구 옆에 3초 있으면 일으켜요.','한 단계를 깰 때마다 골드와 강화석을 받아요.'")
 # ---- 업데이트 내역은 시작화면에서만 ----
 i=s.index("const ntKey=()=>");j=s.index("/* ===== v157: 전체화면 안내창",i);s=s[:i]+"function noticeShow(next){next&&next()}/* v219: 접속할 때 공지를 띄우지 않음 */\n"+s[j:]
 i=s.index("function upHist(){");j=s.index("let bsel=null;",i);s=s[:i]+s[j:]
 r("+ctlUI()+upHist()+admUI()","+ctlUI()+admUI()")
-r("""<small>펫 미니게임</small></button></div></div></div></div>""","""<small>펫 미니게임</small></button></div></div></div></div><button id="upb" type="button" style="display:none"></button>""")
+r("""window.tfQ=0" class="lgo">모험 시작</button></div></div></div></div>""","""window.tfQ=0" class="lgo">모험 시작</button></div></div></div></div><button id="upb" type="button" style="display:none"></button>""")
 k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+"""
 #upb{position:relative;z-index:1;align-items:center;justify-content:center;gap:8px;max-width:min(92vw,420px);min-height:44px;margin:0;padding:6px 12px;border:0;background:none;color:#e6e9f2;font-size:14px;line-height:1.3;text-shadow:0 1px 3px #000,0 0 8px #000;cursor:pointer}#upb b{color:#f0cd84;white-space:nowrap}#upb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#upb i{font-style:normal;font-size:18px;opacity:.8}#upb svg{flex:none;color:#f0cd84}#upb:focus-visible{outline:2px solid #f0cd84}
 .upw h2{margin-bottom:10px}.upw .uph{width:100%;min-height:44px;border:0;color:#fff;font-size:14px;text-align:left}.upw .upl{padding:4px 4px 10px}.upw .upt{margin:10px 0 4px;font-size:15px}.upi{display:flex;gap:8px;padding:5px 0;text-align:left}.upi>span{flex:none;width:22px;text-align:center;font-size:17px;line-height:1.3}.upi p{margin:0;word-break:keep-all}.upi b{display:block;font-size:14px;line-height:1.4}.upi small{display:block;font-size:13px;line-height:1.5}.upc{position:sticky;bottom:-14px;margin:10px -14px -14px;padding:10px 14px 14px;background:#141022}.upc button{width:100%;min-height:46px}
 @media(orientation:landscape) and (max-height:570px){#upb{position:absolute;bottom:calc(30px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%)}}
 """+s[k:]
+r("</b></p>'+ttEff(k)+'<div style=\"background:#0008","</b></p><p style=\"margin:4px 0\">효과: <b style=\"color:#99a\">???</b> <small>(얻으면 공개돼요)</small></p><div style=\"background:#0008")
 # ---- 3D 코드 넣기 ----
 g=(open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
