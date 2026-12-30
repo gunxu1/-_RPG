@@ -1,8 +1,8 @@
 /* ===== v217: 피드백 반영 — 고급 뽑기 천장 · 강화 실패 보정 · 던전 예상과 최고 기록 · 전투력 · 끝까지 이어지는 다음 할 일 · 돌아온 분 안내 ===== */
 /* 확정 뽑기 (v220): 정해진 횟수 안에 전설급 이상이 없으면 그 번째는 전설급 이상 확정. 고급 300번(P.pg)·일반 2000번(P.pgn), 드는 골드는 거의 같음. 눈송이·무료 뽑기도 같이 셈
-   확정 때 등급 비율은 그 뽑기권의 원래 전설급:종결급:레전드종결급 비율 그대로 */
+   확정 때 등급 확률은 pgW */
 const PITY=300,PITN=2000,pgT=pr=>pr?PITY-ttV('pit'):PITN,pgN=pr=>Math.max(0,Math.min((pr?PITY:PITN)-1,(pr?P.pg:P.pgn)|0));
-const pgW=pr=>(pr?GPP:GP).slice(7);function pgG(pr){const w=pgW(pr);let r=rint(w[0]+w[1]+w[2]);return r<w[0]?7:r<w[0]+w[1]?8:9}
+const pgW=()=>[75,24,1];/* 확정 때 확률(%): 전설급 75 · 종결급 24 · 레전드종결급 1 (일반·고급 같음, 평소 뽑기 확률은 그대로) */function pgG(pr){const w=pgW(pr);let r=rint(w[0]+w[1]+w[2]);return r<w[0]?7:r<w[0]+w[1]?8:9}
 function pgRoll(n,pr){let c=pgN(pr),hit=0;const T=pgT(pr);const it=[];for(let i=0;i<n;i++){let q=roll(pr);if(q.g>=7)c=0;else if(++c>=T){q=mk(q.t,pgG(pr),q.b,q.l);c=0;hit=q.g}it.push(q)}return{it,c,hit}}
 function pgSay(g){const t=setInterval(()=>{if(pulling)return;clearInterval(t);toast('👑 확정 뽑기! '+G[g]+' 장비를 받았어요',GC[g]);log('👑 확정 뽑기: '+G[g],GC[g])},300)}
 function pgBar(pr){const T=pgT(pr),n=Math.min(pgN(pr),T-1),w=pgW(pr),a=w[0]+w[1]+w[2];return'<div class=pgb><div><span>👑 전설급 이상 확정까지</span><b>'+(T-n).toLocaleString()+'번</b></div><i><u style="width:'+(n/T*100).toFixed(1)+'%"></u></i><div class=pgo><small>확정 때 나오는 확률</small>'+[2,1,0].map(k=>'<span style="color:'+GC[7+k]+'">'+G[7+k]+' <b>'+(w[k]/a*100).toFixed(2)+'%</b></span>').join('')+'</div><small>'+T.toLocaleString()+'번 안에 전설급 이상이 안 나오면 '+T.toLocaleString()+'번째는 전설급 이상 확정이에요. 전설급 이상이 나오면 다시 세요. 검, 도끼, 망치, 갑옷, 투구, 신발은 같은 확률로 나와요</small></div>'}
