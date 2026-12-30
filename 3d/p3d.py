@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=220');r('var MY=194','var MY=220')
+r('JGV=194','JGV=221');r('var MY=194','var MY=221')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -216,6 +216,19 @@ r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):c
 # ---- 업데이트 내역 ----
 r("const NOTICE=NOTES[0],","const ")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-30',until:'2026-12-31',v:'v221',lab:'',t:'⚔️ 직업마다 다른 무기',pages:[
+ {h:'⚔️ 직업 무기',items:[
+  ['🗡️','무기가 직업에 맞게 바뀌어요','전사는 대검, 성직자는 십자가 지팡이, 마법사는 마술봉, 궁수는 활, 시간술사는 시계 지팡이, 운명술사는 카드 부채를 들어요. 등급마다 모양도 모두 달라요'],
+  ['💥','공격 모션','직업마다 세 가지씩, 모두 다른 동작으로 때려요. 1인칭과 소리도 직업마다 달라요. 모션은 3D 화면에서 나와요'],
+  ['🌌','레전드종결급','거대한 무기 환영도 직업 무기로 나와요']]},
+ {h:'🎒 가지고 있던 무기',items:[
+  ['✅','등급과 강화는 그대로','검, 도끼, 망치가 모두 내 직업 무기로 바뀌어요. 등급, 능력치, 강화 단계는 그대로예요'],
+  ['⬆️','가장 좋은 무기로','처음 한 번, 가방에 등급이 더 높고 더 강한 무기가 있으면 바꿔 들어요. 쓰던 무기는 가방에 있어요'],
+  ['🔄','직업 변경과 거래','직업을 바꾸거나 거래로 무기를 받아도 내 직업 무기로 바뀌어요']]},
+ {h:'⚖️ 공격 방식',items:[
+  ['🎯','사거리와 범위','모든 직업의 기본 공격이 사거리 95, 주변 전체 공격이에요'],
+  ['⏱️','공격 속도','대검 0.6초, 십자가 지팡이 0.55초, 시계 지팡이 0.5초, 마술봉 0.45초, 활 0.4초, 카드 부채 0.35초예요. 빠를수록 한 방은 가벼워서 초당 피해는 모두 같아요'],
+  ['👍','약해진 무기는 없어요','초당 피해는 검과 도끼보다 0.2%, 망치보다 6% 높아요']]}]},
 {day:'2026-12-30',until:'2026-12-31',v:'v220',lab:'',t:'👑 확정 뽑기 확률 공개',pages:[
  {h:'👑 확정 뽑기',items:[
   ['🎫','일반 뽑기에도 확정','일반 뽑기 2,000번 안에 전설급 이상이 안 나오면 2,000번째는 전설급 이상 확정이에요. 무료 뽑기도 같이 세요'],
@@ -494,7 +507,7 @@ k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+"""
 """+s[k:]
 r("</b></p>'+ttEff(k)+'<div style=\"background:#0008","</b></p><p style=\"margin:4px 0\">효과: <b style=\"color:#99a\">???</b> <small>(얻으면 공개돼요)</small></p><div style=\"background:#0008")
 # ---- 3D 코드 넣기 ----
-g=(open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
+g=(open('v221.js',encoding='utf-8').read().replace('@@WPA@@','data:image/webp;base64,'+base64.b64encode(open('wpa.webp','rb').read()).decode())+'\n'+open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
 s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset,twIn,twUp,twTab});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
@@ -503,4 +516,45 @@ eng=open(B+'d3.min.js',encoding='utf-8').read().replace('</script','<\\/script')
 pk=base64.b64encode(open(B+'pack.gz','rb').read()).decode()
 k=s.index('<canvas id="c3">')
 s=s[:k]+'<script type="text/plain" id="d3pack">'+pk+'</script>\n<script>/* three.js (MIT) + 3D 엔진 */\n'+eng+'\nwindow.D3=D3;</script>\n'+s[k:]
+# ---- v221 직업 무기 ----
+r("const nm=i=>G[i.g]+' '+i.t+(","const nm=i=>G[i.g]+' '+wT(i.t)+(")
+r("const s=WS[P.w.t];P.acd=s.cd;","const s=wS();P.acd=s.cd;")
+r("const w=WS[P.w?P.w.t:'검']||WS.검;let x=w.m/w.cd;","const w=wS();let x=w.m/w.cd;")
+r("function atkFx(g,t){d3Swing(g,t);if(D3S===2)return;","function atkFx(g,t){d3Swing(g,t);if(D3S===2)return;t='검';")
+r("const w=t==='망치'?['whm',.8,0]:t==='도끼'?['wax',.75,0]:['wsw',.6,20],r=[1,.94,1.05][D3SN];if(D3S===2)D3.swing(t,D3SN,t==='망치'?.8:t==='도끼'?.52:.29,g);","const w=wK(t),n=D3SN;if(D3S===2)D3.swing(w,D3SN,wS().cd*.93,g);")
+r("setTimeout(()=>sfxP(w[0],w[1],r,.08),Math.max(0,wu-20));","setTimeout(()=>wSnd(w,n),Math.max(0,wu-20));")
+r("g,w:t,n:D3SN,dl:","g,w,n:D3SN,dl:")
+r("hv:P.w&&P.w.t==='망치',","hv:P.cls==='warrior'||D3SN===2&&(P.cls==='priest'||P.cls==='time'),")
+r("for(const t of['검','도끼','망치','갑옷','투구','신발'])for(let g=0;g<G.length;g++)L.push([t,g]);","for(const t of['갑옷','투구','신발'])for(let g=0;g<G.length;g++)L.push([t,g]);")
+r("function icon(t,g){const k=t+g;if(!IC[k]){","function icon(t,g,cl){const wk=wK(t,cl),k=(wk||t)+g;if(!IC[k]&&wk&&WPOK)return IC[k]=wIcon(wk,g);if(!IC[k]){")
+r("function wp(c,t,g,s,en){en=en||0;const g0=g;g=VG(g);","function wp(c,t,g,s,en,cl){en=en||0;const g0=g,wk=WPOK?wK(t,cl):'';g=VG(g);")
+r("c.fillStyle=a;\nif(t=='검'){c.fillRect(-2,-2,4,18);","c.fillStyle=a;\nif(wk){if(g0>=6)c.shadowBlur=0;c.imageSmoothingQuality='high';wpSpr(c,wk,g0,-37,wk==='활'&&cl!==undefined?-37:-58,74);c.shadowBlur=0}\nelse if(t=='검'){c.fillRect(-2,-2,4,18);")
+r("if(g>=2){c.fillStyle='#fff';c.beginPath();c.arc(0,t=='갑옷'?-16:-9","if(g>=2&&!wk){c.fillStyle='#fff';c.beginPath();c.arc(0,t=='갑옷'?-16:-9")
+r("if(WPN);else if(g0==6)mythFront(c)","if(WPN||wk);else if(g0==6)mythFront(c)")
+r("wp(cx,e.w.t,e.w.g,.85,e.w.e);cx.restore()};","wp(cx,e.w.t,e.w.g,.85,e.w.e,an.cls||'');cx.restore()};")
+r("function cnSp(t,g){return cnMk('i'+t+g,","function cnSp(t,g){return cnMk('i'+wK(t)+t+g,")
+r("cnOY={검:22,도끼:20,망치:16,","cnOY={검:21,도끼:21,망치:21,");r("cnWD={검:64,도끼:84,망치:62,","cnWD={검:64,도끼:64,망치:64,")
+r("const types=['검','도끼','망치','갑옷','투구','신발'],tot","await wpaLoad();const types=['검','갑옷','투구','신발'],tot")
+r("'<div>'+(t&&g>=0?'<img src=\"'+icon(t,g)+'\">","'<div>'+(t&&g>=0?'<img src=\"'+icon(t,g,x.c||'')+'\">")
+r("'+G[g]+' '+t+'</b>","'+G[g]+' '+wT(t,x.c||'')+'</b>")
+r("'+G[w.g]+' '+w.t+'</b>","'+G[w.g]+' '+wT(w.t,x.c||'')+'</b>")
+r("'+G[o.g]+' '+o.t+' +'+o.e+'","'+G[o.g]+' '+wT(o.t,o.c||'')+' +'+o.e+'")
+r("P.fr.best={w:G[i.g]+' '+i.t,","P.fr.best={w:G[i.g]+' '+wT(i.t),");r("w=G[a.g]+' '+F.it.t;","w=G[a.g]+' '+wT(F.it.t);");r("bn=G[a.g]+' '+F.it.t;","bn=G[a.g]+' '+wT(F.it.t);")
+r("'</small><small>'+it.t+(it.e?","'</small><small>'+wT(it.t)+(it.e?");r("'+G[it.g]+' '+it.t+'</b><small>'","'+G[it.g]+' '+wT(it.t)+'</b><small>'")
+r("더 좋은 '+i.t+' 끼기","더 좋은 '+wT(i.t)+' 끼기")
+r("검·도끼·망치·갑옷·투구·신발 중 하나가 무작위로 나와요","내 직업 무기·갑옷·투구·신발 중 하나가 무작위로 나와요")
+r("검, 도끼, 망치, 갑옷, 투구, 신발은 같은 확률로 나와요","종류는 무기 50%, 갑옷·투구·신발 각각 약 16.7%로 나와요")
+r("TO.indexOf(P.inv[a].t)-TO.indexOf(P.inv[b].t)","bTO(P.inv[a].t)-bTO(P.inv[b].t)",2);r("function bsort(){const TO=['검','도끼','망치','갑옷','투구','신발'],","function bsort(){const TO=['검','갑옷','투구','신발'],bTO=t=>isWp(t)?0:TO.indexOf(t),")
+# 관리자 도구: 무기는 한 종류로
+r("function admTools(){const ty=['검','도끼','망치','갑옷','투구','신발'];","function admTools(){const ty=['검','갑옷','투구','신발'];")
+r("ty.map(t=>'<option>'+t+'</option>')","ty.map(t=>'<option value=\"'+t+'\">'+(isWp(t)?'무기':t)+'</option>')")
+r("ts=t=='*'?['검','도끼','망치','갑옷','투구','신발']:[t]","ts=t=='*'?['검','갑옷','투구','신발']:[t]")
+r("['검','도끼','망치','갑옷','투구','신발'].map(t=>'<option>'+t+'</option>')","['검','갑옷','투구','신발'].map(t=>'<option value=\"'+t+'\">'+(isWp(t)?'무기':t)+'</option>')")
+r("ts=it.t==='*'?TS:TS.includes","ts=it.t==='*'?TS.filter(t=>t!=='도끼'&&t!=='망치'):TS.includes")
+r("${PT.map(t=>`<label","${PT.filter(t=>t!=='도끼'&&t!=='망치').map(t=>`<label");r('value="${t}"> ${t}</label>','value="${t}"> ${isWp(t)?\'무기\':t}</label>')
+r("${PT.map(t=>`<option>${t}</option>`)","${PT.filter(t=>t!=='도끼'&&t!=='망치').map(t=>`<option value=\"${t}\">${isWp(t)?'무기':t}</option>`)")
+r("(!ts.length||ts.includes(it.t))","(!ts.length||ts.includes(it.t)||isWp(it.t)&&ts.some(isWp))")
+s=s.replace("6부위 전부","4부위 전부").replace("'6부위':t)","'4부위':wT(t))").replace("'6부위':d.it.t)","'4부위':isWp(d.it.t)?'무기':d.it.t)").replace("'6부위':it.t)","'4부위':wT(it.t))").replace("'6부위':o.it.t)","'4부위':wT(o.it.t))")
+r("else{mig();mig3()}","else{mig();mig3()}")
+r("function mythBack(c){","setInterval(()=>{if(started&&P&&!P.wcv&&!CIN)wBest()},500);\nfunction mythBack(c){")
 open('new3d.html','w',encoding='utf-8').write(s);print(len(s.encode())>>10,'KB')

@@ -1,5 +1,5 @@
 /* 뽑기 연출용 장비: 직접 만든 모양 + 그려 만든 금속 반사. 등급마다 모양·재질이 다름 */
-import {T,V3} from './core.js';import {tex} from './rooms.js';
+import {T,V3} from './core.js';import {tex} from './rooms.js';import {wk,isW,wrel} from './wpn.js';
 const PI=Math.PI,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 /* 금속 반사 그림: 위 하늘빛, 가운데 어두운 지평선, 아래 반사광, 둥근 조명 두 개 */
 const cap=(st,lit,o={})=>tex(256,256,(x,w)=>{const g=x.createLinearGradient(0,0,w*.12,w);st.forEach(([p,c])=>g.addColorStop(p,c));x.fillStyle=g;x.fillRect(0,0,w,w);if(o.iri){for(let i=0;i<7;i++){const a=i/7*6.283,q=x.createRadialGradient(w/2+Math.cos(a)*92,w/2+Math.sin(a)*92,4,w/2+Math.cos(a)*92,w/2+Math.sin(a)*92,96);q.addColorStop(0,['rgba(255,80,150,.95)','rgba(255,160,50,.9)','rgba(250,235,80,.8)','rgba(60,240,160,.9)','rgba(40,180,255,.95)','rgba(100,90,255,.95)','rgba(225,80,255,.95)'][i]);q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(0,0,w,w)}}
@@ -17,7 +17,7 @@ function plate(pts,d,b=.03,cur=1){const s=new T.Shape();if(cur){s.moveTo(...pts[
 const lathe=(p,n=28)=>new T.LatheGeometry(p.map(q=>new T.Vector2(q[0],q[1])),n);
 const gemG=()=>new T.OctahedronGeometry(1,1);
 /* 깃 하나 (장식용) */const plume=(l,w)=>plate([[0,0],[w*1.1,l*.35,w*.62,l*.8],[w*.4,l*.95,0,l],[-w*.7,l*.7,-w*.5,l*.3],[-w*.3,l*.08,0,0]],.035,.018);
-export function relic(t,g,MT=mats(g)){if(!MT.edgeS){MT.edgeS=MT.edge.clone();MT.edgeS.flatShading=false}const o=new T.Group(),b=new T.Group();o.add(b);const add=(G,m,x=0,y=0,z=0,s=1,r)=>{const q=new T.Mesh(G,MT[m]);q.position.set(x,y,z);Array.isArray(s)?q.scale.set(...s):q.scale.setScalar(s);r&&q.rotation.set(...r);q.castShadow=true;b.add(q);return q};
+export function relic(t,g,MT){if(isW(t))return wrel(wk(t),g);MT=MT||mats(g);if(!MT.edgeS){MT.edgeS=MT.edge.clone();MT.edgeS.flatShading=false}const o=new T.Group(),b=new T.Group();o.add(b);const add=(G,m,x=0,y=0,z=0,s=1,r)=>{const q=new T.Mesh(G,MT[m]);q.position.set(x,y,z);Array.isArray(s)?q.scale.set(...s):q.scale.setScalar(s);r&&q.rotation.set(...r);q.castShadow=true;b.add(q);return q};
  const both=f=>{for(const s of[-1,1])f(s)};let grip=0;
  const handle=(y0,y1,r)=>{const n=9,h=(y1-y0)/n;add(new T.CylinderGeometry(r*.86,r*.86,y1-y0,14),'dark',0,(y0+y1)/2);for(let i=0;i<n;i++)add(new T.TorusGeometry(r*.9,r*.2,6,16),i%2?'gold':'dark',0,y0+h*(i+.5),0,1,[PI/2+.22,0,0])};
  if(t==='검'){grip=-1.52;handle(-1.92,-1.08,.085);

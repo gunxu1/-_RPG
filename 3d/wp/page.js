@@ -1,0 +1,7 @@
+import {T} from '../src/core.js';import {build} from './wp.js';
+const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.outputColorSpace=T.SRGBColorSpace;R.toneMapping=T.NoToneMapping;
+const gt=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(.35,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c)})();
+window.shot=(cls,g,W,H,o={})=>{R.setPixelRatio(1);R.setSize(W,H);const s=new T.Scene(),w=build(cls,g),c=new T.PerspectiveCamera(24,W/H,.1,60),p=new T.Group();p.add(w);p.rotation.set(o.rx||.0,o.ry==null?.38:o.ry,o.rz||0);s.add(p);p.updateMatrixWorld(true);
+ const b=new T.Box3().setFromObject(p),m=b.getCenter(new T.Vector3()),z=b.getSize(new T.Vector3()),t=Math.tan(12*Math.PI/180),d=Math.max(z.y*.53/t,z.x*.54/t/(W/H),o.min||0);c.position.set(m.x,m.y+.25,d+z.z/2);c.lookAt(m.x,m.y,0);
+ for(const[x,y,r,a]of o.ng?[]:w.userData.glow){const q=new T.Sprite(new T.SpriteMaterial({map:gt,color:w.userData.ac,transparent:true,opacity:a*.6,depthWrite:false,blending:T.NormalBlending}));q.position.set(x,y,-1.2);q.scale.setScalar(r*2.5);q.renderOrder=-1;p.add(q)}
+ R.setClearColor(0,0);R.render(s,c);let n=0;w.traverse(q=>{if(q.isMesh&&!(q.material.side===1))n+=(q.geometry.index?q.geometry.index.count:q.geometry.attributes.position.count)/3});window.tri=n;return R.domElement.toDataURL('image/png')};window.ready=1;
