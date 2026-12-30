@@ -7,7 +7,7 @@ def r(o,n,c=1):
     s=s.replace(o,n)
 B='../b3/'
 # ---- 버전 (테스트 전용) ----
-r('JGV=194','JGV=221');r('var MY=194','var MY=221')
+r('JGV=194','JGV=222');r('var MY=194','var MY=222')
 # ---- 캔버스 ----
 r('<canvas id="c"></canvas>','<canvas id="c3"></canvas><canvas id="c"></canvas>')
 r('canvas{display:block;width:100%;height:100%}','canvas{display:block;width:100%;height:100%}#c3{position:fixed;left:0;top:0;display:none;pointer-events:none}#c{position:relative}')
@@ -216,6 +216,17 @@ r("cnALoad(top);setTimeout","D3S===2?(cnALoad('3'+top),top==9&&cnALoad('39b')):c
 # ---- 업데이트 내역 ----
 r("const NOTICE=NOTES[0],","const ")
 r("const NOTES=[\n","""const NOTES=[
+{day:'2026-12-30',until:'2026-12-31',v:'v222',lab:'',t:'🎯 직업마다 다른 공격 방식',pages:[
+ {h:'🎯 기본 공격',items:[
+  ['🏹','궁수: 원거리','거리 230까지 화살이 날아가며 지나는 적을 모두 뚫어요. 세 번째는 세 발을 부채꼴로 쏴요'],
+  ['⭐','마법사: 투척','거리 200까지 별을 던지고, 떨어진 자리에서 터져 주변 적이 맞아요. 세 번째는 더 크게 터져요'],
+  ['🃏','운명술사: 카드 던지기','거리 170까지 카드를 부채꼴로 던져요. 세 번째는 사방으로 뿌려요'],
+  ['✝️','성직자: 빛의 십자가','거리 150까지, 적이 있는 자리에 십자가가 떨어져 주변 적이 맞아요'],
+  ['🗡️','전사: 큰 베기','앞쪽을 거리 130까지 넓게 베고, 두 번째는 한 바퀴를 베어요'],
+  ['🕰️','시간술사: 시계 파동','내 주변 거리 130 안의 적이 모두 맞아요']]},
+ {h:'💥 피해',items:[
+  ['⏱️','닿는 순간에','화살, 별, 카드, 십자가는 적에게 닿는 순간에 피해가 들어가요'],
+  ['👍','그대로인 것','한 방 피해와 공격 속도는 그대로예요. 거리 95 안의 적은 어느 직업이든 전처럼 모두 맞아요']]}]},
 {day:'2026-12-30',until:'2026-12-31',v:'v221',lab:'',t:'⚔️ 직업마다 다른 무기',pages:[
  {h:'⚔️ 직업 무기',items:[
   ['🗡️','무기가 직업에 맞게 바뀌어요','전사는 대검, 성직자는 십자가 지팡이, 마법사는 마술봉, 궁수는 활, 시간술사는 시계 지팡이, 운명술사는 카드 부채를 들어요. 등급마다 모양도 모두 달라요'],
@@ -226,7 +237,6 @@ r("const NOTES=[\n","""const NOTES=[
   ['⬆️','가장 좋은 무기로','처음 한 번, 가방에 등급이 더 높고 더 강한 무기가 있으면 바꿔 들어요. 쓰던 무기는 가방에 있어요'],
   ['🔄','직업 변경과 거래','직업을 바꾸거나 거래로 무기를 받아도 내 직업 무기로 바뀌어요']]},
  {h:'⚖️ 공격 방식',items:[
-  ['🎯','사거리와 범위','모든 직업의 기본 공격이 사거리 95, 주변 전체 공격이에요'],
   ['⏱️','공격 속도','대검 0.6초, 십자가 지팡이 0.55초, 시계 지팡이 0.5초, 마술봉 0.45초, 활 0.4초, 카드 부채 0.35초예요. 빠를수록 한 방은 가벼워서 초당 피해는 모두 같아요'],
   ['👍','약해진 무기는 없어요','초당 피해는 검과 도끼보다 0.2%, 망치보다 6% 높아요']]}]},
 {day:'2026-12-30',until:'2026-12-31',v:'v220',lab:'',t:'👑 확정 뽑기 확률 공개',pages:[
@@ -507,7 +517,7 @@ k=s.index('</style>',s.index('#c3{position:fixed'));s=s[:k]+"""
 """+s[k:]
 r("</b></p>'+ttEff(k)+'<div style=\"background:#0008","</b></p><p style=\"margin:4px 0\">효과: <b style=\"color:#99a\">???</b> <small>(얻으면 공개돼요)</small></p><div style=\"background:#0008")
 # ---- 3D 코드 넣기 ----
-g=(open('v221.js',encoding='utf-8').read().replace('@@WPA@@','data:image/webp;base64,'+base64.b64encode(open('wpa.webp','rb').read()).decode())+'\n'+open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
+g=(open('v222.js',encoding='utf-8').read()+'\n'+open('v221.js',encoding='utf-8').read().replace('@@WPA@@','data:image/webp;base64,'+base64.b64encode(open('wpa.webp','rb').read()).decode())+'\n'+open('v217.js',encoding='utf-8').read()+'\n'+open('v218.js',encoding='utf-8').read()+'\n'+open('v219.js',encoding='utf-8').read()+'\n'+open('d3glue.js',encoding='utf-8').read().replace('@@PV3@@',PV(3)).replace('@@PV2@@',PV(2))+'\n'+open('tfcore.js',encoding='utf-8').read()+'\n'+open('nv.js',encoding='utf-8').read()+'\n'+open('tfui.js',encoding='utf-8').read()+'\n'+open('tfplus.js',encoding='utf-8').read()+'\n'+open('tfmp.js',encoding='utf-8').read().replace('@@V@@',re.search(r'JGV=(\d+)',s).group(1))+'\n').replace("const SFB={};","const SFD="+open(B+'snd.json').read()+";\nconst SFB={};")
 r('/*JGEND*/',lambda:0) if 0 else None
 s=s.replace('/*JGEND*/',"addEventListener;\nObject.assign(window,{jSet,jRd,jRst,jOp,mnTog,mnWin,tfOpen,tfTit,d3Sens,d3View,d3Far,d3Set,d3Qset,twIn,twUp,twTab});\n/*JGEND*/",1)
 k=s.index('function mythBack(c){');k=s.rindex('\n',0,k)+1
@@ -518,12 +528,16 @@ k=s.index('<canvas id="c3">')
 s=s[:k]+'<script type="text/plain" id="d3pack">'+pk+'</script>\n<script>/* three.js (MIT) + 3D 엔진 */\n'+eng+'\nwindow.D3=D3;</script>\n'+s[k:]
 # ---- v221 직업 무기 ----
 r("const nm=i=>G[i.g]+' '+i.t+(","const nm=i=>G[i.g]+' '+wT(i.t)+(")
-r("const s=WS[P.w.t];P.acd=s.cd;","const s=wS();P.acd=s.cd;")
+r("const s=WS[P.w.t];P.acd=s.cd;let n=null,nd=170;","const s=wS(),R=wFar();P.acd=s.cd;let n=null,nd=Math.max(170,R+40),ht=null;")
+r("if(D3FP()&&d<s.rg+m.r&&","const d0=d;if(D3FP()&&d<Math.min(230,R+m.r)&&")
+r("if(d<nd){nd=d;n=m}}\nif(n){","if(d<nd){nd=d;n=m;ht=d0<Math.min(WFR+(m.boss?m.r:0),R+m.r)?m:null}}\nif(n){")
+r("atkFx(P.w.g,P.w.t);P.sw=.2;\nfor(const m of Ms){if(!canHit(m))continue;const dx=m.x-P.x,dy=m.y-P.y,d=Math.hypot(dx,dy);if(d<s.rg+m.r&&(s.aoe||(dx*P.fx+dy*P.fy)/(d||1)>.1))hitM(m,s.m)}}","WTG=ht;atkFx(P.w.g,P.w.t);P.sw=.2;wHit(ht)}")
+r("if(keys[' ']||hold)doAtk();","wAq(dt);if(keys[' ']||hold)doAtk();")
 r("const w=WS[P.w?P.w.t:'검']||WS.검;let x=w.m/w.cd;","const w=wS();let x=w.m/w.cd;")
 r("function atkFx(g,t){d3Swing(g,t);if(D3S===2)return;","function atkFx(g,t){d3Swing(g,t);if(D3S===2)return;t='검';")
 r("const w=t==='망치'?['whm',.8,0]:t==='도끼'?['wax',.75,0]:['wsw',.6,20],r=[1,.94,1.05][D3SN];if(D3S===2)D3.swing(t,D3SN,t==='망치'?.8:t==='도끼'?.52:.29,g);","const w=wK(t),n=D3SN;if(D3S===2)D3.swing(w,D3SN,wS().cd*.93,g);")
 r("setTimeout(()=>sfxP(w[0],w[1],r,.08),Math.max(0,wu-20));","setTimeout(()=>wSnd(w,n),Math.max(0,wu-20));")
-r("g,w:t,n:D3SN,dl:","g,w,n:D3SN,dl:")
+r("g,w:t,n:D3SN,dl:","g,w,td:Math.max(.5,WTG?Math.hypot(WTG.x-P.x,WTG.y-P.y)/32:wFar()*.8/32),fl:w==='마술봉'||w==='활'||w==='카드'?wFly(w,WTG?Math.hypot(WTG.x-P.x,WTG.y-P.y):wFar()*.8):0,n:D3SN,dl:")
 r("hv:P.w&&P.w.t==='망치',","hv:P.cls==='warrior'||D3SN===2&&(P.cls==='priest'||P.cls==='time'),")
 r("for(const t of['검','도끼','망치','갑옷','투구','신발'])for(let g=0;g<G.length;g++)L.push([t,g]);","for(const t of['갑옷','투구','신발'])for(let g=0;g<G.length;g++)L.push([t,g]);")
 r("function icon(t,g){const k=t+g;if(!IC[k]){","function icon(t,g,cl){const wk=wK(t,cl),k=(wk||t)+g;if(!IC[k]&&wk&&WPOK)return IC[k]=wIcon(wk,g);if(!IC[k]){")

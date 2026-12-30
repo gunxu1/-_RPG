@@ -88,7 +88,7 @@ const SWG={
 export function swing(k,n,D,g){k=wk(k);AT={k:SWG[k]?k:'대검',n:n%3,T:D,t:0,g9:g>=9};SK.setGW(gwG)}
 const gwG=()=>{let w=null;if(fp)w=vm&&vm.wm;else for(const o of act.h.values())if(o.me&&o.wm)w=o.wm;return w&&w.geometry};
 /* 공격 한 번의 흐름(초): 힘 모으기 w → 휘두르기 k → 돌아오기 r. 모두 0~1 */
-const PK={대검:.14,십자가:.14,마술봉:.11,활:.07,시계:.14,카드:.1},PN0={대검:.06,십자가:.07,마술봉:.05,활:.12,시계:.06,카드:.04},/* 날아가서 맞는 무기는 조금 늦게 맞음 */FLY={마술봉:.07,활:.06,카드:.06};/* 예비 동작: 최대 0.16초 */const ph=a=>{const an=J.val('an'),w=an?Math.max(PN0[a.k],Math.min(.16,a.T*.3)*Math.min(1,an)):PN0[a.k];return[w,w+PK[a.k]]};
+const PK={대검:.14,십자가:.14,마술봉:.11,활:.07,시계:.14,카드:.1},PN0={대검:.06,십자가:.07,마술봉:.05,활:.12,시계:.06,카드:.04},/* 날아가서 맞는 무기는 조금 늦게 맞음 */FLY={};/* 예비 동작: 최대 0.16초 */const ph=a=>{const an=J.val('an'),w=an?Math.max(PN0[a.k],Math.min(.16,a.T*.3)*Math.min(1,an)):PN0[a.k];return[w,w+PK[a.k]]};
 export const contact=()=>{if(!AT)return 0;const q=ph(AT);return Math.max(0,q[0]+(q[1]-q[0])*.55+(FLY[AT.k]||0)-AT.t)};export const windup=()=>AT?ph(AT)[0]:0;
 const io=x=>x*x*(3-2*x);function phase(){const a=AT,[tw,te]=ph(a),t=a.t,c=x=>Math.max(0,Math.min(1,x)),E=J.val('ez'),k=c((t-tw)/(te-tw)),r=c((t-te-.04)/Math.max(.09,a.T-te-.04)),w=c(t/tw),q=Math.max(0,t-te);return{w:E?io(w):w,k:E?Math.pow(k,1.9):k,r:E?1-Math.pow(1-r,3):r,raw:k,te,f:t>te?Math.exp(-11*q)*Math.sin(24*q)*1.55*J.val('fo'):0}}
 const NOTR={활:1};/* 무기 끝이 지나간 자리에 남는 빛 띠 */
