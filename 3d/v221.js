@@ -2,8 +2,8 @@
    저장되는 종류(검·도끼·망치)는 그대로 두고, 보이는 모양·이름·동작만 든 사람의 직업에 맞춤 */
 const WCK={warrior:'대검',priest:'십자가',mage:'마술봉',archer:'활',time:'시계',fate:'카드'},WCN={대검:'대검',십자가:'십자가 지팡이',마술봉:'마술봉',활:'활',시계:'시계 지팡이',카드:'카드 부채'},WCO=['대검','십자가','마술봉','활','시계','카드'];
 const isWp=t=>t==='검'||t==='도끼'||t==='망치',wK=(t,c)=>isWp(t)?WCK[c===undefined?P&&P.cls:c]||'대검':'',wT=(t,c)=>WCN[wK(t,c)]||t;
-/* 공격 간격은 직업마다 다르고 초당 피해·사거리·범위는 모두 같음. 예전 검·도끼(초당 2.833)·망치(2.684, 사거리 95, 주변 전체)보다 낮아지는 사람이 없게 함 */
-const WSC={};for(const[k,cd]of[['대검',.6],['십자가',.55],['마술봉',.45],['활',.4],['시계',.5],['카드',.35]])WSC[k]={cd,m:Math.round(cd*2840)/1000,rg:95,aoe:1};
+/* 공격 간격은 직업마다 다르고 초당 피해는 같음(성직자만 1.25배, v224). 예전 검·도끼(초당 2.833)·망치(2.684, 사거리 95, 주변 전체)보다 낮아지는 사람이 없게 함 */
+const WSC={};for(const[k,cd]of[['대검',.6],['십자가',.55],['마술봉',.45],['활',.4],['시계',.5],['카드',.35]])WSC[k]={cd,m:Math.round(cd*(k==='십자가'?3550:2840))/1000,rg:95,aoe:1};
 const wS=()=>WSC[wK('검')];
 /* 가방·2D 화면용 무기 그림 60장 */
 const WPA=new Image();let WPOK=0;const wpaLoad=()=>new Promise(r=>{const f=()=>{WPOK=WPA.naturalWidth>0?1:0;r()};setTimeout(r,5000);WPA.onload=f;WPA.onerror=()=>r();WPA.src='@@WPA@@';if(WPA.complete&&WPA.naturalWidth)f()});
